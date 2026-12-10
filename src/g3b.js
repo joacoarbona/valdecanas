@@ -495,7 +495,7 @@ function updateWalk(dt){
   if(mag>0.93) P.stickHold+=dt; else P.stickHold=0;
   const sprint=!P.swim && (P.sprintLock||inp.keys.ShiftLeft||inp.keys.ShiftRight||P.stickHold>0.35) && mag>0.3;
   P.sprint=sprint;
-  const speed=P.swim?3.4:(sprint?10.5:6.8)*Math.min(1,mag*1.15);
+  const speed=(P.swim?3.4:(sprint?10.5:6.8)*Math.min(1,mag*1.15))*(EP.on?epSpeedK(sprint,dt):1);
   const tvx=wx/wl*speed*(mag>0.08?1:0), tvz=wz/wl*speed*(mag>0.08?1:0);
   const acc=(P.onGround||P.swim)?38:9; const dvx=tvx-P.vx, dvz=tvz-P.vz, dl=Math.hypot(dvx,dvz), mxd=acc*dt;
   if(dl>mxd){ P.vx+=dvx/dl*mxd; P.vz+=dvz/dl*mxd; } else { P.vx=tvx; P.vz=tvz; }
@@ -589,6 +589,7 @@ function updateCamera(dt){
   else if(S.mode==='mini'){ k=mgCam(); }
   else if(S.mode==='kick'){ k=fgCam(); }
   else if(S.mode==='team'){ k=tqCam(); }
+  else if(S.mode==='sx'){ k=sxCam(); }
   else if(S.mode==='ox'){ k=oxCam(); }
   else if(S.mode==='sled'){ k=snCam(); }
   else if(S.mode==='pas'){ thirdPerson(PAS.kind==='fly'?15:PAS.kind==='drive'?8.5:7.6,Math.max(0.14,camS.pitch),2.2,0); k=8; }
@@ -619,7 +620,7 @@ function tip(text,ms){ const bc=document.body.classList; if(bc.contains('race')|
 function refreshHUD(){
   const m=S.mode; const golfMode=['aim','swing','flight','wait'].includes(m)&&!(m==='wait'&&S.g.after==='holed');
   $('intro').hidden=m!=='menu';
-  $('hud').hidden=!(['plane','fall','glide','walk','drive','ride','jet','ski','pas','bike','fly','pow','ox','sled','team'].includes(m)||(m==='wait'&&S.g.after==='holed')); $('fishHud').hidden=m!=='fish';
+  $('hud').hidden=!(['plane','fall','glide','walk','drive','ride','jet','ski','pas','bike','fly','pow','ox','sled','team','sx'].includes(m)||(m==='wait'&&S.g.after==='holed')); $('fishHud').hidden=m!=='fish';
   $('golf').hidden=!golfMode;
   $('exploreHud').hidden=m!=='drone'; $('viewHud').hidden=m!=='view'; $('rkHud').hidden=m!=='racket'; $('repHud').hidden=m!=='replay'; $('photoHud').hidden=m!=='photo'; $('rrHud').hidden=m!=='rround'; if(m!=='walk'&&m!=='aim') $('repBtn').hidden=true;
   const onFoot=m==='walk'||m==='pow'||m==='ox', drv=m==='drive'||m==='jet'||m==='ski';
@@ -693,6 +694,7 @@ function computeAction(){
   else if(m==='jet'){ k='exitJet'; label=P.jet&&WCR[P.jet.type||'jet'].sail?'Dejar la tabla':'Bajar'; }
   else if(m==='ski'){ k='stopSki'; label='Soltar la cuerda'; }
   else if(m==='pas'){ k='pasOff'; label='Bajarte'; }
+  else if(m==='walk'&&EP.on&&epRacing()){ }
   else if(m==='walk'&&TG.on&&TG.g&&TG.g.phase!=='lobby'&&TG.g.phase!=='end'){ const q=tgAct(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
   else if(m==='walk'&&S.interior){ const h=S.interior.hotel?hxActIn():S.interior.school?scActIn():null; if(h){ k=h.k; label=h.label; ref=h.ref; } else { k='exitHouse'; label='Salir'; } }
   else if(m==='walk'&&HX.sit){ k='hxStand'; label='Levantarte'; }
@@ -713,6 +715,7 @@ function computeAction(){
     if(!k && !P.swim){ const q=anHorseNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k && !P.swim){ let bh=null,bd=2.8; for(const h of HORSES){ if(h.remoteBy) continue; const d=Math.hypot(P.x-h.x,P.z-h.z); if(d<bd){ bd=d; bh=h; } } if(bh){ k='horse'; ref=bh; label='Montar a caballo'; } }
     if(!k && !P.swim && W.courtAt){ const C=W.courtAt(P.x,P.z,2.5); if(C){ k='court'; ref=C; label=C.k==='padel'?'Jugar al pádel':'Jugar al tenis'; } }
+    if(!k && !P.swim && WP.s6){ const q=sxActNear(); if(q){ k=q.k; label=q.label; ref=q.ref; } }
     if(!k && !P.swim && WP.team){ const q=tqActNear(); if(q){ k=q.k; label=q.label; ref=q.ref; } }
     if(!k && !P.swim){ const h=hxActOut(); if(h){ k=h.k; label=h.label; ref=h.ref; } }
     if(!k && !P.swim){ const q=hlNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
@@ -728,7 +731,7 @@ function computeAction(){
 }
 function doAction(){
   ensureAudio(); computeAction();
-  if(actKind&&actKind.startsWith('tq')){ tqDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hx')){ hxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sch')){ schDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hr')){ hrDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('bk')){ bkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('fl')){ flDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hl')){ hlDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('pw')){ pwDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tg')){ tgDo(actKind,actRef); return; } if(actKind==='mgTee'){ mgGo(actRef); return; } if(actKind==='tsOpen'){ tsOpen(actRef); return; } if(actKind==='nvGift'){ nvOpen(actRef); return; } if(actKind&&actKind.startsWith('sn')){ snDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ox')){ oxDo(actKind); return; } if(actKind&&actKind.startsWith('an')){ anDo(actKind,actRef); return; }
+  if(actKind&&actKind.startsWith('sx')){ sxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tq')){ tqDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hx')){ hxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sch')){ schDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hr')){ hrDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('bk')){ bkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('fl')){ flDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hl')){ hlDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('pw')){ pwDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tg')){ tgDo(actKind,actRef); return; } if(actKind==='mgTee'){ mgGo(actRef); return; } if(actKind==='tsOpen'){ tsOpen(actRef); return; } if(actKind==='nvGift'){ nvOpen(actRef); return; } if(actKind&&actKind.startsWith('sn')){ snDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ox')){ oxDo(actKind); return; } if(actKind&&actKind.startsWith('an')){ anDo(actKind,actRef); return; }
   if(actKind==='kartItem'){ kartUseItem(); return; } if(actKind==='pas'){ pasBoard(actRef); return; } if(actKind==='pasOff'){ pasOff(); return; }
   if(actKind==='exitBuggy') exitBuggy();
   else if(actKind==='enterHouse') goInside(actRef);
@@ -756,6 +759,7 @@ function statusText(){
   else if(m==='bike'){ const q=bkStatus(); t=q[0]; s=q[1]; }
   else if(m==='fly'){ const q=flStatus(); t=q[0]; s=q[1]; }
   else if(m==='pow'){ const q=pwStatus(); t=q[0]; s=q[1]; }
+  else if(m==='sx'){ const q=sxStatus(); t=q[0]; s=q[1]; }
   else if(m==='team'){ const q=tqStatus(); t=q[0]; s=q[1]; }
   else if(m==='ox'){ const q=oxStatus(); t=q[0]; s=q[1]; }
   else if(m==='sled'){ const q=snStatus(); t=q[0]; s=q[1]; }

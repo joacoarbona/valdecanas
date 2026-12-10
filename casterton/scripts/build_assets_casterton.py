@@ -377,6 +377,10 @@ def main():
     course = build_course(ponds, RD, cls, blds)
     course.update(build_campo(RD))
     course['pois'] = POIS_CACHE
+    try:
+        from build_s6 import add_s6
+        add_s6(course)          # S6: track, pool, cricket grounds and The Epic
+    except Exception as e: log('s6 failed', e)
     course['frames'] = {'core': CORE, 'ortho': WIDE, 'mapPhoto': CORE, 'tiles': {'n': NT, 'px': 1024},
                         'h_core': REPORT['h_core'], 'h_wide': REPORT['h_wide'], 'h_region': REPORT['h_region']}
     json.dump(course, open(os.path.join(OUT, 'course.json'), 'w'), separators=(',', ':'), ensure_ascii=False)

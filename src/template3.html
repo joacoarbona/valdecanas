@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-
 .gpk.xbox.kA{background:#2e9a3e}.gpk.xbox.kB{background:#d33c38}.gpk.xbox.kX{background:#2c64c9}.gpk.xbox.kY{background:#c99a0f}
 .gpleg td .gpk{margin:1px 2px 1px 0}
 body.gpbar #modal{padding-bottom:var(--gpbh,50px)}
-body.gpbar #tqSheet,body.gpbar #kartSheet,body.gpbar #hotelSheet,body.gpbar #cirSheet,body.gpbar #bkSheet,body.gpbar #flSheet,body.gpbar #fgSheet,body.gpbar #hrSheet,body.gpbar #tdSheet,body.gpbar #hlSheet,body.gpbar #kdSheet,body.gpbar #nvSheet,body.gpbar #tgSheet{bottom:var(--gpbh,50px);max-height:calc(82vh - var(--gpbh,50px))}
+body.gpbar #tqSheet,body.gpbar #sxSheet,body.gpbar #kartSheet,body.gpbar #hotelSheet,body.gpbar #cirSheet,body.gpbar #bkSheet,body.gpbar #flSheet,body.gpbar #fgSheet,body.gpbar #hrSheet,body.gpbar #tdSheet,body.gpbar #hlSheet,body.gpbar #kdSheet,body.gpbar #nvSheet,body.gpbar #tgSheet{bottom:var(--gpbh,50px);max-height:calc(82vh - var(--gpbh,50px))}
 body.gpbar #intro{padding-bottom:calc(var(--gpbh,50px) + 4px)}
 .mode.main.gp{box-shadow:0 0 0 3px #f2c230}
 @media (max-width:380px){ .mode{padding:10px;min-height:66px} .mode span{font-size:12px} }
@@ -366,20 +366,20 @@ body.race #mpFeed{opacity:.55}
 #bkT1{font-family:var(--f-display);font-weight:800;font-size:18px} #bkT2{font-weight:800;font-size:15px;color:var(--flag)} #bkT3,#bkT4{font-size:12.5px;font-weight:700;color:var(--muted)} #bkT4:empty{display:none} #bkOpt{pointer-events:auto;justify-self:center;margin-top:4px}
 #bkTrick{position:fixed;z-index:30;left:50%;top:22%;transform:translate(-50%,-6px);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.8);max-width:90vw}
 #bkTrick.show{opacity:1;transform:translate(-50%,0)} #bkTrick b{display:block;font-family:var(--f-display);font-weight:800;font-size:26px} #bkTrick span{display:block;font-weight:800;font-size:17px;color:#ffd84a}
-body.bkon #status{display:none} #tqSheet ul,#bkSheet ul,#flSheet ul,#fgSheet ul,#hrSheet ul,#tdSheet ul,#hlSheet ul,#kdSheet ul,#nvSheet ul,#tgSheet ul{margin:6px 0 10px;padding-left:18px} #tqSheet h3,#bkSheet h3,#flSheet h3,#fgSheet h3,#hrSheet h3,#tdSheet h3,#hlSheet h3,#kdSheet h3,#nvSheet h3,#tgSheet h3{margin:12px 0 4px}
+body.bkon #status{display:none} #tqSheet ul,#sxSheet ul,#bkSheet ul,#flSheet ul,#fgSheet ul,#hrSheet ul,#tdSheet ul,#hlSheet ul,#kdSheet ul,#nvSheet ul,#tgSheet ul{margin:6px 0 10px;padding-left:18px} #tqSheet h3,#sxSheet h3,#bkSheet h3,#flSheet h3,#fgSheet h3,#hrSheet h3,#tdSheet h3,#hlSheet h3,#kdSheet h3,#nvSheet h3,#tgSheet h3{margin:12px 0 4px}
 @media (max-width:640px){ #bkHud{left:calc(8px + var(--sl));transform:none;top:calc(8px + var(--st));max-width:calc(100vw - 176px);min-width:0;padding:5px 10px;text-align:left} #bkT1{font-size:15px} #bkT2{font-size:13.5px} #bkT3,#bkT4{font-size:11.5px} #bkOpt{justify-self:start;padding:3px 10px;min-height:0;font-size:12px} #bkTrick b{font-size:21px} }
 body.race #bkHud{top:calc(8px + var(--st));padding:4px 10px;min-width:0;gap:0;border-radius:10px} body.race #bkT1,body.race #bkT2{font-size:14px} body.race #bkT3,body.race #bkT4{font-size:11.5px} body.race #bkOpt{margin-top:2px;padding:3px 10px;min-height:0;font-size:12px}
 @media (max-width:640px){ body.race #bkHud{left:calc(8px + var(--sl));transform:none;max-width:calc(100vw - 172px);text-align:left} body.race #bkOpt{justify-self:start} }
 #kartLights{position:fixed;z-index:31;left:50%;top:32%;transform:translate(-50%,-50%);display:flex;gap:12px;padding:12px 18px;align-items:center;pointer-events:none}
 #kartLights i{width:34px;height:34px;border-radius:50%;background:#59605a;border:3px solid #16231b} #kartLights i.r{background:#e23b2e;box-shadow:0 0 16px #e23b2e} #kartLights i.g{background:#2fbf5a;box-shadow:0 0 16px #2fbf5a} #kartGo{font-family:var(--f-display);font-weight:800;font-size:22px;min-width:64px}
-#tqSheet,#kartSheet,#hotelSheet,#cirSheet,#bkSheet,#flSheet,#fgSheet,#hrSheet,#tdSheet,#hlSheet,#kdSheet,#nvSheet,#tgSheet{position:fixed;z-index:34;left:0;right:0;bottom:0;margin:0 auto;width:min(560px,100%);max-height:82vh;overflow-y:auto;padding:14px 16px calc(16px + var(--sb));border-radius:18px 18px 0 0;box-sizing:border-box}
+#tqSheet,#sxSheet,#kartSheet,#hotelSheet,#cirSheet,#bkSheet,#flSheet,#fgSheet,#hrSheet,#tdSheet,#hlSheet,#kdSheet,#nvSheet,#tgSheet{position:fixed;z-index:34;left:0;right:0;bottom:0;margin:0 auto;width:min(560px,100%);max-height:82vh;overflow-y:auto;padding:14px 16px calc(16px + var(--sb));border-radius:18px 18px 0 0;box-sizing:border-box}
 #hotelSheet h2,#kartSheet h2,#cirSheet h2,#bkSheet h2,#flSheet h2,#hlSheet h2,#kdSheet h2,#nvSheet h2,#tgSheet h2{font-family:var(--f-display);margin:0 0 6px;font-size:21px} #hotelSheet p,#kartSheet p,#cirSheet p,#bkSheet p,#flSheet p,#hlSheet p,#kdSheet p,#tgSheet p{margin:0 0 8px;font-size:14px;line-height:1.45} #kartSheet .qual{margin:7px 0;font-size:13px} #kartSheet ul{margin:6px 0 10px;padding-left:18px}
 .musvol{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)} .musvol input{width:110px;accent-color:var(--accent)}
 #hotelSheet .drinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px} #hotelSheet .drink{display:grid;gap:3px;text-align:left;padding:10px 12px;height:auto;white-space:normal;line-height:1.3} #hotelSheet .drink span{font-size:12.5px;font-weight:600;color:var(--muted)}
 /* Halloween (H1) */
 #hlHud{position:fixed;z-index:12;left:calc(8px + var(--sl));top:calc(80px + var(--st));padding:6px 11px;display:grid;gap:1px;font-size:13px;line-height:1.3;cursor:pointer;border-left:4px solid #f07f1e;max-width:min(300px,60vw);transition:transform .18s}
 #hlHud #hlT1{font-size:13.5px} #hlHud #hlT3{font-size:12px;color:var(--muted)} #hlHud.bump{animation:hlBump .35s} @keyframes hlBump{50%{transform:scale(1.08)}}
-#hlAsk{border:2px solid #f07f1e} #tqSheet .tabs,#hlSheet .tabs,#kdSheet .tabs,#fgSheet .tabs,#hrSheet .tabs,#tdSheet .tabs{padding:0 0 8px}
+#hlAsk{border:2px solid #f07f1e} #tqSheet .tabs,#sxSheet .tabs,#hlSheet .tabs,#kdSheet .tabs,#fgSheet .tabs,#hrSheet .tabs,#tdSheet .tabs{padding:0 0 8px}
 #hlFlash{position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.85),rgba(220,225,255,.25) 60%,rgba(0,0,0,0));opacity:0;transition:opacity .45s}
 #hlFlash.on{opacity:1;transition:opacity .06s}
 body.race #hlHud{display:none}
@@ -471,6 +471,30 @@ body.mgon #prgPop{top:calc(212px + var(--st))}
 #tqEnd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,380px);padding:14px 16px;text-align:center} #tqEnd h3{margin:0 0 4px;font-size:22px} #tqEnd .big{font-family:var(--f-display);font-weight:800;font-size:20px;margin:4px 0} #tqEnd .row{justify-content:center;flex-wrap:wrap}
 .tqopt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0} .tqopt span{min-width:86px;font-weight:700;font-size:13px} .tqopt .btn.on{background:var(--ink);color:#fff}
 body.tqon #status{display:none} body.tqon #prgPop{top:calc(120px + var(--st))} body.tqon #tsHud{display:none}
+
+/* S6: more sports (g3ck, g3at, g3ep, g3hs) */
+#sxHud{position:fixed;inset:0;pointer-events:none;z-index:11} #sxHud .pe{pointer-events:auto}
+#sxBoard{position:absolute;top:calc(8px + var(--st));left:50%;transform:translateX(-50%);padding:6px 14px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:220px;max-width:min(92vw,520px);text-align:center}
+#sxTitle{font-size:12.5px;font-weight:800;color:var(--muted)} #sxMain{font-family:var(--f-display);font-weight:800;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums} #sxSub{font-size:12px;font-weight:700;color:var(--muted)}
+#sxTop{position:absolute;top:calc(8px + var(--st));left:calc(8px + var(--sl));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#sxMeter{position:absolute;left:50%;transform:translateX(-50%);top:calc(84px + var(--st));padding:5px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800}
+#sxMeter .bar,#epHud .bar{position:relative;width:150px;height:10px;border-radius:6px;background:#e5ebe4;overflow:hidden} #sxMeterF,#epF{position:absolute;left:0;top:0;bottom:0;width:0;background:#2e8b3d;border-radius:6px}
+#sxMeterK{position:absolute;top:-2px;bottom:-2px;width:3px;background:#16231b;display:none}
+#sxHint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(140px + var(--sb));max-width:min(78vw,520px);text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);line-height:1.3}
+#sxBtns{position:absolute;right:calc(12px + var(--sr));bottom:calc(16px + var(--sb));display:flex;gap:10px;align-items:flex-end}
+#sxB,#sxC{width:74px;height:74px;background:rgba(22,35,27,.78);font-size:13px} #sxB.on,#sxC.on{background:var(--water);outline:3px solid #fff}
+#sxAW{position:relative;width:104px;height:104px} #sxRing{position:absolute;inset:0;transform:rotate(-90deg)}
+#sxA{position:absolute;inset:12px;border-radius:50%;border:0;background:#e07a1f;color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 22px rgba(224,122,31,.35);touch-action:none;line-height:1.05} #sxA small{display:block;font-size:9.5px;font-weight:700;opacity:.9;margin-top:2px} #sxA.off{background:#9a9a9a;box-shadow:none} #sxA.go{background:#2e8b3d}
+#sxEnd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,400px);max-height:78vh;overflow-y:auto;padding:14px 16px;text-align:center} #sxEnd h3{margin:0 0 4px;font-size:22px} #sxEnd .big{font-family:var(--f-display);font-weight:800;font-size:20px;margin:4px 0} #sxEnd .row{justify-content:center;flex-wrap:wrap}
+#sxEnd table,#sxBody table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0} #sxEnd td,#sxEnd th,#sxBody td,#sxBody th{padding:3px 4px;border-bottom:1px solid var(--line);text-align:left} #sxEnd tr.me td,#sxBody tr.me td{font-weight:800;background:#fff6e5}
+.hsdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+body.sxon #status{display:none} body.sxon #prgPop{top:calc(120px + var(--st))} body.sxon #tsHud{display:none}
+#epHud{position:fixed;z-index:11;top:calc(8px + var(--st));left:50%;transform:translateX(-50%);padding:6px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:200px;pointer-events:none}
+#epT{font-family:var(--f-display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums} #epL{font-size:12.5px;font-weight:800} #epS{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;max-width:70vw}
+body.epon #status{display:none}
+@media (max-height:460px){ #sxAW{width:92px;height:92px} #sxB,#sxC{width:64px;height:64px} #sxHint{bottom:calc(112px + var(--sb))} #sxBoard{padding:4px 10px} #sxMeter{top:calc(66px + var(--st))} }
+@media (max-width:560px){ #sxBoard{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 150px);padding:5px 9px} #sxMain{font-size:17px} #sxTop{top:calc(76px + var(--st));flex-direction:row} #sxTop .btn{padding:5px 9px;font-size:12.5px}
+  #sxMeter{top:calc(112px + var(--st));left:calc(8px + var(--sl));transform:none} #sxMeter .bar{width:110px} #sxHint{bottom:calc(196px + var(--sb));max-width:min(80vw,360px);font-size:12.5px} #epHud{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 150px);align-items:flex-start} #epT{font-size:17px} #epL{font-size:11.5px} #epHud .bar{width:120px} }
 @media (max-height:460px){ #tqShotW{width:92px;height:92px} #tqHint{bottom:calc(112px + var(--sb))} #tqBoard{padding:4px 10px} }
 #tqBoard .tm span{max-width:96px;overflow:hidden;text-overflow:ellipsis} #tqScore{white-space:nowrap}
 @media (max-width:560px){ #tqBoard{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 186px);padding:5px 9px;gap:1px 6px} #tqBoard .tm{font-size:12px;gap:4px} #tqBoard .tm span{max-width:62px} #tqScore{font-size:18px} #tqClock{font-size:11px}
@@ -611,6 +635,7 @@ body.race #mtX2{top:calc(62px + var(--st))}
     <button class="mode" id="mCampo" hidden><i aria-hidden="true">🐴</i><b>Caballos, rutas y lugares</b><span>Pista de saltos del centro ecuestre, rutas reales a caballo, a pie o en bici, el Devil's Bridge, Kirkby Lonsdale y Ruskin's View</span></button>
     <button class="mode" id="mDorm" hidden><i aria-hidden="true">👔</i><b>Uniforme y topdorm</b><span>El uniforme de Sedbergh (diario, abrigo, hockey o rugby) y la sala privada topdorm, con contraseña</span></button>
     <button class="mode" id="mTeam" hidden><i aria-hidden="true">🏉</i><b>Deportes de equipo</b><span>Fútbol, hockey, rugby y netball en los campos de verdad del valle, de 5 o de 7 por equipo, contra la máquina o con tus amigos</span></button>
+    <button class="mode" id="mSports" hidden><i aria-hidden="true">🏏</i><b>Más deportes</b><span>Críquet, atletismo, natación, The Epic por los montes y el torneo entre casas, contra la máquina o con tus amigos</span></button>
     <button class="mode" id="mKick" hidden><i aria-hidden="true">⚽</i><b>Footgolf y más</b><span>Footgolf y rugbygolf en los 9 hoyos del club, y el campo de prácticas con banderas cada 50 m</span></button>
     <button class="mode" id="mFly" hidden><i aria-hidden="true">🚁</i><b>Volar</b><span>Coches voladores y helicópteros: despega del helipuerto, aterriza donde quieras y pasa los aros del cielo</span></button>
     <button class="mode" id="mCirc"><i aria-hidden="true">🏁</i><b>Circuitos</b><span>Boyas en moto y lancha, slalom de esquí y carrera de caballos contra tu récord</span></button>
@@ -688,6 +713,22 @@ body.race #mtX2{top:calc(62px + var(--st))}
   </div>
   <div id="tqEnd" class="panel pe" hidden></div>
 </div>
+<div id="sxHud" hidden>
+  <div id="sxBoard" class="panel pe"><b id="sxTitle"></b><span id="sxMain"></span><small id="sxSub"></small></div>
+  <div id="sxTop"><button id="sxView" class="btn small pe">Vista</button><button id="sxExit" class="btn small pe">Salir</button></div>
+  <div id="sxMeter" class="panel" hidden><span id="sxMeterL"></span><div class="bar"><i id="sxMeterF"></i><s id="sxMeterK"></s></div></div>
+  <div id="sxHint"></div>
+  <div id="sxBtns">
+    <button id="sxC" class="rb pe" hidden></button>
+    <button id="sxB" class="rb pe" hidden></button>
+    <div id="sxAW" class="pe">
+      <svg id="sxRing" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="48" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="8"/><circle id="sxRingFill" cx="52" cy="52" r="48" fill="none" stroke="#255d3c" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 302"/></svg>
+      <button id="sxA"><span id="sxAT"></span><small id="sxAS"></small></button>
+    </div>
+  </div>
+  <div id="sxEnd" class="panel pe" hidden></div>
+</div>
+<div id="epHud" class="panel" hidden><div id="epT"></div><div id="epL"></div><div class="bar"><i id="epF"></i></div><small id="epS"></small></div>
 <div id="fgHud" hidden>
   <div id="fgCardP" class="panel pe"><div id="fgTitle">Footgolf</div><div id="fgName"></div><div class="hc-row"><span id="fgStroke" class="num">Golpe 1</span><span id="fgTot" class="chip">Total 0</span></div><div id="fgTxt"></div><div id="fgEz" hidden></div></div>
   <button id="fgExit" class="btn small pe">Salir</button>
@@ -773,6 +814,7 @@ body.race #mtX2{top:calc(62px + var(--st))}
 <div id="flSheet" class="panel" hidden role="dialog" aria-label="Volar"><div id="flBody"></div></div>
 <div id="fgSheet" class="panel" hidden role="dialog" aria-label="Footgolf, rugbygolf y prácticas"><div id="fgBody"></div></div>
 <div id="tqSheet" class="panel" hidden role="dialog" aria-label="Deportes de equipo"><div id="tqBody"></div></div>
+<div id="sxSheet" class="panel" hidden role="dialog" aria-label="Más deportes"><div id="sxBody"></div></div>
 <div id="hrSheet" class="panel" hidden role="dialog" aria-label="Caballos, rutas y lugares"><div id="hrBody"></div></div>
 <div id="tdSheet" class="panel" hidden role="dialog" aria-label="Uniforme y topdorm"><div id="tdBody"></div></div>
 <div id="tdCard" hidden></div>

@@ -1,0 +1,85 @@
+# S6 · Más deportes (ms.py casterton; se une con mkst.py; también con VG_LANG=en): sitios (pista de hierba, piscina cubierta, dos campos de críquet, The Epic y la Mini Epic) y helipuertos fuera, hoja con sus pestañas, acción junto a cada sitio, 100 m (salida nula y victoria), 200 m escalonados, natación (salto, volteo, ritmo y meta), salto de longitud (marca y nulo), lanzamiento, críquet entero, Mini Epic entera, casas y día de deportes, mapa, leyenda, guía y glosario
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); for(const k of ['vg_hs','vg_at','vg_ck','vg_ep']) localStorage.removeItem(k); v.hsLoad(); v.HS.rec={}; v.HS.pts=[0,0,0,0]; v.HS.day=null; v.HS.me=0;
+  window.__sl=ms=>new Promise(r=>setTimeout(r,ms));
+  window.__until=(f,n)=>{ for(let i=0;i<(n||900);i++){ if(f()) return i; v.tick(1,1/30); } return -1; };
+  const S6=v.W.S6, F=v.SX.TF, P=v.SX.PF;
+  return {pista:!!S6.track&&[S6.track.S,S6.track.R,S6.track.lanes,S6.track.sprint], margenEnElCampo:S6.track.margin, piscina:!!P&&[P.pl,P.n,Math.round(P.L)+'x'+Math.round(P.W)], criquet:v.SX.CG.map(g=>[g.id,g.r]),
+    epic:S6.runs.map(r=>[r.id,r.L]), helipuertosFuera:v.FL.pads.every(p=>!v.sxPlaceAt(p.x,p.z,0)), botonInicio:!document.getElementById('mSports').hidden, ok:v.SX.ok,
+    vuelta200calle1:Math.round(2*F.S+2*Math.PI*(F.R+0.3))}; })()
+}}
+# la hoja: pestañas, casa elegida, opciones que se guardan y cómo se juega
+{{
+(()=>{ const v=__vg; v.sxSheet('atletismo'); const B=document.getElementById('sxBody'), r={pestanas:[...B.querySelectorAll('[data-sxt]')].map(b=>b.textContent).join(' | ')};
+  B.querySelector('[data-sxh="2"]').click(); r.casa=v.HS.me; r.guardada=JSON.parse(localStorage.getItem('vg_hs')).me; document.getElementById('sxBody').querySelector('[data-sxh="0"]').click();
+  r.pruebas=[...document.getElementById('sxBody').querySelectorAll('[data-sxgo]')].map(b=>b.dataset.sxgo).join(',');
+  v.sxSheet('natacion'); document.getElementById('sxBody').querySelector('[data-sxst="braza"]').click(); r.estilo=v.ATL.style; document.getElementById('sxBody').querySelector('[data-sxst="crol"]').click();
+  v.sxSheet('criquet'); r.criquet=document.getElementById('sxBody').innerText.includes('wicket'); v.sxSheet('epic'); r.epic=document.getElementById('sxBody').innerText.includes('Medallas');
+  v.sxSheet('como'); const t=document.getElementById('sxBody').innerText; r.como=t.includes('Cómo se lee la pantalla')&&t.includes('Glosario')&&t.includes('Teclado'); document.getElementById('sxClose').click(); return r; })()
+}}
+# el botón de acción junto a la pista, la puerta de la piscina, un campo de críquet y la salida de The Epic
+{{
+(()=>{ const v=__vg, P=v.P, F=v.SX.TF, PF=v.SX.PF, put=(x,z)=>{ P.x=x; P.z=z; P.y=v.W.terrain(x,z)+0.1; P.vx=P.vz=0; v.setMode('walk'); v.tick(2,1/30); const a=v.sxActNear(); return a&&a.label; };
+  const r={}; let p=v.sxTW(F,0,F.R+2); r.pista=put(p[0],p[1]); p=v.sxTW(PF,PF.L/4,v.SX.doorV*(PF.W/2+1.2)); r.piscina=put(p[0],p[1]); const g=v.SX.CG[1]; r.criquet=put(g.c[0]+3,g.c[1]+3);
+  const s=v.epStartXZ()[0]; r.epic=put(s[0],s[1]); return r; })()
+}}
+# 100 m: salida nula (se repite), carrera con los toques, victoria, récord, puntos de las casas y trofeo
+{{
+(async()=>{ const v=__vg; v.sxStart('run100',{}); await __sl(700); v.tick(2,1/30); const A=v.ATL, r={on:v.SX.on, calles:A.C.map(c=>c.lane+(c.me?'*':'')).join(' ')};
+  __until(()=>v.SX.clk>A.t0+0.8,200); const go0=A.go; v.sxBtn('A',true); r.nula=A.fs===1&&A.go>go0; r.aviso=A.msg;
+  __until(()=>A.ph==='run',400); A.simRate=7; __until(()=>A.ph==='end',900); r.tiempo=+A.me.fin.toFixed(2); r.puesto=A.res.order.indexOf(A.me)+1; r.record=+v.HS.rec.run100.toFixed(2); r.puntos=v.HS.pts.join(',');
+  await __sl(1700); r.tarjeta=!document.getElementById('sxEnd').hidden&&document.getElementById('sxEnd').innerText.includes('Puntos para las casas'); r.trofeo=!!v.PRG.tro.atoro; A.simRate=null; return r; })()
+}}
+shot: s6_100_meta
+# 200 m: salidas escalonadas (cada calle empieza más adelante) y una vuelta
+{{
+(async()=>{ const v=__vg; v.sxEnd(); v.sxStart('run200',{}); await __sl(700); v.tick(2,1/30); const A=v.ATL, F=v.SX.TF, r={};
+  r.salidas=A.C.map(c=>{ const q=v.sxLaneXZ(F,c.lane,0,'run200'), m=v.sxTL(F,q[0],q[1]); return c.lane+':'+Math.round(m[0])+','+Math.round(m[1]); }).join(' ');
+  __until(()=>A.ph==='run',400); A.simRate=7; __until(()=>A.me.d>60,600); r.curva=A.me.d>60; __until(()=>A.ph==='end',1500); r.tiempo=+A.me.fin.toFixed(2); A.simRate=null; return r; })()
+}}
+shot: s6_200
+# natación: salto al agua, ritmo, volteo perfecto en la pared y meta
+{{
+(async()=>{ const v=__vg; v.sxEnd(); v.sxStart('swim2',{}); await __sl(700); v.tick(2,1/30); const A=v.ATL, r={calles:A.C.length};
+  __until(()=>A.ph==='run',400); v.sxBtn('A',true); r.salto=A.me.dive; A.simRate=2.6; __until(()=>A.me.d>5,400); r.ritmo=+A.rate.toFixed(1); r.velocidad=+A.me.v.toFixed(2);
+  __until(()=>{ const m=A.me; return 16.8-m.d%16.8<0.95&&m.d<16.8; },900); r.boton=v.SX.hud.A&&v.SX.hud.A.t; v.sxBtn('A',true); r.volteo=+A.me.tq.toFixed(2);
+  A.simRate=5; __until(()=>A.me.d>22,600); r.demasiadoRapido=+A.me.v.toFixed(2); A.simRate=2.6; __until(()=>A.ph==='end',1200); r.tiempo=+A.me.fin.toFixed(2); r.puesto=A.res.order.indexOf(A.me)+1; A.simRate=null; return r; })()
+}}
+shot: s6_natacion
+# salto de longitud: marca buena (ángulo 22°), nulo por pasarse de la tabla, y lanzamiento de pelota
+{{
+(async()=>{ const v=__vg; v.sxEnd(); v.sxStart('jump',{}); await __sl(700); v.tick(2,1/30); const A=v.ATL, F=v.SX.TF, E=A.fe, r={};
+  A.simRate=7; __until(()=>E.u>F.jb-0.5,500); v.sxBtn('A',true); __until(()=>E.ang>=22,60); v.sxBtn('A',false); __until(()=>E.ph==='mark',200); r.marca=+E.mark.toFixed(2); r.trofeo=!!v.PRG.tro.atsalto;
+  __until(()=>E.ph==='runup',200); __until(()=>E.ph!=='runup',600); r.nulo=E.foul&&A.msg; __until(()=>E.ph==='runup',200);
+  __until(()=>E.u>F.jb-0.5,500); v.sxBtn('A',true); __until(()=>E.ang>=22,60); v.sxBtn('A',false); __until(()=>A.ph==='end',400); r.intentos=E.tries.map(x=>+x.toFixed(2)); A.simRate=null; await __sl(300); r.tarjeta=!document.getElementById('sxEnd').hidden; return r; })()
+}}
+{{
+(async()=>{ const v=__vg; v.sxEnd(); v.sxStart('throw',{}); await __sl(700); v.tick(2,1/30); const A=v.ATL, F=v.SX.TF, E=A.fe, r={};
+  A.simRate=7; __until(()=>E.u>F.tu-0.5,500); v.sxBtn('A',true); __until(()=>E.ang>=40,90); v.sxBtn('A',false); __until(()=>E.ph==='mark',300); r.marca=+E.mark.toFixed(1); A.simRate=null; return r; })()
+}}
+shot: s6_lanzamiento
+# críquet: un partido entero (lanzas o bateas según el sorteo; bateando, se pega a tiempo y se corre), marcador y final
+{{
+(async()=>{ const v=__vg, CK=v.CK; v.sxEnd(); CK.gi=0; CK.ov=1; v.sxStart('cricket',{}); await __sl(700); v.tick(2,1/30); const out=[];
+  for(let ball=0; ball<20 && CK.ph!=='end'; ball++){ __until(()=>CK.ph==='ball'||CK.ph==='aim'||CK.ph==='end',600); if(CK.ph==='end') break; const bat=CK.first===0?CK.inn===1:CK.inn===2;
+    if(CK.ph==='aim'){ v.sxBtn('A',true); v.tick(18,1/30); v.sxBtn('A',false); } else { const B=CK.B; __until(()=>v.SX.clk>=B.tC-0.02,200); v.sxBtn(ball%3===2?'B':'A',true); }
+    __until(()=>{ if(bat&&CK.B&&CK.B.hit&&!CK.run.go&&!CK.B.dead&&CK.run.n<1) v.sxBtn('A',true); return CK.ph==='dead'||CK.ph==='end'; },900); out.push(CK.msg); __until(()=>CK.ph!=='dead',200); }
+  await __sl(300); return {fin:CK.ph, marcador:CK.sc.map(s=>s.join('/')), objetivo:CK.target, avisos:[...new Set(out)].join(' | '), tarjeta:!document.getElementById('sxEnd').hidden&&document.getElementById('sxEnd').innerText.slice(0,60)}; })()
+}}
+shot: s6_criquet_final
+# The Mini Epic: cuenta atrás, línea, agua, rivales, resistencia, meta, medalla y récord (fantasma)
+{{
+(async()=>{ const v=__vg, EP=v.EP; v.sxEnd(); EP.k='mini'; EP.nb=5; v.sxStart('mini',{}); await __sl(700); v.tick(2,1/30); const r={cuenta:EP.ph, linea:!!EP.line, agua:EP.cps.length-1, rivales:EP.bots.length, kit:v.EP.un0!==undefined};
+  __until(()=>EP.ph==='run',200); const R=EP.route, P=v.P; let s=0; __until(()=>{ s+=6.5/30; const a=v.epAt(R,s+3); P.x=a[0]; P.z=a[1]; P.vx=Math.cos(a[2])*6.5; P.vz=Math.sin(a[2])*6.5; return EP.ph==='end'; },20000);
+  r.tiempo=Math.round(EP.fin); r.medalla=EP.last&&EP.last.med; r.puesto=EP.last&&EP.last.pl; r.record=!!EP.rec.mini; await __sl(3000); v.tick(2,1/30); r.hoja=!document.getElementById('sxSheet').hidden&&document.getElementById('sxBody').innerText.includes('Tu última carrera'); return r; })()
+}}
+shot: s6_epic_hoja
+# casas: día de deportes (cinco pruebas; tras la primera, «Siguiente prueba»), tabla, guía, glosario, mapa y leyenda
+{{
+(async()=>{ const v=__vg; document.getElementById('sxClose')&&document.getElementById('sxClose').click(); v.hsDayStart(); await __sl(800); v.tick(2,1/30); const A=v.ATL; A.simRate=7; __until(()=>A.ph==='end',1200); await __sl(1700);
+  const r={dia:v.HS.day.i, siguiente:document.getElementById('sxNext')&&document.getElementById('sxNext').textContent}; document.getElementById('sxNext').click(); await __sl(800); r.prueba2=v.SX.k; v.sxExit(true); A.simRate=null;
+  v.sxSheet('casas'); r.seguir=!!document.getElementById('sxDayGo'); r.temporada=v.HS.pts.reduce((a,b)=>a+b,0)>0; document.getElementById('sxClose').click();
+  v.showMap(); const lg=document.getElementById('mapOv').innerText; v.hideMap&&v.hideMap(); document.getElementById('mapOv').hidden=true; v.S.overlay=false; r.leyenda=lg.includes('Pista de atletismo')&&lg.includes('The Epic: el recorrido');
+  v.openModal('guia'); r.guia=document.getElementById('modal').innerText.includes('Más deportes'); v.openModal('glosario'); const gl=document.getElementById('modal').innerText; r.glosario=gl.includes('Wicket')&&gl.includes('Volteo')&&gl.includes('The Epic'); v.closeModal();
+  return r; })()
+}}

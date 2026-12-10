@@ -1,0 +1,45 @@
+# S6 con la sala: 100 m (A invita, B se apunta, Empezar ya, los dos en calles distintas, cada uno ve al otro avanzar, clasificación común) y The Epic (Mini) juntos
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('EQUIPO6'); return __vg.MP.code; })()
+B: (async()=>{ __vg.S.name='Berta'; await __vg.mpJoin('EQUIPO6'); return __vg.MP.code; })()
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(10,1/30); v.HS.me=0; return {modo:v.S.mode, amigos:v.MP.peers.size}; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(10,1/30); v.HS.me=2; return {modo:v.S.mode, amigos:v.MP.peers.size}; })()
+A: (()=>{ const v=__vg; v.sxSheet('atletismo'); const b=document.querySelector('[data-sxinv="run100"]'); const r={boton:b&&b.textContent}; b.click(); r.lobby=!!v.SX.lobby; return r; })()
+wait: 1500
+B: (()=>{ const v=__vg; const pr=document.getElementById('mpPrompt'); const r={aviso:!pr.hidden, txt:document.getElementById('mpPromptTxt').textContent}; document.getElementById('mpPromptYes').click(); r.apuntada=!!v.SX.lobby; return r; })()
+wait: 1500
+A: (()=>{ const v=__vg; const r={apuntados:v.SX.lobby&&v.SX.lobby.ids.length}; v.sxSheet('atletismo'); const nb=document.getElementById('sxNowB'); r.empezarYa=!!nb; nb.click(); v.tick(3,1/30); return r; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(5,1/30); return {on:v.SX.on, net:v.ATL.net, k:v.SX.k, lanes:v.ATL.C.map(c=>[c.lane,c.me?'yo':c.peer?'amigo':'máquina',c.name,c.house])}; })()
+B: (()=>{ const v=__vg; v.tick(5,1/30); return {on:v.SX.on, net:v.ATL.net, k:v.SX.k, lanes:v.ATL.C.map(c=>[c.lane,c.me?'yo':c.peer?'amigo':'máquina',c.name,c.house])}; })()
+A: (()=>{ const v=__vg; v.ATL.simRate=7; for(let i=0;i<200;i++){ v.tick(1,1/30); } return {ph:v.ATL.ph, d:+v.ATL.me.d.toFixed(1)}; })()
+B: (()=>{ const v=__vg; v.ATL.simRate=5; for(let i=0;i<200;i++){ v.tick(1,1/30); } return {ph:v.ATL.ph, d:+v.ATL.me.d.toFixed(1)}; })()
+wait: 600
+A: (()=>{ const v=__vg; v.tick(3,1/30); const f=v.ATL.C.find(c=>c.peer); return {amigo:f&&+f.d.toFixed(1), oculto:true}; })()
+B: (()=>{ const v=__vg; v.tick(3,1/30); const f=v.ATL.C.find(c=>c.peer); return {amiga:f&&+f.d.toFixed(1)}; })()
+A: (()=>{ const v=__vg; for(let i=0;i<300;i++){ v.tick(1,1/30); } return {ph:v.ATL.ph, fin:v.ATL.me.fin}; })()
+B: (()=>{ const v=__vg; for(let i=0;i<420;i++){ v.tick(1,1/30); } return {ph:v.ATL.ph, fin:v.ATL.me.fin}; })()
+wait: 600
+A: (()=>{ const v=__vg; for(let i=0;i<400;i++){ if(v.ATL.ph==='end') break; v.tick(1,1/30); } return {ph:v.ATL.ph, res:v.ATL.res&&v.ATL.res.order.map(c=>[c.name,+c.fin.toFixed(2)])}; })()
+B: (()=>{ const v=__vg; for(let i=0;i<400;i++){ if(v.ATL.ph==='end') break; v.tick(1,1/30); } return {ph:v.ATL.ph, res:v.ATL.res&&v.ATL.res.order.map(c=>[c.name,+c.fin.toFixed(2)])}; })()
+wait: 1800
+shot: B mp_s6_run_end_B
+A: (()=>{ const v=__vg; v.sxEnd(); return v.SX.on; })()
+B: (()=>{ const v=__vg; v.sxEnd(); return v.SX.on; })()
+A: (()=>{ const v=__vg; v.EP.k='mini'; v.EP.nb=3; v.sxSheet('epic'); const b=document.getElementById('epRoomB'); const r={boton:b&&b.textContent}; b.click(); r.lobby=!!v.EP.lobby; return r; })()
+wait: 1500
+B: (()=>{ const v=__vg; const pr=document.getElementById('mpPrompt'); const r={aviso:!pr.hidden, txt:document.getElementById('mpPromptTxt').textContent}; document.getElementById('mpPromptYes').click(); r.apuntada=!!v.EP.lobby; return r; })()
+wait: 1000
+A: (()=>{ const v=__vg; v.EP.lobby.go=Date.now(); v.tick(3,1/30); return {lobby:!!v.EP.lobby}; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(3,1/30); return {on:v.EP.on, net:v.EP.net, ph:v.EP.ph, bots:v.EP.bots.length, g:v.EP.g}; })()
+B: (()=>{ const v=__vg; v.tick(3,1/30); return {on:v.EP.on, net:v.EP.net, ph:v.EP.ph, bots:v.EP.bots.length, g:v.EP.g}; })()
+A: (()=>{ const v=__vg; for(let i=0;i<150;i++) v.tick(1,1/30); return {ph:v.EP.ph}; })()
+B: (()=>{ const v=__vg; for(let i=0;i<150;i++) v.tick(1,1/30); return {ph:v.EP.ph}; })()
+A: (()=>{ const v=__vg, EP=v.EP, R=EP.route; let s=0; for(let i=0;i<300;i++){ s+=7/30; const a=v.epAt(R,s+3); v.P.x=a[0]; v.P.z=a[1]; v.P.vx=Math.cos(a[2])*7; v.P.vz=Math.sin(a[2])*7; v.tick(1,1/30); } return {s:Math.round(EP.s)}; })()
+wait: 800
+B: (()=>{ const v=__vg; v.tick(5,1/30); return {puesto:document.getElementById('epL').textContent}; })()
+shot: B mp_s6_epic_B
+A: (()=>{ const v=__vg; v.epEnd(false,'fin'); return v.EP.on; })()
+wait: 800
+B: (()=>{ const v=__vg; v.tick(3,1/30); return {on:v.EP.on}; })()

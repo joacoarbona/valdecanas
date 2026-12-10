@@ -377,7 +377,7 @@ function tqFinal(){ TQ.ph='end'; TQ.pt=0; tqEv('end'); const B=TQ.B; B.own=-1; B
 function tqResult(){ const my=TQ.my, a=TQ.sc[my], b=TQ.sc[1-my], r=a>b?0:a===b?1:2, st=tqStat(TQ.k); st[r]++; st[3]+=a; st[4]+=b; const ez=ezOn();
   TQ.res={r,a,b}; const D=tqD(); prgEarn(r===0?10:r===1?5:2,r===0?`${D.n}: victoria`:r===1?`${D.n}: empate`:`${D.n}: partido jugado`);
   if(r===0){ const id={football:'tqfutbol',hockey:'tqhockey',rugby:'tqrugby',netball:'tqnetball'}[TQ.k]; prgTrophy(id); TQ.won[TQ.k]=1; if(TQ_SP.every(k=>TQ.won[k])) prgTrophy('tqpoli'); }
-  tqSave(); for(const e of TQ.E) if(e.t===(r===2?1-my:my)&&r!==1) e.cheer=6; tqEndCard(); }
+  tqSave(); try{ hsTeam(r,D.n); }catch(x){} for(const e of TQ.E) if(e.t===(r===2?1-my:my)&&r!==1) e.cheer=6; tqEndCard(); }
 
 /* ---------- each frame ---------- */
 function tqStep(dt){ if(!TQ.on) return; const B=TQ.B; if(!TQ.host){ tqGuestStep(dt); return; }
