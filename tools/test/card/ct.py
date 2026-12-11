@@ -5,7 +5,7 @@ import sys, os, mimetypes, json, time
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.dirname(HERE))
 from paths import BUILD, THREE128, QRCODE, OUTDIR
 from playwright.sync_api import sync_playwright
-w=sys.argv[1]; steps=open(sys.argv[2]).read().split('\n'); base={'madrid':'golf-madrid','valdecanas':'valdecanas','casterton':'casterton'}[w]
+w=sys.argv[1]; steps=open(sys.argv[2]).read().split('\n'); base={'madrid':'golf-madrid','valdecanas':'valdecanas','casterton':'sedberghprep'}[w]
 J=os.path.join(BUILD,'joaco_%s'%w); page_html=open(J+'/tarjeta/index.html').read(); game_html=open(J+'/index.html').read()
 three=open(THREE128).read()
 src=open(os.path.join(os.path.dirname(HERE),'mp2.py')).read(); exec(src[src.index('CONNS=[]'):src.index('with sync_playwright() as p:')])
@@ -95,7 +95,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pages={}; logs=[]
     for k in ('ABC' if any(l.strip().startswith('C:') for l in steps) else 'AB'):
-        ctx=b.new_context(viewport={'width':400,'height':820},device_scale_factor=2,geolocation={'latitude':40.4519,'longitude':-3.7545,'accuracy':4},permissions=['geolocation'])
+        ctx=b.new_context(viewport={'width':400,'height':820},device_scale_factor=2,service_workers='block',geolocation={'latitude':40.4519,'longitude':-3.7545,'accuracy':4},permissions=['geolocation'])
         pg=ctx.new_page(); pg.on('pageerror', lambda e,k=k: logs.append(k+' PAGEERROR: '+str(e)))
         pg.on('console', lambda m,k=k: logs.append(k+' console '+m.type+': '+m.text[:200]) if m.type=='error' else None)
         pg.route('**/qrcode.js', lambda r: r.fulfill(body=open(QRCODE).read() if os.path.exists(QRCODE) else '', content_type='application/javascript'))
@@ -130,8 +130,8 @@ with sync_playwright() as p:
                     rows=list(NBS['rows'].values()); print('cloud>', json.dumps({'grupos':[g['nombre'] for g in NBS['groups'].values()],'filas':len(rows),'partidas':sorted({r['id'] for r in rows if not r['b']}),'borradas':sorted({r['id'] for r in rows if r['b']}),'moviles':sorted({r['dev'] for r in rows}),'llamadas':{f:NBS['calls'].count(f) for f in set(NBS['calls'])}}, ensure_ascii=False))
             elif k=='geo':
                 who,la,lo=a.split(); pages[who].context.set_geolocation({'latitude':float(la),'longitude':float(lo),'accuracy':4})
-            elif k=='shot':
+            elif k in ('shot','shotv'):
                 who,name=a.split(); g=pages[who].evaluate("(()=>{ if(window.__vg){ try{ __vg.snapExpo&&__vg.snapExpo(); }catch(e){} __vg.ppRender(1/30); return 1; } return 0; })()")
-                pages[who].screenshot(path=os.path.join(OUTDIR,name+'.png'), full_page=not g, timeout=180000); print('shot',name)
+                pages[who].screenshot(path=os.path.join(OUTDIR,name+'.png'), full_page=(k=='shot' and not g), timeout=180000); print('shot',name)
         except Exception as e: print('FAIL', st[:70], str(e)[:400])
     print('\n'.join(logs[:20])); b.close()

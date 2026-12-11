@@ -130,16 +130,19 @@ def build(w):
 # the group's cloud (Supabase project joaco-org; tables and functions in card/nube.sql). The publishable key is public by design: without the group's code it reads nothing
 CLOUD=dict(url='https://zdlmpppkwfvtwkohwzct.supabase.co',key='sb_publishable_4M5hYAhlyWb3FlpdtMt5uQ_ZWUFROZY')
 CARDW={'valdecanas':dict(key='vg',salt='isla-de-valdecanas/sala/v1',topic='vgolf/1/',title='Isla de Valdecañas'),'madrid':dict(key='pm',salt='golf-madrid/sala/v1',topic='mgolf/1/',title='Golf en Madrid'),'casterton':dict(key='cl',salt='casterton/sala/v1',topic='cgolf/1/',title='Casterton y los Lagos')}
-def card_page(w,data='../data/',game='../'):
+CARDAPP={'valdecanas':('Tarjeta en directo · Isla de Valdecañas','Tarjeta isla'),'madrid':('Tarjeta en directo · Golf en Madrid','Tarjeta Madrid'),'casterton':('Tarjeta en directo · Casterton','Casterton')}
+def card_page(w,data='../data/',game='../',head='',app=None):
     C=os.path.join(E,'card'); t=open(os.path.join(C,'card.html')).read(); js=open(os.path.join(C,'card.js')).read(); geo=open(os.path.join(C,'geo.js')).read().split('if(typeof module')[0]; g2=open(os.path.join(C,'g2.js')).read(); js=js.replace('/*G2*/',g2)
     a=open(os.path.join(E,'g3e.js')).read(); lines=a.split('\n')
     pick=[l for l in lines if l.startswith(('const TE=new TextEncoder','function toHex','function mpRandId','async function mpSeal','async function mpOpen'))]
     net='\n'.join(pick)+'\n'+a[a.index('/* ---- a minimal MQTT 3.1.1 client'):a.index('/* ---- room state ---- */')]
     cw=CARDW[w]; cfg=dict(key=cw['key'],data=data,game=game,salt=cw['salt'],topic=cw['topic'],title=cw['title'],keys=[c['key'] for c in CARDW.values()],cloud=CLOUD)
+    cfg['home']=WORLDS[w]['site']+'tarjeta/'
+    if app: cfg['pwa']=app
     t=t.replace('{{TITLE}}',cw['title']).replace('/*CFG*/','window.CARD_CFG='+json.dumps(cfg,ensure_ascii=False)+';').replace('/*NET*/',net).replace('/*CARD*/',js.replace('/*GEO*/',geo))
-    return full(t,'width=device-width,initial-scale=1,viewport-fit=cover')
+    return full(t,'width=device-width,initial-scale=1,viewport-fit=cover',head=head)
 def build_card(w):
-    W=WORLDS[w]; jo=os.path.join(OUT,'joaco_'+w,'tarjeta'); os.makedirs(jo,exist_ok=True); open(os.path.join(jo,'index.html'),'w').write(card_page(w,W['joaco_path'],W['joaco_path'][:-len('data/')]))
+    W=WORLDS[w]; jo=os.path.join(OUT,'joaco_'+w,'tarjeta'); os.makedirs(jo,exist_ok=True); P=W.get('pwa'); open(os.path.join(jo,'index.html'),'w').write(card_page(w,W['joaco_path'],W['joaco_path'][:-len('data/')],head=pwa.card_head(P['scope'],CARDAPP[w][1]) if P else '',app=pwa.card_cfg(P['scope']) if P else None))
     rp=os.path.join(os.path.dirname(W['repo']),'tarjeta'); os.makedirs(rp,exist_ok=True); open(os.path.join(rp,'index.html'),'w').write(card_page(w).replace("data:'../data/'","data:'../data/'"))
     print(w,'tarjeta',os.path.getsize(os.path.join(jo,'index.html')))
 # the copy for playing without a connection (joaco.org only): manifest, icons and service worker, after the page, the data and the scorecard are written
@@ -147,6 +150,10 @@ def build_pwa(w):
     W=WORLDS[w]; P=W.get('pwa')
     if not P: return
     v,size=pwa.build(os.path.join(OUT,'joaco_'+w),P['scope'],P['name'],P['short'],P['desc'],P.get('lang','es'),P.get('icon','island')); print(w,'sin conexión',v,round(size/1048576,1),'MB')
+    if w in CARDW:
+        jo=os.path.join(OUT,'joaco_'+w); mp=json.load(open(os.path.join(jo,'data','card.json'))).get('map',{}).get('img')
+        v,size=pwa.build_card(jo,P['scope'],CARDAPP[w][0],CARDAPP[w][1],'Los resultados de tu partida real en directo: marcar golpes, putts, GPS, historial y la nube del grupo. Funciona sin conexión.','es',extra=tuple(x for x in (mp,'surface_core.rle') if x))
+        print(w,'tarjeta sin conexión',v,round(size/1048576,1),'MB')
 if __name__=='__main__':
     for w in (sys.argv[1:] or WORLDS):
         build(w)

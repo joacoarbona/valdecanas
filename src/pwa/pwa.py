@@ -101,3 +101,56 @@ def build(jo,scope,name,short,desc,lang='es',icon='island'):
     sw=open(os.path.join(E,'sw.js')).read().replace('__V__',v).replace('__PRE__',pre(scope)).replace('__SCOPE__',scope).replace('__CORE__',json.dumps(core)).replace('__OPT__',json.dumps(opt)).replace('__FONTS__',json.dumps(FONTS)).replace('__MB__',str(round(size/1048576,1)))
     open(os.path.join(jo,'sw.js'),'w').write(sw)
     return v,size
+
+# ---- the live scorecard as an app of its own (joaco.org/<world>/tarjeta/): light (a few MB), its own icon, opens from its copy and asks before updating ----
+def card_scope(scope): return scope+'tarjeta/'
+def card_pre(scope): return 'vt-'+scope.strip('/').replace('/','-')+'-'   # «vt-»: neither the game (vg-…) nor joaco.org (joaco-…) deletes it
+def card_cfg(scope): s=card_scope(scope); return {'sw':s+'sw.js','scope':s,'pre':card_pre(scope)}
+def card_head(scope,short):
+    s=card_scope(scope)
+    return ('<link rel="manifest" href="'+s+'manifest.webmanifest">\n<meta name="theme-color" content="#255d3c">\n'
+            '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="'+short+'">\n'
+            '<link rel="apple-touch-icon" href="'+s+'icons/icon-180.png">\n<link rel="icon" type="image/png" sizes="192x192" href="'+s+'icons/icon-192.png">\n')
+def icons_card(out,game):
+    """the icon of the world with a scorecard on top (our own drawing): white card, green band, a birdie circle and a bogey square"""
+    from PIL import Image, ImageDraw
+    def badge(im,box):
+        S=im.size[0]; x0,y0,x1,y1=[int(v*S) for v in box]; sh=Image.new('RGBA',im.size,(0,0,0,0)); ds=ImageDraw.Draw(sh); o=int(S*0.018)
+        ds.rounded_rectangle([x0+o,y0+o,x1+o,y1+o],radius=int(S*0.045),fill=(0,0,0,90)); im.alpha_composite(sh)
+        d=ImageDraw.Draw(im); r=int(S*0.045); d.rounded_rectangle([x0,y0,x1,y1],radius=r,fill=(255,255,255,255))
+        hb=int((y1-y0)*0.2); d.rounded_rectangle([x0,y0,x1,y0+hb],radius=r,fill=(37,93,60,255)); d.rectangle([x0,y0+hb-r,x1,y0+hb],fill=(37,93,60,255))
+        for i in range(3): cx=x0+(x1-x0)*(0.25+0.25*i); d.ellipse([cx-S*0.012,y0+hb/2-S*0.012,cx+S*0.012,y0+hb/2+S*0.012],fill=(255,255,255,255))
+        rows=4; ch=(y1-y0-hb)/rows; cw=(x1-x0)/3; lw=max(1,int(S*0.006))
+        for i in range(1,rows): y=y0+hb+ch*i; d.line([(x0+S*0.02,y),(x1-S*0.02,y)],fill=(206,214,203,255),width=lw)
+        for j in (1,2): x=x0+cw*j; d.line([(x,y0+hb+S*0.02),(x,y1-S*0.02)],fill=(206,214,203,255),width=lw)
+        for (i,j,k) in ((0,1,'o'),(1,2,'s'),(2,0,'-'),(3,1,'-'),(0,0,'-'),(1,0,'-'),(2,2,'o'),(3,2,'-')):
+            cx=x0+cw*(j+0.5); cy=y0+hb+ch*(i+0.5); q=min(cw,ch)*0.3
+            if k=='o': d.ellipse([cx-q,cy-q,cx+q,cy+q],outline=(42,111,135,255),width=int(S*0.012))
+            elif k=='s': d.rectangle([cx-q,cy-q,cx+q,cy+q],outline=(201,150,28,255),width=int(S*0.012))
+            d.line([(cx-q*0.45,cy),(cx+q*0.45,cy)],fill=(22,35,27,255),width=int(S*0.014))
+    W=1024; base=Image.open(os.path.join(game,'icon-512.png')).convert('RGBA').resize((W,W),Image.LANCZOS); badge(base,(0.4,0.38,0.95,0.95))
+    for n,sz in (('icon-180.png',180),('icon-192.png',192),('icon-512.png',512)): base.convert('RGB').resize((sz,sz),Image.LANCZOS).save(os.path.join(out,n))
+    m=Image.open(os.path.join(game,'icon-maskable-512.png')).convert('RGBA').resize((W,W),Image.LANCZOS); badge(m,(0.42,0.4,0.86,0.86))
+    m.convert('RGB').resize((512,512),Image.LANCZOS).save(os.path.join(out,'icon-maskable-512.png'))
+def build_card(jo,scope,name,short,desc,lang='es',extra=()):
+    """jo: build/joaco_<world>; the scorecard is already in jo/tarjeta/index.html and the icons of the game in jo/icons/"""
+    s=card_scope(scope); td=os.path.join(jo,'tarjeta'); ic=os.path.join(td,'icons'); os.makedirs(ic,exist_ok=True); icons_card(ic,os.path.join(jo,'icons'))
+    man={'name':name,'short_name':short,'description':desc,'lang':lang,'id':s,'start_url':s+'?app=1','scope':s,'display':'standalone','orientation':'portrait',
+         'background_color':'#f5f7f1','theme_color':'#255d3c',
+         'icons':[{'src':s+'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':s+'icons/icon-512.png','sizes':'512x512','type':'image/png'},
+                  {'src':s+'icons/icon-maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]}
+    open(os.path.join(td,'manifest.webmanifest'),'w').write(json.dumps(man,ensure_ascii=False,indent=1))
+    core=[]; size=0
+    def add(path,url):
+        nonlocal size; b=open(path,'rb').read(); size+=len(b); core.append([url,h(b)])
+    add(os.path.join(td,'index.html'),s)
+    for f in ('card.json',)+tuple(extra):
+        p=os.path.join(jo,'data',f)
+        if os.path.exists(p): add(p,scope+'data/'+f)
+    for n in ('icon-180.png','icon-192.png','icon-512.png'): add(os.path.join(ic,n),s+'icons/'+n)
+    opt=[QR,s+'manifest.webmanifest']
+    v=h(json.dumps(core).encode())[:10]
+    sw=open(os.path.join(E,'sw_card.js')).read().replace('__V__',v).replace('__PRE__',card_pre(scope)).replace('__SCOPE__',s).replace('__CORE__',json.dumps(core)).replace('__OPT__',json.dumps(opt)).replace('__FONTS__',json.dumps(FONTS)).replace('__MB__',str(round(size/1048576,1)))
+    open(os.path.join(td,'sw.js'),'w').write(sw)
+    return v,size
