@@ -1,0 +1,60 @@
+# Prueba de verdad de la nube del grupo de la tarjeta en directo (Supabase, proyecto joaco-org).
+# Solo a mano (Actions → «Nube: prueba completa» → Run workflow, o gh api …/dispatches): hace lo mismo que la tarjeta
+# con la clave publishable: permiso del navegador (CORS desde joaco.org), crear un grupo, verlo, subir una partida desde un móvil,
+# bajarla en otro, borrarla para todos y comprobar que el otro la ve borrada. Deja un grupo «Prueba automática (se borra)»:
+# se quita después con SQL (delete from public.golf_grupos where nombre = 'Prueba automática (se borra)', que borra también sus filas).
+name: "Nube: prueba completa"
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: https://zdlmpppkwfvtwkohwzct.supabase.co
+      KEY: sb_publishable_4M5hYAhlyWb3FlpdtMt5uQ_ZWUFROZY
+    steps:
+      - name: Crear, subir, bajar y borrar
+        shell: bash
+        run: |
+          set -u
+          fail(){ echo "::error::$1"; exit 1; }
+          rpc(){ curl -s -m 25 -o /tmp/o.json -w "%{http_code}" -X POST "$URL/rest/v1/rpc/$1" -H "apikey: $KEY" -H "Content-Type: application/json" -H "Origin: https://joaco.org" -d "$2"; }
+          AL=ABCDEFGHJKLMNPQRSTUVWXYZ23456789; CODE=""; for i in $(seq 16); do CODE="$CODE${AL:RANDOM%32:1}"; done
+          echo "Código de prueba: ${CODE:0:4}-…"
+          # 1. el navegador pide permiso (preflight) desde joaco.org
+          H=$(curl -s -m 25 -D - -o /dev/null -X OPTIONS "$URL/rest/v1/rpc/golf_ver" -H "Origin: https://joaco.org" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: apikey,content-type")
+          echo "$H" | head -1
+          echo "$H" | grep -qi '^access-control-allow-origin: \(\*\|https://joaco.org\)' || fail "El navegador no tendría permiso (CORS)"
+          echo "✓ CORS desde joaco.org"
+          # 2. crear el grupo
+          c=$(rpc golf_crear "{\"p_code\":\"$CODE\",\"p_nombre\":\"Prueba automática (se borra)\"}"); cat /tmp/o.json; echo
+          [ "$c" = 540 ] && fail "La nube está en pausa (540)"
+          [ "$c" = 200 ] || fail "Crear el grupo: HTTP $c"
+          grep -q '"nombre"' /tmp/o.json || fail "Crear el grupo: respuesta rara"
+          echo "✓ Grupo creado"
+          # 3. verlo con el código
+          c=$(rpc golf_ver "{\"p_code\":\"$CODE\"}"); cat /tmp/o.json; echo; [ "$c" = 200 ] || fail "Ver el grupo: HTTP $c"
+          echo "✓ Grupo visto con el código"
+          # 4. el móvil A sube una partida
+          R='{"id":"prueba-1","k":"pm","data":{"id":"prueba-1","k":"pm","c":0,"p":[{"id":"a1","n":"Prueba"}],"sc":{"a1":{"0":{"g":5,"p":2}}},"upd":1},"r":false}'
+          c=$(rpc golf_subir "{\"p_code\":\"$CODE\",\"p_dev\":\"pruebaa1\",\"p_rondas\":[$R]}"); cat /tmp/o.json; echo
+          [ "$c" = 200 ] || fail "Subir: HTTP $c"; grep -q '"n": *1' /tmp/o.json || fail "Subir: no se guardó"
+          echo "✓ Partida subida desde el móvil A"
+          # 5. el móvil B la baja
+          c=$(rpc golf_bajar "{\"p_code\":\"$CODE\",\"p_dev\":\"pruebab2\"}"); head -c 600 /tmp/o.json; echo
+          [ "$c" = 200 ] || fail "Bajar: HTTP $c"; grep -q 'prueba-1' /tmp/o.json || fail "Bajar: el móvil B no la ve"
+          grep -q '"g": *5' /tmp/o.json || fail "Bajar: llegan otros datos"
+          echo "✓ El móvil B la recibe con los resultados"
+          # 6. A la borra para todos y B la ve borrada
+          c=$(rpc golf_borrar "{\"p_code\":\"$CODE\",\"p_dev\":\"pruebaa1\",\"p_rondas\":[{\"id\":\"prueba-1\",\"k\":\"pm\"}]}"); cat /tmp/o.json; echo
+          [ "$c" = 200 ] || fail "Borrar: HTTP $c"
+          c=$(rpc golf_bajar "{\"p_code\":\"$CODE\",\"p_dev\":\"pruebab2\"}"); head -c 600 /tmp/o.json; echo
+          grep -q 'prueba-1' /tmp/o.json && grep -q '"b": *true\|"borrada": *true' /tmp/o.json || fail "El borrado no llega al móvil B"
+          echo "✓ Borrada para todos"
+          # 7. un código que no existe no ve nada
+          c=$(rpc golf_bajar "{\"p_code\":\"ZZZZZZZZZZZZZZZZ\",\"p_dev\":\"pruebab2\"}"); cat /tmp/o.json; echo
+          grep -q 'grupo-no-existe' /tmp/o.json || fail "Un código que no existe debería fallar"
+          echo "✓ Sin el código no se ve nada"
+          echo "Todo bien: la nube funciona de punta a punta."
