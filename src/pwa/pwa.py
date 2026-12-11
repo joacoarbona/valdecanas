@@ -19,6 +19,7 @@ def icons(out,style='island'):
     from PIL import Image, ImageDraw
     S=2048; im=Image.new('RGB',(S,S)); d=ImageDraw.Draw(im)
     if style=='valley': return icons_valley(out)
+    if style=='madrid': return icons_madrid(out)
     for y in range(S):  # sky to lake
         t=y/S
         if t<0.55: c=tuple(int(a+(b-a)*(t/0.55)) for a,b in zip((84,170,214),(196,231,245)))
@@ -52,6 +53,27 @@ def icons_valley(out):
     d.ellipse([S*0.56,S*0.69,S*0.84,S*0.75],fill=(168,222,118))                                                        # green
     d.rectangle([S*0.69,S*0.38,S*0.703,S*0.72],fill=(250,250,250))                                                     # pin
     d.polygon([(S*0.703,S*0.39),(S*0.86,S*0.44),(S*0.703,S*0.49)],fill=(226,74,58))                                    # flag
+    for n,sz in (('icon-180.png',180),('icon-192.png',192),('icon-512.png',512)): im.resize((sz,sz),Image.LANCZOS).save(os.path.join(out,n))
+    m=Image.new('RGB',(S,S),(18,58,82)); m.paste(im.resize((int(S*0.8),int(S*0.8)),Image.LANCZOS),(int(S*0.1),int(S*0.1)))
+    m.resize((512,512),Image.LANCZOS).save(os.path.join(out,'icon-maskable-512.png'))
+def icons_madrid(out):
+    """Golf en Madrid: the Guadarrama with snow in the distance, umbrella pines and a fairway with its flag (our own drawing, no landmarks)"""
+    from PIL import Image, ImageDraw
+    S=2048; im=Image.new('RGB',(S,S)); d=ImageDraw.Draw(im)
+    for y in range(S):  # warm sky
+        t=y/S; c=tuple(int(a+(b-a)*min(1,t/0.62)) for a,b in zip((70,140,214),(236,222,196))); d.line([(0,y),(S,y)],fill=c)
+    d.polygon([(0,S*0.5),(S*0.16,S*0.36),(S*0.3,S*0.44),(S*0.5,S*0.28),(S*0.7,S*0.42),(S*0.86,S*0.34),(S,S*0.44),(S,S*0.6),(0,S*0.6)],fill=(112,130,168))  # the sierra
+    for a,b,c in ((0.1,0.16,0.22),(0.42,0.5,0.58),(0.79,0.86,0.93)):                                                   # snow on the peaks
+        y=[0.36,0.28,0.34][[0.16,0.5,0.86].index(b)]; d.polygon([(S*a,S*(y+0.05)),(S*b,S*y),(S*c,S*(y+0.05)),(S*b,S*(y+0.03))],fill=(244,246,250))
+    d.polygon([(0,S*0.6),(S*0.35,S*0.54),(S*0.7,S*0.58),(S,S*0.55),(S,S),(0,S)],fill=(98,138,70))                         # monte
+    d.polygon([(0,S*0.86),(S*0.3,S*0.7),(S*0.62,S*0.66),(S,S*0.72),(S,S),(0,S)],fill=(124,184,84))                       # fairway
+    d.ellipse([S*0.52,S*0.66,S*0.86,S*0.74],fill=(168,222,118))                                                        # green
+    d.ellipse([S*0.18,S*0.74,S*0.34,S*0.8],fill=(230,212,160))                                                         # bunker
+    for x,y,r in ((0.13,0.5,0.11),(0.34,0.53,0.08),(0.93,0.5,0.1)):                                                    # umbrella pines
+        d.rectangle([S*(x-0.008),S*y,S*(x+0.008),S*(y+0.12)],fill=(96,70,52)); d.ellipse([S*(x-r),S*(y-0.05),S*(x+r),S*(y+0.04)],fill=(58,96,52))
+    d.rectangle([S*0.69,S*0.36,S*0.703,S*0.71],fill=(250,250,250))                                                     # pin
+    d.polygon([(S*0.703,S*0.37),(S*0.86,S*0.42),(S*0.703,S*0.47)],fill=(226,74,58))                                    # flag
+    d.ellipse([S*0.4,S*0.79,S*0.455,S*0.845],fill=(255,255,255))                                                       # ball
     for n,sz in (('icon-180.png',180),('icon-192.png',192),('icon-512.png',512)): im.resize((sz,sz),Image.LANCZOS).save(os.path.join(out,n))
     m=Image.new('RGB',(S,S),(18,58,82)); m.paste(im.resize((int(S*0.8),int(S*0.8)),Image.LANCZOS),(int(S*0.1),int(S*0.1)))
     m.resize((512,512),Image.LANCZOS).save(os.path.join(out,'icon-maskable-512.png'))

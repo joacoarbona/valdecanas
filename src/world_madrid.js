@@ -19,6 +19,7 @@ const WP={
   bstyle:'madrid', pineNoise:0.05, pineBase:0.22, treeFar:2600, treeChunk:256, coreTiles:16,
   files:{core:'ortho_core_4096.jpg',coreLow:'ortho_core_2048.jpg',wide:'ortho_region_4096.jpg',mapPhoto:'ortho_map_2048.jpg',mapPlan:'map_surface_2048.png'},
   kartCampo:'Circuito del club',
+  pwa:{url:'https://joaco.org/golf-madrid/',n:'Golf Madrid',mb:46,feat:'golf en los cuatro recorridos (partida con hándicap, retos, torneo familiar, «Ver hoyos» con el plan del hoyo), la ciudad, karts, bicis, caballos, circuitos, los disfraces y sus poderes, monedas y trofeos'},
   // bicis (J3): aparcabicis en las dos casas club y en la Casa de Campo, bike park en la Casa de Campo y dos sendas de bajada sacadas del relieve
   bikes:{racks:W=>[{n:'Casa club · Puerta de Hierro',p:[W.CLUBS.rc[0]+30,W.CLUBS.rc[1]+20],r:50},{n:'Casa club · Club de Campo',p:[W.CLUBS.cc[0]+30,W.CLUBS.cc[1]+20],r:50},{n:'Casa de Campo',p:[-1640,1960],r:60}],
     park:[-1560,1880,650,2.8], trails:[{n:'Senda de la Casa de Campo',near:[-1650,1950],r:420},{n:'Senda del monte',near:[-650,-950],r:900}]},

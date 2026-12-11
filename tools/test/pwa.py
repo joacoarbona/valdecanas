@@ -12,9 +12,9 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(o
 import pwa as PWA
 from playwright.sync_api import sync_playwright
 vw,vh=(sys.argv[1].split('x') if len(sys.argv)>1 else (1000,700))
-WORLD=os.environ.get('PWA_W','valdecanas')   # PWA_W=casterton: joaco.org/sedberghprep
-SC={'valdecanas':'valdecanas','casterton':'sedberghprep'}[WORLD]; PRE='vg-'+SC+'-'
-ARGS={'valdecanas':('Isla de Valdecañas Golf','Valdecañas','prueba','es','island'),'casterton':('Casterton and the Lakes','Casterton','test','en','valley')}[WORLD]
+WORLD=os.environ.get('PWA_W','valdecanas')   # PWA_W=casterton: joaco.org/sedberghprep; PWA_W=madrid: joaco.org/golf-madrid
+SC={'valdecanas':'valdecanas','casterton':'sedberghprep','madrid':'golf-madrid'}[WORLD]; PRE='vg-'+SC+'-'
+ARGS={'valdecanas':('Isla de Valdecañas Golf','Valdecañas','prueba','es','island'),'casterton':('Casterton and the Lakes','Casterton','test','en','valley'),'madrid':('Golf en Madrid','Golf Madrid','prueba','es','madrid')}[WORLD]
 site=tempfile.mkdtemp(); jo=os.path.join(site,SC); shutil.copytree(os.path.join(BUILD,'joaco_'+WORLD),jo)
 hits=[]
 class H(http.server.SimpleHTTPRequestHandler):

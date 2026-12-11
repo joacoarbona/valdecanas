@@ -1,0 +1,36 @@
+# La nube del grupo de la tarjeta en directo (Supabase, proyecto joaco-org, plan gratuito) se pausa si pasa una semana
+# con poco uso, y entonces no se pueden crear grupos ni subir partidas. Unas pocas llamadas al día la mantienen despierta.
+# Si ya está en pausa (HTTP 540), la ejecución falla y GitHub manda el correo de siempre: hay que reactivarla en el panel
+# de Supabase (proyecto joaco-org → Resume project). La llamada usa un código que no es de ningún grupo: la base de datos
+# contesta «grupo-no-existe», que es lo esperado. La clave es la publicable, la misma que va en la página.
+name: Nube del grupo despierta
+on:
+  schedule:
+    - cron: '17 6 * * *'
+    - cron: '43 18 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar a la nube
+        env:
+          URL: https://zdlmpppkwfvtwkohwzct.supabase.co
+          KEY: sb_publishable_4M5hYAhlyWb3FlpdtMt5uQ_ZWUFROZY
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            code=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 -X POST "$URL/rest/v1/rpc/golf_ver" \
+              -H "apikey: $KEY" -H 'Content-Type: application/json' --data '{"p_code":"DESPIERTANUBEGOLF"}' || true)
+            echo "Llamada $i: HTTP $code $(head -c 200 body.txt 2>/dev/null)"
+            if [ "$code" = "540" ]; then
+              echo "::error::La nube del grupo está en pausa: reactívala en el panel de Supabase (proyecto joaco-org → Resume project)."
+              exit 1
+            fi
+            if grep -q 'grupo-no-existe' body.txt 2>/dev/null; then ok=$((ok+1)); fi
+            [ $i -lt 3 ] && sleep 20
+          done
+          if [ $ok -eq 0 ]; then echo "::error::La nube del grupo no contesta como debe (mira las llamadas de arriba)."; exit 1; fi
+          echo "La nube del grupo está despierta ($ok de 3 llamadas contestadas)."

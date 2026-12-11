@@ -1,6 +1,6 @@
 """Two phones on the live scorecard through the in-test MQTT relay: python3 ct.py <world> <steps>
 steps: 'A: js' / 'B: js' (/ 'C: js', a third phone if any step uses it), 'wait: ms', 'geo: A lat lon', 'shot: A name', 'goto: B url-suffix',
-'cloud: off|on|dump|limit n' (the group's cloud is a copy of the Supabase functions of src/card/nube.sql, in memory)"""
+'cloud: off|on|paused|dump|limit n' (paused: every call answers 540, as Supabase does with a paused project; the group's cloud is a copy of the Supabase functions of src/card/nube.sql, in memory)"""
 import sys, os, mimetypes, json, time
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.dirname(HERE))
 from paths import BUILD, THREE128, QRCODE, OUTDIR
@@ -16,7 +16,7 @@ def data_route(route):
 ORIG='http://localhost:8124'
 # ---- the group's cloud: the five functions of src/card/nube.sql, same rules, in memory ----
 import hashlib, re, datetime
-NBS={'groups':{}, 'rows':{}, 'off':False, 'limit':600, 'calls':[]}
+NBS={'groups':{}, 'rows':{}, 'off':False, 'paused':False, 'limit':600, 'calls':[]}
 def nb_now(): return datetime.datetime.now(datetime.timezone.utc)
 def nb_iso(t): return t.isoformat()
 def nb_norm(c): return re.sub(r'[^A-Za-z0-9]','',c or '').upper()
@@ -83,6 +83,7 @@ def nb_route(route):
     req=route.request
     if req.method=='OPTIONS': route.fulfill(status=204, headers=CORS); return
     if NBS['off']: route.abort('internetdisconnected'); return
+    if NBS['paused']: NBS['calls'].append('540'); route.fulfill(status=540, body='{"message":"Project paused"}', headers=CORS, content_type='application/json'); return
     fn=req.url.split('/rpc/')[-1].split('?')[0]
     try: a=json.loads(req.post_data or '{}')
     except Exception: a={}
@@ -123,7 +124,7 @@ with sync_playwright() as p:
                 who,suf=a.split(' ',1); pages[who].goto(ORIG+'/'+base+'/'+suf); pages[who].wait_for_timeout(800)
             elif k=='wait': pages['A'].wait_for_timeout(int(a))
             elif k=='cloud':
-                if a in ('off','on'): NBS['off']=(a=='off'); print('cloud', a)
+                if a in ('off','on','paused'): NBS['off']=(a=='off'); NBS['paused']=(a=='paused'); print('cloud', a)
                 elif a.startswith('limit'): NBS['limit']=int(a.split()[1]); print('cloud limit', NBS['limit'])
                 elif a=='dump':
                     rows=list(NBS['rows'].values()); print('cloud>', json.dumps({'grupos':[g['nombre'] for g in NBS['groups'].values()],'filas':len(rows),'partidas':sorted({r['id'] for r in rows if not r['b']}),'borradas':sorted({r['id'] for r in rows if r['b']}),'moviles':sorted({r['dev'] for r in rows}),'llamadas':{f:NBS['calls'].count(f) for f in set(NBS['calls'])}}, ensure_ascii=False))

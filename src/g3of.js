@@ -1,4 +1,4 @@
-/* ================= F1 · app sin conexión (fase 1 del plan iPhone; Valdecañas y Casterton, con WP.pwa) ================= */
+/* ================= F1 · app sin conexión (fase 1 del plan iPhone; Valdecañas, Casterton y, desde el 11-dic, Madrid, con WP.pwa) ================= */
 // La copia de joaco.org lleva VG_CFG.pwa = {sw, scope}: un service worker (sw.js, que genera src/pwa/pwa.py) guarda la página, three.js r128, los datos de la isla y la
 // tarjeta en directo en la Cache Storage del navegador. Desde la pantalla de inicio del iPhone o del iPad el juego abre sin internet.
 // En el artefacto de claude.ai (o la copia del repo) no hay service worker: la pestaña explica cómo conseguir la app desde joaco.org.

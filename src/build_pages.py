@@ -32,6 +32,7 @@ WORLDS={
    world=('world_common.js','world_madrid.js'), data=ROOT+'/madrid/game/data', site='https://joaco.org/golf-madrid/', joaco_path='/golf-madrid/data/',
    files=('course.json','buildings.json','pools.json','ortho_core_4096.jpg','ortho_core_2048.jpg','ortho_region_4096.jpg','ortho_map_2048.jpg','map_surface_2048.png','card.json'),
    tiles=True, bins_opt=('city.bin',), repo=ROOT+'/madrid/game/index.html',
+   pwa=dict(scope='/golf-madrid/',name='Golf en Madrid',short='Golf Madrid',desc='Puerta de Hierro y el Club de Campo en 3D: los cuatro recorridos, la tarjeta en directo, karts, bicis y más. Funciona sin conexión.',icon='madrid'),
    texts=dict(TITLE='Golf en Madrid', CANVAS='Campos de golf de Puerta de Hierro y del Club de Campo en 3D',
      LOAD_LBL='Puerta de Hierro · Club de Campo · Madrid', LOAD_H1='Levantando los campos reales',
      INTRO_LBL='Madrid · Puerta de Hierro y Club de Campo', INTRO_H1='Golf en <span>Madrid</span>',

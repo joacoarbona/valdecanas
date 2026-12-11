@@ -1,0 +1,44 @@
+# Nube en pausa (11-dic): Supabase pausa el proyecto gratuito tras una semana sin uso y contesta 540. Crear el grupo falla y no sale el código:
+# la pantalla lo dice y se queda escrito; «Partida nueva» y Más dicen dónde se guarda la partida y qué código es cuál; al volver la nube, todo sube.
+# python3 tools/test/card/ct.py madrid tools/test/card/nube_pausa.txt (y valdecanas)
+cloud: paused
+goto: A tarjeta/
+goto: B tarjeta/
+wait: 600
+# Partida nueva: dónde se guarda, sin grupo
+A: (()=>{ const c=__card; c.go('new'); const F=c.ST.form; F.p[0].n='Joaquín'; F.p[0].hi=14; c.render(); const w=document.getElementById('newWhere'); return {hay:!!w, texto:w&&w.innerText, boton:!!(w&&w.querySelector('[data-nube]')), antesDeEmpezar:!!(w&&w.compareDocumentPosition(document.getElementById('go'))&Node.DOCUMENT_POSITION_FOLLOWING)}; })()
+shot: A pausa_nueva_sin_grupo
+# «Guardar también en la nube» lleva a la nube con la vuelta a la partida nueva
+A: (()=>{ document.querySelector('#newWhere [data-nube]').click(); const v=document.getElementById('view').innerText; return {vista:__card.ST.view, volver:!!document.getElementById('nbBackNew'), crear:v.includes('Crear el grupo'), enPausaEnLaGuia:v.includes('La nube está en pausa')}; })()
+# crear con la nube en pausa: no hay grupo, el motivo se queda escrito
+A: (async()=>{ const c=__card; document.getElementById('nbName').value='Los del sábado'; document.getElementById('nbNew').click(); for(let i=0;i<60&&c.NB.act;i++) await new Promise(r=>setTimeout(r,100)); await new Promise(r=>setTimeout(r,50)); const e=document.getElementById('nbCerr'); return {grupo:c.NB.g, aviso:e&&e.innerText, toast:document.getElementById('toast').textContent, boton:document.getElementById('nbNew').textContent}; })()
+shot: A pausa_crear
+cloud: dump
+# sin respuesta (otra avería): otro motivo, igual de claro
+cloud: off
+A: (async()=>{ const c=__card; document.getElementById('nbNew').click(); for(let i=0;i<60&&c.NB.act;i++) await new Promise(r=>setTimeout(r,100)); const e=document.getElementById('nbCerr'); return {grupo:c.NB.g, aviso:e&&e.innerText}; })()
+# entrar con un código mientras está en pausa
+cloud: paused
+B: (async()=>{ const c=__card; c.go('nube'); document.getElementById('nbCode').value='ABCD-EFGH-JKLM-NPQR'; document.getElementById('nbJoin').click(); for(let i=0;i<60&&c.NB.act;i++) await new Promise(r=>setTimeout(r,100)); const e=document.getElementById('nbCerr'); return {grupo:c.NB.g, aviso:e&&e.innerText}; })()
+B: (()=>{ document.getElementById('nbCode').value='ABC'; document.getElementById('nbJoin').click(); const e=document.getElementById('nbCerr'); return e&&e.innerText; })()
+# la nube vuelve: se crea, sale el código, el aviso se va y «Volver a la partida nueva» pasa a ser el botón principal
+cloud: on
+A: (async()=>{ const c=__card; document.getElementById('nbName').value='Los del sábado'; document.getElementById('nbNew').click(); for(let i=0;i<60&&(!c.NB.g||c.NB.busy||c.NB.act);i++) await new Promise(r=>setTimeout(r,100)); await new Promise(r=>setTimeout(r,200)); const v=document.getElementById('view').innerText, b=document.getElementById('nbBackNew'); return {grupo:c.NB.g&&c.NB.g.n, codigo:c.nbFmt(c.NB.g.c), codigoEnPantalla:v.includes(c.nbFmt(c.NB.g.c)), aviso:!!document.getElementById('nbCerr'), volver:b&&b.className, toast:document.getElementById('toast').textContent}; })()
+A: 'VAR:CODE='+__card.nbFmt(__card.NB.g.c)
+shot: A pausa_grupo_creado
+A: (()=>{ const c=__card; document.getElementById('nbBackNew').click(); const w=document.getElementById('newWhere'); return {vista:c.ST.view, jugador:c.ST.form.p[0].n, texto:w&&w.innerText, codigo:!!(w&&w.innerText.includes('{{CODE}}'))}; })()
+shot: A pausa_nueva_con_grupo
+# empezar: el aviso dice dónde se guarda y el código de 6 letras; Más lo repite y la partida sube
+A: (async()=>{ const c=__card; document.getElementById('go').click(); await new Promise(r=>setTimeout(r,600)); const t=document.getElementById('toast').textContent; c.setScore(c.ST.r.p[0].id,0,{g:5,p:2}); return {toast:t, codigo6:t.includes(c.ST.r.code)}; })()
+A: (async()=>{ const c=__card; for(let i=0;i<80&&c.nbPending();i++) await new Promise(r=>setTimeout(r,100)); await new Promise(r=>setTimeout(r,300)); c.go('more'); const w=document.getElementById('roundWhere'); return {pendientes:c.nbPending(), texto:w&&w.innerText, boton:!!(w&&w.querySelector('[data-nube]'))}; })()
+shot: A pausa_mas
+cloud: dump
+# se vuelve a dormir: apuntar sigue guardando en el móvil y el estado lo dice; al volver, sube sola
+cloud: paused
+A: (async()=>{ const c=__card; c.setScore(c.ST.r.p[0].id,1,{g:4,p:1}); for(let i=0;i<100&&!c.NB.err;i++) await new Promise(r=>setTimeout(r,100)); c.render(); const w=document.getElementById('roundWhere'); return {err:c.NB.err, pendientes:c.nbPending(), enElMovil:!!c.allRounds()[c.ST.r.id].sc[c.ST.r.p[0].id][1], texto:w&&w.innerText}; })()
+shot: A pausa_otra_vez
+cloud: on
+A: (async()=>{ const c=__card; await c.nbSync(); c.render(); const w=document.getElementById('roundWhere'); return {err:c.NB.err, pendientes:c.nbPending(), texto:w&&w.innerText}; })()
+cloud: dump
+# guía y glosario
+A: (()=>{ const c=__card; c.go('guide'); const v=document.getElementById('view').innerText; return {dosCodigos:v.includes('Dos códigos'), enPausa:v.includes('En pausa:'), glosPausa:v.includes('Nube en pausa'), glosCodigo:v.includes('Código de la partida'), crearDesdeNueva:v.includes('«Partida nueva» → Dónde se guarda')}; })()
