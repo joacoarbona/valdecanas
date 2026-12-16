@@ -15,7 +15,7 @@ const WP={
   coreSat:0.92, grassSat:1.0,   // the drawn ground is already as green as the satellite saw it
   bstyle:'lune', walls:true, extraJSON:['walls.json'], kick:true,
   // S2: the school's main building (osm92) has its rooms inside; its door is on the side of the car park
-  school:{id:'osm92', n:'Casterton, Sedbergh Prep', ref:[-85,77]}, cuentas:{}, carParks:true, pwa:{url:'https://joaco.org/sedberghprep/',n:'Casterton',mb:45,feat:'golf (partida con hándicap, prácticas, footgolf y rugbygolf), el colegio y la Grange por dentro, caballos, saltos y rutas, el dron, volar, karts, bicis, uniformes, deportes, Sedbergh y la Wilson Run, cuentas, monedas y trofeos'}, ukCars:true, rhd:true,
+  school:{id:'osm92', n:'Casterton, Sedbergh Prep', ref:[-85,77]}, cuentas:{}, carParks:true, pwa:{url:'https://joaco.org/sedberghprep/',n:'Casterton',mb:62,feat:'golf (partida con hándicap, prácticas, footgolf y rugbygolf), el colegio y la Grange por dentro, caballos, saltos y rutas, el dron, volar, karts, bicis, uniformes, deportes, Sedbergh y la Wilson Run, y Windermere con sus barcos, cuentas, monedas y trofeos'}, ukCars:true, rhd:true,
   // S3: walls and gates, the riding centre (searched near arena), the routes of course.json and the places with a board
   dataEn:{exact:{'Campo de prácticas':'Driving range','Prácticas':'Range',
     'Metros desde barras amarillas, de la tarjeta del club (en yardas, pasadas a metros). Los 9 hoyos se juegan dos veces.':'Metres from the yellow tees, from the club scorecard (in yards, turned into metres). The 9 holes are played twice.',
@@ -26,7 +26,7 @@ const WP={
     'Holy Trinity y Casterton Grange':'Holy Trinity and Casterton Grange','Por el valle hasta Barbon':'Along the valley to Barbon','Al círculo de piedras':'To the stone circle',
     'The Epic (7 millas)':'The Epic (7 miles)','The Mini Epic (2 millas)':'The Mini Epic (2 miles)','Campo del colegio':'School field',
     'Entrenamiento: subida al Winder':'Training: the climb of Winder','Del colegio al Winder':'From the school to Winder','Del Winder a Arant Haw':'From Winder to Arant Haw',
-    'Al castillo de Castlehaw':'To Castlehaw castle','Por el Rawthey hasta Millthrop':'Along the Rawthey to Millthrop','Al Sedbergh Golf Club':'To Sedbergh Golf Club',
+    'Al castillo de Castlehaw':'To Castlehaw castle','Por el Rawthey hasta Millthrop':'Along the Rawthey to Millthrop','Al Sedbergh Golf Club':'To Sedbergh Golf Club','De Bowness a Orrest Head':'From Bowness to Orrest Head','Al mirador de Biskey Howe':'To the Biskey Howe viewpoint','Por la orilla a Cockshott Point':'Along the shore to Cockshott Point','De Bowness a Blackwell':'From Bowness to Blackwell','Del ferry a la Claife Viewing Station':'From the ferry to Claife Viewing Station','Al Windermere Golf Club':'To Windermere Golf Club',
     'Metros medidos sobre el plano de OpenStreetMap; el par que falta en el plano, por la longitud del hoyo y el par total del club.':'Metres measured on the OpenStreetMap plan; the pars missing from the plan, from the length of the hole and the club\'s total par.'},
     re:[['^Segunda vuelta al hoyo (\\d+): mismas calles, green y bandera\\.$','Back nine: hole $1 again, same fairway, green and flag.'],['^Mismo green y bandera que el hoyo (\\d+), desde otro tee\\.$','Same green and flag as hole $1, from another tee.'],['^Río (.+)$','River $1']]},
   uniform:{}, team:{}, s6:{},
@@ -198,4 +198,77 @@ if(VG_ZONE==='sedbergh'){
   });
   delete WP.kick; delete WP.school; delete WP.team;
   try{ const set=()=>{ const l=document.querySelector('#loading .lbl'); if(l) l.textContent='Sedbergh · Howgill Fells · Cumbria'; }; set(); document.addEventListener('DOMContentLoaded',set); }catch(e){}
+}
+
+/* ================= S8 · Windermere, the third zone: Bowness-on-Windermere, the lake and Windermere Golf Club =================
+   Loaded when VG_ZONE is 'windermere' (data in data/windermere/). Game frame: x = east, z = south, metres from British National
+   Grid 340200 E, 497200 N (Bowness Bay). The lake (its level, the piers, the craft, the steamer, the ferry, the regatta) is g3lk.js. */
+if(VG_ZONE==='windermere'){
+  Object.assign(WP,{zone:'windermere', zoneTitle:'Windermere', lat:54.3625, lon:-2.9205, center:[0,0], centerY:160, orbitR:2600, droneR:800,
+    ranges:[{n:'Fells de Langdale y Coniston (al oeste)',x:[-20000,-5000],z:[-10000,8000]},{n:'Fairfield y Red Screes (al norte)',x:[-4000,6000],z:[-16000,-7000]},{n:'Claife Heights (al otro lado del lago)',x:[-3500,-1500],z:[-3000,3000]},{n:'Bahía de Morecambe (al sur)',x:[-10000,15000],z:[18000,40000]}],
+    horses:[], wildlife:{rabbits:10,deer:3},
+    pwa:Object.assign({},WP.pwa),
+    lake:{isleD:'La isla más grande del lago, privada, con la casa redonda que construyó Thomas English en 1774: dicen que es la primera casa del todo redonda de Inglaterra.'},
+    campo:{arena:false, places:[
+      {id:'orrest',n:'Orrest Head',p:[1221,-2157],look:[-812,522],sub:'Mirador de 238 m sobre el lago',d:'El monte pequeño sobre el pueblo de Windermere, con una de las mejores vistas del lago y de los fells de enfrente. Alfred Wainwright, el autor de las famosas guías a pie del Lake District, vio desde aquí los fells por primera vez en 1930.'},
+      {id:'biskey',n:'Biskey Howe',p:[547,212],look:[-812,522],sub:'Mirador sobre Bowness',d:'Una roca encima del pueblo con vistas a la bahía de Bowness, a Belle Isle y a los fells del otro lado del lago.'},
+      {id:'postknott',n:'Post Knott',p:[489,791],look:[-812,522],sub:'Mirador entre los árboles',d:'Un alto pequeño entre Bowness y el club de golf, desde donde se ve el lago entre los árboles.'},
+      {id:'martin',n:"St Martin's Church",p:[35,294],sub:'La iglesia de Bowness',d:'La iglesia del pueblo, reconstruida en 1483, con vidrieras de la Edad Media. Está en el centro de Bowness, a dos pasos de los muelles.'},
+      {id:'cockshott',n:'Cockshott Point',p:[-600,770],look:[-812,522],sub:'Prado a la orilla del lago',d:'Un prado y un bosquecillo junto al agua, al sur de la bahía de Bowness, frente a Belle Isle. Desde aquí se ve pasar el ferry.'},
+      {id:'ferrynab',n:'Ferry Nab',p:[-596,1376],look:[-1112,1495],sub:'El embarcadero del ferry',d:'De aquí sale el ferry que cruza el lago hasta Ferry House, en la orilla oeste, camino de Far Sawrey. En este sitio hay ferry desde hace siglos; hoy lleva coches, bicis y gente.'},
+      {id:'claife',n:'Claife Viewing Station',p:[-1356,1730],look:[-625,1389],sub:'Mirador de la década de 1790',d:'Las ruinas de un mirador sobre el embarcadero del ferry, en la orilla oeste. Sus ventanas tenían cristales de colores para ver el lago con la luz de las distintas estaciones del año.'},
+      {id:'blackwell',n:'Blackwell',p:[-169,2632],sub:'Casa del movimiento Arts and Crafts',d:'Una casa de 1898-1900 del arquitecto M. H. Baillie Scott, hoy un museo de artes decorativas, en una ladera con vistas al lago.'},
+      {id:'jetty',n:'Windermere Jetty Museum',p:[31,-444],sub:'Museo de barcos',d:'Un museo de barcos de vapor, de vela y de motor de Windermere, algunos de más de 150 años, junto al agua al norte de Bowness.'}]},
+    fly:{ceilAbove:'ground', zones:W=>[{n:'Bowness',p:W.FLYB||[300,-300],r:160,c:['heli','car','drone']},{n:'Club de golf',p:W.GOLFC||[1740,-1040],r:160,c:['heli','car','drone']}]},
+    mapCol:WP.mapCol, legend:[['water','Agua: el lago Windermere, sus bahías y los arroyos']].concat(WP.legend.slice(1)),
+    about:{t:'Windermere',h:({BLD,W})=>`
+    <p>Windermere es el lago natural más grande de Inglaterra: unos 18 km de norte a sur, hasta 1,5 km de ancho y en algunos sitios más de 60 m de hondo, en el corazón del Lake District. Bowness-on-Windermere es el pueblo de su orilla este, con sus muelles, sus barcas y sus barcos de pasajeros, a unos 28 km al noroeste de Casterton.</p>
+    <h3>Qué hay</h3>
+    <ul><li><b>El lago</b> (botón El lago): barcas de remos, lanchas (con el límite de 10 millas por hora del lago) y windsurf en la bahía de Bowness; el barco del lago, que da la vuelta a Belle Isle; el ferry, que cruza el lago con coches; y la regata en la bahía de Bowness.</li>
+    <li><b>Bowness</b>: sus calles de piedra y pizarra, la iglesia de St Martin's, los muelles y Cockshott Point, con carteles.</li>
+    <li><b>Belle Isle</b>, la isla grande, con su casa redonda (privada: se ve desde el agua).</li>
+    <li><b>Miradores</b>: Orrest Head, sobre el pueblo de Windermere, y Biskey Howe, sobre Bowness; y al otro lado del lago, la Claife Viewing Station.</li>
+    <li><b>Windermere Golf Club</b>: sus hoyos tal como están en el plano, con el par del club.</li>
+    <li><b>Rutas</b> a pie, a caballo o en bici, y <b>volar</b> en helicóptero, coche volador o dron desde Bowness y el club de golf, y el vuelo rápido a Casterton y a Sedbergh.</li></ul>
+    <h3>Qué sale de datos reales</h3>
+    <ul><li><b>Relieve:</b> el LIDAR de la Environment Agency, con 1 m de detalle (aquí, cada 4 m); el fondo del lago es inventado (baja poco a poco desde la orilla).</li><li><b>Casas:</b> ${BLD.length.toLocaleString('es-ES')} edificios de OpenStreetMap y del Ordnance Survey, con la altura del LIDAR.</li><li><b>Árboles:</b> ${W.TREES.length.toLocaleString('es-ES')} copas del LIDAR.</li><li><b>Muelles, ferry e islas:</b> de OpenStreetMap.</li><li><b>Suelo:</b> dibujado con el color del satélite Sentinel-2 y el relieve del LIDAR.</li></ul>
+    <p class="src">Datos: relieve y LIDAR © Environment Agency (Open Government Licence) · región: Copernicus GLO-30 · color: Copernicus Sentinel-2 · casas, caminos, muelles y campo de golf © colaboradores de OpenStreetMap (ODbL) y OS OpenMap Local (OGL).</p>`},
+    afterLoad(W){
+      const PO=(W.course.pois||[]); const find=(re,k)=>PO.find(p=>re.test(p.n)&&(!k||p.k.startsWith(k)));
+      const golf=find(/Windermere Golf/i,'golf')||find(/Golf/i,'golf'); W.GOLFC=golf?golf.p:[1740,-1040];
+      const lk=W.course.lake||{}; const bw=(lk.boats&&lk.boats.row&&lk.boats.row[0])||[0,0]; W.BOWN=[bw[0],bw[1]];
+      W.FLYB=W.FLYB||[bw[0]+260,bw[1]-120];
+      const L=(n,x,z,dy)=>({n,p:[x,W.terrain(x,z)+(dy||14),z]});
+      W.POIS=[L('Bowness-on-Windermere',W.BOWN[0]+120,W.BOWN[1]-60,26)]; if(golf) W.POIS.push(L('Windermere Golf Club',golf.p[0],golf.p[1],14));
+      if(lk.isle) W.POIS.push({n:lk.isle.n||'Belle Isle',p:[lk.isle.c[0],(lk.level||40)+26,lk.isle.c[1]]});
+      for(const [re,lab,dy] of [[/^Orrest Head$/,'Orrest Head (238 m)',12],[/^Biskey Howe$/,'Biskey Howe',10],[/Claife.*Station/i,'Claife Viewing Station',10],[/^Cockshott Point$/,'Cockshott Point',8],[/Saint Martin|St\.? Martin/i,"Iglesia de St Martin's",22],[/^Blackwell/,'Blackwell',18],[/Windermere Jetty/i,'Windermere Jetty Museum',14]]){ const p=find(re); if(p) W.POIS.push(L(lab,p.p[0],p.p[1],dy)); }
+    },
+    buggySpots({rows,atTee,W}){ rows(W.BOWN[0]+60,W.BOWN[1]-40,3); rows(W.GOLFC[0]+20,W.GOLFC[1]+20,3); const F=W.course.lake&&W.course.lake.ferry; if(F) rows(F.ra[0],F.ra[1],2); for(const C of W.COURSES) for(const n of [1,10]) if(C.holes[n-1]!==undefined) atTee(C.holes[n-1]); },
+    goldSpots({add,T,W,BLD,insideGoldSpot,spots}){
+      const PO=(W.course.pois||[]); const at=(re,txt,dy)=>{ const p=PO.find(q=>re.test(q.n)); if(p) add(p.p[0],T(p.p[0],p.p[1])+(dy||1.0),p.p[1],txt); return p; };
+      at(/^Orrest Head$/,'En lo alto de Orrest Head, el mirador sobre el lago'); at(/^Biskey Howe$/,'En el mirador de Biskey Howe, sobre Bowness'); at(/Claife.*Station/i,'En la Claife Viewing Station, al otro lado del lago: cruza en el ferry');
+      at(/^Cockshott Point$/,'En Cockshott Point, a la orilla del lago'); at(/Saint Martin|St\.? Martin/i,"Junto a la iglesia de St Martin's");
+      const lk=W.course.lake||{};
+      if(lk.isle) add(lk.isle.c[0],T(lk.isle.c[0],lk.isle.c[1])+1.2,lk.isle.c[1],'En Belle Isle: solo se llega nadando o en barca');
+      if(lk.race&&lk.race.gates.length>4){ const g=lk.race.gates[4]; add(g[0],(lk.level||40)+0.6,g[1],'Flotando en el lago, detrás de la isla: en barca o nadando'); }
+      if(lk.ferry){ const f=lk.ferry; add((f.a[0]+f.b[0])/2,(lk.level||40)+0.6,(f.a[1]+f.b[1])/2,'En medio del lago, en la línea del ferry'); }
+      if(lk.berth) add(lk.berth[0],(lk.level||40)+9.5,lk.berth[1],'En la chimenea del barco del lago, cuando está atracado');
+      if(W.HOLES.length){ const H=W.HOLES[W.HOLES.length-1]; add(H.gx,T(H.gx,H.gz)+1.0,H.gz,'En el último green del Windermere Golf Club'); }
+      { const q=insideGoldSpot([W.BOWN[0]+250,W.BOWN[1]-150]); if(q){ add(q.x,q.y,q.z,'En el salón de una casa de Bowness: busca el haz dorado que sale del tejado y entra'); if(spots.length) spots[spots.length-1].vb=q.b; } }
+    },
+    introWire(){ const q=(s)=>document.querySelector(s); const set=(s,t)=>{ const e=q(s); if(e) e.textContent=t; };
+      set('#intro .lbl','Windermere · Bowness · Lake District'); set('#intro p','Bowness-on-Windermere y el lago más grande de Inglaterra, a 28 km de Casterton, con su relieve, sus casas, sus árboles, sus muelles y su ferry de datos reales. Rema por la bahía, da la vuelta a Belle Isle en el barco del lago, cruza en el ferry con el coche o juega el Windermere Golf Club.');
+      set('#btnPlay b','Explorar Windermere'); set('#btnPlay span','Salta de la avioneta sobre Bowness y el lago, y recórrelo a pie, en barca o en buggy'); set('#stTitle','Windermere'); set('#mapHead h2','Mapa de Windermere'); }
+  });
+  Object.assign(WP.T,{
+    loadData:'Descargando los datos de Windermere…', loadRegion:'El lago, los fells y la bahía de Morecambe…',
+    landed:['¡En Windermere!','Coge una barca en Bowness, sube al barco del lago o cruza en el ferry'], walking:'Paseando por Bowness', notJumped:'aún no ha saltado sobre Windermere',
+    place:'Windermere', where:'en Windermere', mapTitle:'Mapa de Windermere', invite:'Windermere y Bowness', samePlace:'Windermere', onGround:'En Windermere',
+    sounds:'gaviotas y patos en el lago, los motores de los barcos y el viento', exploreMode:'Explorar Windermere',
+    guideIntro:'Es Windermere, en el Lake District (Cumbria, norte de Inglaterra): Bowness-on-Windermere, el lago con sus barcos y su ferry, Belle Isle y el Windermere Golf Club, a unos 28 km de Casterton. Se llega y se vuelve con el vuelo rápido en helicóptero.',
+    glossary:WP.T.glossary+'<dt>Lake District</dt><dd>La región de lagos y montes (fells) del noroeste de Inglaterra; Parque Nacional y Patrimonio de la Humanidad.</dd><dt>Belle Isle</dt><dd>La isla grande de Windermere, frente a Bowness, con una casa redonda de 1774. Es privada.</dd><dt>Mirador</dt><dd>Un sitio alto desde donde se ve el paisaje, como Orrest Head o Biskey Howe.</dd>',
+    cardNote:'Los hoyos del Windermere Golf Club con el par del plano.', poster:'Windermere · Bowness', horsesWhere:'no hay caballos en esta zona'
+  });
+  delete WP.kick; delete WP.school; delete WP.team; delete WP.s6;
+  try{ const set=()=>{ const l=document.querySelector('#loading .lbl'); if(l) l.textContent='Windermere · Bowness · Lake District'; }; set(); document.addEventListener('DOMContentLoaded',set); }catch(e){}
 }

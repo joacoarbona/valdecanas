@@ -590,6 +590,7 @@ function updateCamera(dt){
   else if(S.mode==='kick'){ k=fgCam(); }
   else if(S.mode==='team'){ k=tqCam(); }
   else if(S.mode==='sx'){ k=sxCam(); }
+  else if(S.mode==='deck'){ k=lkCam(); }
   else if(S.mode==='ox'){ k=oxCam(); }
   else if(S.mode==='sled'){ k=snCam(); }
   else if(S.mode==='pas'){ thirdPerson(PAS.kind==='fly'?15:PAS.kind==='drive'?8.5:7.6,Math.max(0.14,camS.pitch),2.2,0); k=8; }
@@ -620,7 +621,7 @@ function tip(text,ms){ const bc=document.body.classList; if(bc.contains('race')|
 function refreshHUD(){
   const m=S.mode; const golfMode=['aim','swing','flight','wait'].includes(m)&&!(m==='wait'&&S.g.after==='holed');
   $('intro').hidden=m!=='menu';
-  $('hud').hidden=!(['plane','fall','glide','walk','drive','ride','jet','ski','pas','bike','fly','pow','ox','sled','team','sx'].includes(m)||(m==='wait'&&S.g.after==='holed')); $('fishHud').hidden=m!=='fish';
+  $('hud').hidden=!(['plane','fall','glide','walk','drive','ride','jet','ski','pas','bike','fly','pow','ox','sled','team','sx','deck'].includes(m)||(m==='wait'&&S.g.after==='holed')); $('fishHud').hidden=m!=='fish';
   $('golf').hidden=!golfMode;
   $('exploreHud').hidden=m!=='drone'; $('viewHud').hidden=m!=='view'; $('rkHud').hidden=m!=='racket'; $('repHud').hidden=m!=='replay'; $('photoHud').hidden=m!=='photo'; $('rrHud').hidden=m!=='rround'; if(m!=='walk'&&m!=='aim') $('repBtn').hidden=true;
   const onFoot=m==='walk'||m==='pow'||m==='ox', drv=m==='drive'||m==='jet'||m==='ski';
@@ -684,14 +685,15 @@ function goFromMenu(){ const q=goMenuK(); if(!q) return; closeModal(); hideMap()
 function computeAction(){
   let k=null, ref=null, label='';
   const m=S.mode; if(GOB_AIR.includes(m)) GOB.air=performance.now();
-  if(m==='drive'){ k='exitBuggy'; label=KART.on&&!KART.done?'Abandonar':'Bajar'; if(KART.on&&KART.item&&!KART.done){ k='kartItem'; label=kbActLabel(); } }
+  if(m==='deck'){ const q=lkAct(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
+  else if(m==='drive'){ k='exitBuggy'; label=KART.on&&!KART.done?'Abandonar':'Bajar'; if(KART.on&&KART.item&&!KART.done){ k='kartItem'; label=kbActLabel(); } else if(LK.ok&&!KART.on){ const q=lkAct(); if(q){ k=q.k; ref=q.ref; label=q.label; } } }
   else if(m==='fly'){ const q=flAct(); if(q){ k=q.k; label=q.label; } }
   else if(m==='pow'){ const q=pwAct(); if(q){ k=q.k; label=q.label; } }
   else if(m==='ox'){ const q=oxAct(); if(q){ k=q.k; label=q.label; } }
   else if(m==='sled'){ const q=snAct(); if(q){ k=q.k; label=q.label; } }
   else if(m==='ride'){ k='dismount'; label='Bajar'; }
   else if(m==='bike'){ k='bkOff'; label=BK.run&&BK.run.st==='run'?'Abandonar':'Bajar'; }
-  else if(m==='jet'){ k='exitJet'; label=P.jet&&WCR[P.jet.type||'jet'].sail?'Dejar la tabla':'Bajar'; }
+  else if(m==='jet'){ k='exitJet'; label=P.jet&&WCR[P.jet.type||'jet'].sail?'Dejar la tabla':'Bajar'; if(LK.ok){ const q=lkAct(); if(q){ k=q.k; ref=q.ref; label=q.label; } } }
   else if(m==='ski'){ k='stopSki'; label='Soltar la cuerda'; }
   else if(m==='pas'){ k='pasOff'; label='Bajarte'; }
   else if(m==='walk'&&EP.on&&epRacing()){ }
@@ -708,6 +710,7 @@ function computeAction(){
     if(!k){ let best=null,bd=3.4; for(const b of buggies){ if(b.remoteBy) continue; const d=Math.hypot(P.x-b.x,P.z-b.z); if(d<bd){ bd=d; best=b; } } if(best){ k='buggy'; ref=best; label=best.type?'Conducir '+VEH[best.type].n.toLowerCase():'Conducir'; } }
     if(!k){ let bd=9; for(const H of W.HOLES){ const tp=teePos(H); const d=Math.min(Math.hypot(P.x-tp[0],P.z-tp[1]),Math.hypot(P.x-H.tx,P.z-H.tz)); if((d<bd-0.01||(d<bd+0.01&&H.i===g.next)) && g.hole!==H.i){ bd=d; k='start'; ref=H.i; label='Jugar '+holeLabel(H).toLowerCase(); } } }
     if(!k){ const q=pasNear(); if(q){ k='pas'; ref=q; label=q.label; } }
+    if(!k && LK.ok){ const q=lkAct(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k && JET.list.length){ const J=jetNear(); if(J){ k='jet'; ref=J; label=WCR[J.type||'jet'].act; } }
     if(!k && skiNear()){ k='ski'; label='Esquí acuático'; }
     if(!k && fishSpot()){ k='fish'; label='Pescar'; }
@@ -731,7 +734,7 @@ function computeAction(){
 }
 function doAction(){
   ensureAudio(); computeAction();
-  if(actKind&&actKind.startsWith('sx')){ sxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tq')){ tqDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hx')){ hxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sch')){ schDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hr')){ hrDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('bk')){ bkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('fl')){ flDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hl')){ hlDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('pw')){ pwDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tg')){ tgDo(actKind,actRef); return; } if(actKind==='mgTee'){ mgGo(actRef); return; } if(actKind==='tsOpen'){ tsOpen(actRef); return; } if(actKind==='nvGift'){ nvOpen(actRef); return; } if(actKind&&actKind.startsWith('sn')){ snDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ox')){ oxDo(actKind); return; } if(actKind&&actKind.startsWith('an')){ anDo(actKind,actRef); return; }
+  if(actKind&&actKind.startsWith('lk')){ lkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sx')){ sxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tq')){ tqDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hx')){ hxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sch')){ schDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hr')){ hrDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('bk')){ bkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('fl')){ flDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hl')){ hlDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('pw')){ pwDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tg')){ tgDo(actKind,actRef); return; } if(actKind==='mgTee'){ mgGo(actRef); return; } if(actKind==='tsOpen'){ tsOpen(actRef); return; } if(actKind==='nvGift'){ nvOpen(actRef); return; } if(actKind&&actKind.startsWith('sn')){ snDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ox')){ oxDo(actKind); return; } if(actKind&&actKind.startsWith('an')){ anDo(actKind,actRef); return; }
   if(actKind==='kartItem'){ kartUseItem(); return; } if(actKind==='pas'){ pasBoard(actRef); return; } if(actKind==='pasOff'){ pasOff(); return; }
   if(actKind==='exitBuggy') exitBuggy();
   else if(actKind==='enterHouse') goInside(actRef);
@@ -760,6 +763,7 @@ function statusText(){
   else if(m==='fly'){ const q=flStatus(); t=q[0]; s=q[1]; }
   else if(m==='pow'){ const q=pwStatus(); t=q[0]; s=q[1]; }
   else if(m==='sx'){ const q=sxStatus(); t=q[0]; s=q[1]; }
+  else if(m==='deck'){ const q=lkStatus(); t=q[0]; s=q[1]; }
   else if(m==='team'){ const q=tqStatus(); t=q[0]; s=q[1]; }
   else if(m==='ox'){ const q=oxStatus(); t=q[0]; s=q[1]; }
   else if(m==='sled'){ const q=snStatus(); t=q[0]; s=q[1]; }
@@ -792,7 +796,7 @@ function buildMaps(imgPhoto,imgPlan){
   const cq=document.createElement('canvas'); cq.width=W_; cq.height=H_; const q=cq.getContext('2d'); q.fillStyle=MAP.bg||MAPCOL.water; q.fillRect(0,0,W_,H_);
   const [a0,b0]=m2c(W.CORE[0],W.CORE[1],W_,H_), [a1,b1]=m2c(W.CORE[0]+W.CORE[2],W.CORE[1]+W.CORE[2],W_,H_);
   q.imageSmoothingEnabled=false; q.drawImage(imgPlan,a0,b0,a1-a0,b1-b0); q.imageSmoothingEnabled=true;
-  q.fillStyle=MAPCOL.water; for(const p of W.PONDS){ q.beginPath(); p.poly.forEach((pt,i)=>{ const [x,y]=m2c(pt[0],pt[1],W_,H_); i?q.lineTo(x,y):q.moveTo(x,y); }); q.closePath(); q.fill(); }
+  q.fillStyle=MAPCOL.water; for(const p of W.PONDS){ q.beginPath(); for(const R of [p.poly].concat(p.holes||[])){ R.forEach((pt,i)=>{ const [x,y]=m2c(pt[0],pt[1],W_,H_); i?q.lineTo(x,y):q.moveTo(x,y); }); q.closePath(); } q.fill('evenodd'); }
   q.lineWidth=0.8; q.strokeStyle='rgba(0,0,0,.35)';
   for(const b of BLD){ q.beginPath(); b.ring.forEach((pt,i)=>{ const [x,y]=m2c(pt[0],pt[1],W_,H_); i?q.lineTo(x,y):q.moveTo(x,y); }); q.closePath(); q.fillStyle=b.kind==='hotel'?MAPCOL.hotel:MAPCOL.villa; q.fill(); q.stroke(); }
   for(const [x,z,a] of RUINS){ const [px,py]=m2c(x,z,W_,H_); const s=W_/(MAP.x1-MAP.x0); q.save(); q.translate(px,py); q.rotate(a); q.fillStyle=MAPCOL.ruin; q.fillRect(-6*s,-5*s,12*s,10*s); q.strokeRect(-6*s,-5*s,12*s,10*s); q.restore(); }

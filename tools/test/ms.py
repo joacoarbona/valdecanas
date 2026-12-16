@@ -28,7 +28,10 @@ with sync_playwright() as p:
     pg.add_init_script("try{localStorage.setItem('vg_lang','"+os.environ.get('VG_LANG','es')+"')}catch(e){}")
     if os.environ.get('VG_ZONE'):   # S7: the zone of the first load (a trip later reloads the page with the other one)
         pg.add_init_script("try{if(!sessionStorage.getItem('__zi')){sessionStorage.setItem('__zi','1');localStorage.removeItem('vg_trip');localStorage.setItem('vg_zone_casterton','"+os.environ['VG_ZONE']+"')}}catch(e){}")  # tests run in Spanish unless VG_LANG=en  # topdorm password: never in the repo
-    pg.goto('https://local/'); t0=time.time(); pg.wait_for_selector('#loading', state='hidden', timeout=300000)
+    pg.goto('https://local/'); t0=time.time()
+    try: pg.wait_for_selector('#loading', state='hidden', timeout=int(os.environ.get('LOAD_T','300'))*1000)
+    except Exception as e:
+        print('LOAD FAILED', str(e)[:200]); [print(l[:600]) for l in logs]; sys.exit(1)
     print('load s', round(time.time()-t0,1)); pg.evaluate("__vg.setRender(false)")
     for st in steps:
         st=st.strip()

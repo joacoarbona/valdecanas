@@ -39,7 +39,7 @@ function makeKite(col){ const g=new THREE.Group(); const M=new THREE.MeshLambert
 /* ---- where they wait: the motorboats at the pier, the boards on the beach next to the lagoon, the ski boat at the end of the pier ---- */
 const NAU={kite:null,lines:null,base:null,ski:null};
 // a fresh copy of a craft, for a friend who is using it (cloning would share the windsurf rig)
-function makeCraftMesh(J){ const t=J.type||'jet', c=J.col||'#f2c230'; return t==='boat'?makeBoat(c):t==='wind'?makeWindsurf(c):t==='kite'?makeBoard(1.45,0.44,c):makeJet(c); }
+function makeCraftMesh(J){ const t=J.type||'jet', c=J.col||'#f2c230'; return t==='row'?lkRowMesh(c):t==='boat'?makeBoat(c):t==='wind'?makeWindsurf(c):t==='kite'?makeBoard(1.45,0.44,c):makeJet(c); }
 function placeNautica(){ labelHorses(); if(!PIER.B||!PIER.plat) return; const F=pierFrame(); let n=JET.list.length;
   // two motorboats on the side of the pier with open water (the jets took the best one)
   const js=JET.list.length?Math.sign((JET.list[0].x-PIER.A[0])*F.px+(JET.list[0].z-PIER.A[1])*F.pz)||1:1; let bs=0;
@@ -77,7 +77,7 @@ function kiteFrame(J,T,st,on){ st=st||NAU; if(!st.kite){ st.kite=makeKite(st===N
 function boardPose(R,lean,T){ poseRig(R,'idle',T,0); R.lL.hg.rotation.z=0.42; R.lR.hg.rotation.z=0.22; R.lL.kn.rotation.z=-0.7; R.lR.kn.rotation.z=-0.42; R.aL.sg.rotation.z=1.3; R.aR.sg.rotation.z=1.3; R.aL.el.rotation.z=0.3; R.aR.el.rotation.z=0.3; R.body.rotation.z=lean; R.body.position.y=0.86; }
 function craftPost(T){ if(S.mode!=='jet'||!P.jet||!rig) return; craftRider(rig,P.jet,T); }
 // the rider on a craft: seated on a jet ski or a boat, standing on a board (also used for friends)
-function craftRider(R,J,T){ const V=WCR[J.type||'jet'], c=Math.cos(J.yaw), s=Math.sin(J.yaw);
+function craftRider(R,J,T){ const V=WCR[J.type||'jet'], c=Math.cos(J.yaw), s=Math.sin(J.yaw); if(J.type==='row'){ lkRowPose(R,J,T); return; }
   if(!V.sail){ poseRig(R,'drive',T,0); const back=J.type==='boat'?0.65:0.4, up=J.type==='boat'?0.62:0.5, side=J.type==='boat'?0.42:0; R.root.position.set(J.x-c*back+s*side,J.y+up,J.z-s*back-c*side); R.root.rotation.set(0,-J.yaw,0); return; }
   const w=J.wind||lakeWind(); const sd=Math.sign(Math.sin(J.yaw-w.a))||1; boardPose(R,J.type==='kite'?0.42:0.3,T); R.root.rotation.order='YXZ';
   R.root.rotation.set(0,-(J.yaw-sd*Math.PI/2),0); R.root.position.set(J.x-c*(J.type==='kite'?0:0.35),J.y+0.1,J.z-s*(J.type==='kite'?0:0.35));
@@ -115,10 +115,10 @@ function skiPost(T){ if(S.mode!=='ski'||!rig) return; const R=rig; boardPose(R,0
 function skiIdle(T){ if(!SKI.on&&SKI.boat) skiPlaceBoat(T); }
 
 /* ---- the map: horses and the water sports, so they can be found ---- */
-function drawExtras(g,m2c,s,big){ tqDrawMap(g,m2c,s,big); sxDrawMap(g,m2c,s,big); hrDrawMap(g,m2c,s,big); drDrawMap(g,m2c,s,big); scDrawMap(g,m2c,s,big); fgDrawMap(g,m2c,s,big); meDrawMap(g,m2c,s,big); tgDrawMap(g,m2c,s,big); nvDrawMap(g,m2c,s,big); mgDrawMap(g,m2c,s,big); oxDrawMap(g,m2c,s,big); anDrawMap(g,m2c,s,big); tsDrawMap(g,m2c,s,big); bkDrawMap(g,m2c,s,big); flDrawMap(g,m2c,s,big); hlDrawMap(g,m2c,s,big); kartDrawMap(g,m2c,s,big); hxDrawMap(g,m2c,s,big); csDrawMap(g,m2c,s,big); cirDrawMap(g,m2c,s,big); dgDrawMap(g,m2c,s,big); if(!HORSES.length&&!JET.list.length) return; const r=(big?4.2:2.6)*s;
+function drawExtras(g,m2c,s,big){ lkDrawMap(g,m2c,s,big); tqDrawMap(g,m2c,s,big); sxDrawMap(g,m2c,s,big); hrDrawMap(g,m2c,s,big); drDrawMap(g,m2c,s,big); scDrawMap(g,m2c,s,big); fgDrawMap(g,m2c,s,big); meDrawMap(g,m2c,s,big); tgDrawMap(g,m2c,s,big); nvDrawMap(g,m2c,s,big); mgDrawMap(g,m2c,s,big); oxDrawMap(g,m2c,s,big); anDrawMap(g,m2c,s,big); tsDrawMap(g,m2c,s,big); bkDrawMap(g,m2c,s,big); flDrawMap(g,m2c,s,big); hlDrawMap(g,m2c,s,big); kartDrawMap(g,m2c,s,big); hxDrawMap(g,m2c,s,big); csDrawMap(g,m2c,s,big); cirDrawMap(g,m2c,s,big); dgDrawMap(g,m2c,s,big); if(!HORSES.length&&!JET.list.length) return; const r=(big?4.2:2.6)*s;
   for(const h of HORSES){ if(h.remoteBy) continue; const [x,y]=m2c(h.x,h.z); g.fillStyle='#8a5a2b'; g.strokeStyle='#fff'; g.lineWidth=1.2*s; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.stroke(); }
   for(const J of JET.list){ if(J.remoteBy) continue; const [x,y]=m2c(J.x,J.z); g.fillStyle=J.type==='boat'?'#2a6f87':J.type==='wind'?'#e8742c':J.type==='kite'?'#d6442a':'#f2c230'; g.strokeStyle='#fff'; g.lineWidth=1*s; g.beginPath(); g.moveTo(x,y-r); g.lineTo(x+r,y+r*0.8); g.lineTo(x-r,y+r*0.8); g.closePath(); g.fill(); g.stroke(); } }
-function extrasLegend(){ const tri=c=>'<i style="background:'+c+';border:0;width:14px;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>'; let h=tqLegend()+sxLegend()+hrLegend()+drLegend()+scLegend()+fgLegend()+csLegend()+meLegend()+tgLegend()+kartLegend()+cirLegend()+hxLegend()+nvLegend()+mgLegend()+oxLegend()+anLegend()+tsLegend()+bkLegend()+flLegend()+hlLegend()+dgLegend();
+function extrasLegend(){ const tri=c=>'<i style="background:'+c+';border:0;width:14px;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>'; let h=lkLegend()+tqLegend()+sxLegend()+hrLegend()+drLegend()+scLegend()+fgLegend()+csLegend()+meLegend()+tgLegend()+kartLegend()+cirLegend()+hxLegend()+nvLegend()+mgLegend()+oxLegend()+anLegend()+tsLegend()+bkLegend()+flLegend()+hlLegend()+dgLegend();
   if(HORSES.length) h+='<div><i class="dot" style="background:#8a5a2b;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></i>Caballos</div>';
   const has=t=>JET.list.some(j=>(j.type||'jet')===t); if(has('jet')) h+='<div>'+tri('#f2c230')+'Moto de agua</div>'; if(has('boat')) h+='<div>'+tri('#2a6f87')+'Lancha (esquí acuático en el muelle)</div>'; if(has('wind')) h+='<div>'+tri('#e8742c')+'Windsurf</div>'; if(has('kite')) h+='<div>'+tri('#d6442a')+'Kitesurf</div>'; return h; }
 function goHorses(){ if(!HORSES.length) return; closeModal(); let best=null, bd=1e9; for(const h of HORSES){ const d=Math.hypot(h.x-P.x,h.z-P.z); if(d<bd){ bd=d; best=h; } }

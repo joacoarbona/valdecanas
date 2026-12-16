@@ -28,5 +28,13 @@
 "`este mundo tiene dos zonas, ${0} y ${1}. Botón «Viajar a…» del inicio, del menú, del mapa o de la hoja Volar: subes a un helicóptero, vuela solo unos 20 segundos hacia la otra zona sobre la región de verdad (puedes tocar «Saltar») y aterrizas en su helipuerto. La sala va contigo; los amigos que están en la otra zona no se ven hasta que llegan.": "`this world has two areas, ${0} and ${1}. The «Travel to…» button on the start screen, the menu, the map or the Fly sheet: you get into a helicopter, it flies itself for about 20 seconds towards the other area over the real region (you can tap «Skip») and lands on its helipad. The room comes with you; friends who are in the other area are not shown until they arrive.",
 "Vuelo rápido en helicóptero a la otra zona": "Quick helicopter flight to the other area",
 "Volando": "Flying",
-"`en ${0}": "`in ${0}"
+"`en ${0}": "`in ${0}",
+"Windermere": "Windermere",
+"Bowness, el lago Windermere con sus barcos y el Windermere Golf Club": "Bowness, Windermere with its boats and Windermere Golf Club",
+"Viajar…": "Travel…",
+"Vuelo rápido en helicóptero a ": "Quick helicopter flight to ",
+"<button class=\"btn primary znp\" data-zngo=\"": "<button class=\"btn primary znp\" data-zngo=\"",
+"`este mundo tiene ${0} zonas: ${1}. Botón «Viajar» del inicio, del menú, del mapa o de la hoja Volar (si hay más de una zona a la que ir, eliges cuál): subes a un helicóptero, vuela solo unos 20 segundos hacia la otra zona sobre la región de verdad (puedes tocar «Saltar») y aterrizas en su helipuerto. La sala va contigo; los amigos que están en otra zona no se ven hasta que llegan.": "`this world has ${0} zones: ${1}. The «Travel» button on the start screen, in the menu, on the map or in the Flying sheet (if there is more than one zone to go to, you choose): you board a helicopter, it flies by itself for some 20 seconds towards the other zone over the real region (you can tap «Skip») and you land on its helipad. The room goes with you; friends in another zone are not seen until they arrive.",
+"Cada parte del mundo que se carga entera: el relieve, el suelo, las casas, los árboles y los muros. Aquí, Casterton (el valle del Lune), Sedbergh (el pueblo y los Howgill Fells, a unos 12 km) y Windermere (Bowness y el lago, a unos 28 km).": "Each part of the world that loads whole: the relief, the ground, the houses, the trees and the walls. Here, Casterton (the Lune valley), Sedbergh (the town and the Howgill Fells, about 12 km away) and Windermere (Bowness and the lake, about 28 km away).",
+"g3zn.js|Saltar": "Skip"
 }

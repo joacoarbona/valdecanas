@@ -162,6 +162,7 @@ def build_runs(els):
     return out
 
 def add_s6(course):
+    if ZONE == 'windermere': return course     # S8: Windermere has the lake instead (build_s8.py)
     els = json.load(gzip.open(os.path.join(D, 'osm.json.gz')))['elements']; pts = ways(els)
     if ZONE == 'sedbergh':
         # the Wilson Run (The Ten): from Lupton House east up Ten Mile Lane and Green Hill, down to Thursgill, on to Cautley,

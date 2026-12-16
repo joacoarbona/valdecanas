@@ -226,10 +226,26 @@ def barriers():
 
 def main():
     log('loading rasters')
-    dtm, dgx, dgz, dres = read_raster('dtm_2m.tif', 0.01)
-    dtm = np.where(np.isnan(dtm), np.nanmedian(dtm), dtm) - DATUM
-    nd8, ngx, ngz, nres = read_raster('ndsm_1m.tif', 0.1, nodata_nan=False)
-    nd8 = np.nan_to_num(nd8)
+    if os.path.exists(os.path.join(D, 'raw', 'dtm_2m.tif')):
+        dtm, dgx, dgz, dres = read_raster('dtm_2m.tif', 0.01)
+        dtm = np.where(np.isnan(dtm), np.nanmedian(dtm), dtm) - DATUM
+        nd8, ngx, ngz, nres = read_raster('ndsm_1m.tif', 0.1, nodata_nan=False)
+        nd8 = np.nan_to_num(nd8)
+    else:
+        # S8: no LIDAR (the EA WCS did not answer for Windermere on 16-dec): the relief of the core comes from the
+        # 20 m grid around (Copernicus GLO-30), smoothed to 2 m; no heights over the ground (buildings from OSM, trees in the woods)
+        from scipy.ndimage import map_coordinates
+        wg0, wgx0, wgz0, wres0 = read_raster('dtm_wide_20m.tif')
+        wg0 = np.where(np.isnan(wg0), np.nanmedian(wg0), wg0)
+        dres = 2.0; dgx = CORE[0] - 300; dgz = CORE[1] - 300; n = int((CORE[2] + 600) / dres)
+        c = (np.arange(n) + 0.5) * dres
+        X, Z = np.meshgrid((dgx + c - wgx0) / wres0 - 0.5, (dgz + c - wgz0) / wres0 - 0.5)
+        dtm = map_coordinates(wg0, [Z, X], order=3, mode='nearest').astype('float32') - DATUM
+        del X, Z
+        nres = 1.0; ngx, ngz = CORE[0] - 300, CORE[1] - 300
+        nd8 = np.zeros((int((CORE[2] + 600) / nres),) * 2, 'float32')
+        REPORT['relief'] = 'no LIDAR: Copernicus 20 m grid smoothed to 2 m'
+        log(REPORT['relief'])
     LC = landcover(); RD = roads(); BR = barriers()
     log('landcover', REPORT['landcover'], 'roads', len(RD), 'barriers', len(BR))
     S = CORE[2]
@@ -249,8 +265,12 @@ def main():
             if d < 40 and (best is None or d < best[0]): best = (d, n)
         if not best: return 'Arroyo'
         return rname(best[1])
+    # S8: islands (place=island/islet, or the inner rings of a lake) stay land: they are cut out of the water as holes
+    isl = [poly_of(el) for el in ELS if el['type'] != 'node' and T(el).get('place') in ('island', 'islet')]
+    isl = unary_union([g for g in isl if g is not None]) if any(g is not None for g in isl) else None
     for kind in ('river', 'water'):
         for t, P in LC[kind]:
+            if kind == 'water' and isl is not None and P.intersects(isl): P = P.difference(isl)
             P = P.intersection(core_box)
             if P.is_empty or P.area < 30: continue
             river = kind == 'river'; pieces = []
@@ -276,7 +296,12 @@ def main():
                     level = float(min(np.percentile(hb, 10) - 0.25, np.median(hi) + 0.15))
                     name = t.get('name') or (river_name(g) if river else 'Laguna' if g.area > 4000 else 'Estanque')
                     name = rname(name)
-                    ponds.append({'name': name, 'poly': [list(p) for p in ring], 'level': round(level, 2), 'river': river})
+                    pd_ = {'name': name, 'poly': [list(p) for p in ring], 'level': round(level, 2), 'river': river}
+                    hs_ = [simplify_ring([(round(x, 2), round(z, 2)) for x, z in hr.coords[:-1]], 0.4) for hr in g.interiors if Polygon(hr).area > 150]
+                    hs_ = [[list(p) for p in h_] for h_ in hs_ if len(h_) >= 3]
+                    if hs_: pd_['holes'] = hs_
+                    if not river and g.area > 100000: pd_['lake'] = 1
+                    ponds.append(pd_)
     if len(ponds) > 230:
         ponds.sort(key=lambda p: -abs(ring_area(p['poly']))); ponds = ponds[:230]
     REPORT['ponds'] = len(ponds); log('ponds', len(ponds))
@@ -293,7 +318,12 @@ def main():
         if not sel.any(): continue
         ii, jj = np.nonzero(sel)
         inside = np.zeros_like(sel); inside[ii, jj] = mp.contains_points(np.stack([X[ii, jj], Z[ii, jj]], 1), radius=-0.5)
+        for hole in pd.get('holes', ()):
+            hm = MPath(np.array(hole)); inside[ii, jj] &= ~hm.contains_points(np.stack([X[ii, jj], Z[ii, jj]], 1), radius=0.5)
         target = pd['level'] - (1.1 if pd['river'] else 1.3)
+        if pd.get('lake'):     # a real lake: the bed goes down about 1 m every 10 m from the shore, to 30 m
+            din = ndi.distance_transform_edt(inside) * step
+            target = pd['level'] - np.minimum(30.0, 1.3 + din * 0.10)
         h = np.where(inside, np.minimum(h, target), h)
         if inside.any():
             dd = ndi.distance_transform_edt(~inside) * step
@@ -311,6 +341,36 @@ def main():
     hc = sample(dtm, dgx, dgz, dres, Xw, Zw)
     edge = np.minimum.reduce([Xw - (dgx + 40), (dgx + dtm.shape[1] * dres - 40) - Xw, Zw - (dgz + 40), (dgz + dtm.shape[0] * dres - 40) - Zw])
     t_ = np.clip(edge / 200.0, 0, 1); hw = hw * (1 - t_) + hc * t_
+    # S8: the part of a lake outside the core (Windermere goes on for kilometres): the flat cells at the lake's level that
+    # touch it become 'far' ponds (drawn as water, with boats allowed), and the ground under them goes down 3 m
+    for lk in [p for p in ponds if p.get('lake')]:
+        L = lk['level']; m = (np.abs(hw - L) < 0.6)
+        lab, nl = ndi.label(m)
+        if not nl: continue
+        near = Polygon(lk['poly']).buffer(120)
+        keep = np.zeros(nl + 1, bool)
+        ii, jj = np.nonzero(m)
+        for i_, j_ in zip(ii[::7], jj[::7]):
+            if not keep[lab[i_, j_]] and near.contains(Point(Xw[i_, j_], Zw[i_, j_])): keep[lab[i_, j_]] = True
+        keep[0] = False; fm = keep[lab]
+        if fm.sum() < 50: continue
+        from rasterio import features as rfeat
+        from affine import Affine
+        tf = Affine(sw, 0, W0 - sw / 2, 0, sw, W0 - sw / 2)
+        geo = unary_union([Polygon(g['coordinates'][0], g['coordinates'][1:]) for g, v in rfeat.shapes(fm.astype(np.uint8), mask=fm, transform=tf) if v == 1])
+        geo = geo.buffer(12).buffer(-12).simplify(6).difference(core_box)
+        n_far = 0
+        for g in ([geo] if geo.geom_type == 'Polygon' else list(getattr(geo, 'geoms', []))):
+            if g.geom_type != 'Polygon' or g.area < 20000: continue
+            pf = {'name': lk['name'], 'poly': [[round(x, 1), round(z, 1)] for x, z in g.exterior.coords[:-1]], 'level': L, 'river': False, 'far': 1}
+            hs_ = [[[round(x, 1), round(z, 1)] for x, z in hr.coords[:-1]] for hr in g.interiors if Polygon(hr).area > 2000]
+            if hs_: pf['holes'] = hs_
+            ponds.append(pf); n_far += 1
+        cx0, cz0, cx1, cz1 = core_box.bounds
+        out_core = ~((Xw > cx0) & (Xw < cx1) & (Zw > cz0) & (Zw < cz1))
+        hw = np.where(fm & out_core, np.minimum(hw, L - 3.0), hw)
+        REPORT.setdefault('far_lake', []).append({'name': lk['name'], 'cells': int(fm.sum()), 'polys': n_far})
+        log('far lake', lk['name'], int(fm.sum()), 'cells', n_far, 'polygons')
     write_u16(os.path.join(OUT, 'h_wide.bin'), hw, 50, 50)
     REPORT['h_wide'] = {'n': Nw, 'step': sw, 'x0': W0, 'z0': W0, 'max': float(hw.max()), 'min': float(hw.min())}
     with rasterio.open(os.path.join(D, 'raw', 'dem_region_200m.tif')) as s:
@@ -351,7 +411,10 @@ def main():
     cls[fringe] = 4; cls[greens] = 5; cls[tm.arr() > 0] = 6; cls[bm.arr() > 0] = 7
     pond_id = np.zeros((SN, SN), np.uint8)
     for k, p in enumerate(ponds):
-        pr = Raster(SN, 'L', 0); pr.d.polygon([pr.px(q) for q in p['poly']], fill=1); pond_id[pr.arr() > 0] = 20 + k
+        if p.get('far'): continue
+        pr = Raster(SN, 'L', 0); pr.d.polygon([pr.px(q) for q in p['poly']], fill=1)
+        for hole in p.get('holes', ()): pr.d.polygon([pr.px(q) for q in hole], fill=0)
+        pond_id[pr.arr() > 0] = 20 + k
     cls[pond_id > 0] = pond_id[pond_id > 0]
     write_rle(os.path.join(OUT, 'surface_core.rle'), cls)
     REPORT['surface_counts'] = {int(k): int(v) for k, v in zip(*np.unique(cls, return_counts=True)) if k < 20}
@@ -396,6 +459,9 @@ def main():
         from build_s6 import add_s6
         add_s6(course)          # S6: track, pool, cricket grounds and The Epic (S7, Sedbergh: the Wilson Run)
     except Exception as e: log('s6 failed', e)
+    if ZONE == 'windermere':
+        from build_s8 import add_lake
+        add_lake(course, ELS, loc, T, poly_of, log)      # S8: the piers, the craft, the steamer, the ferry and the regatta
     course['frames'] = {'core': CORE, 'ortho': WIDE, 'mapPhoto': CORE, 'tiles': {'n': NT, 'px': 1024},
                         'h_core': REPORT['h_core'], 'h_wide': REPORT['h_wide'], 'h_region': REPORT['h_region']}
     json.dump(course, open(os.path.join(OUT, 'course.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
@@ -516,7 +582,8 @@ def build_walls(nd, ngx, ngz, bmask, BR, RD, ponds):
     rm = Image.new('L', (nd.shape[1], nd.shape[0]), 0); d = ImageDraw.Draw(rm)
     for r in RD:
         if r['w'] >= 3: d.line([(x - ngx, z - ngz) for x, z in r['p']], fill=1, width=int(r['w']) + 2)
-    for p in ponds: d.polygon([(x - ngx, z - ngz) for x, z in p['poly']], fill=1)
+    for p in ponds:
+        if not p.get('far'): d.polygon([(x - ngx, z - ngz) for x, z in p['poly']], fill=1)
     thin &= ~(np.asarray(rm) > 0)
     thin = ndi.binary_closing(thin, iterations=1)
     from skimage.morphology import skeletonize, remove_small_objects
@@ -567,6 +634,17 @@ def build_trees(nd, ngx, ngz, bmask, cls, LC):
         if not (CORE[0] + 2 < x < CORE[0] + CORE[2] - 2 and CORE[1] + 2 < z < CORE[1] + CORE[2] - 2): continue
         hgt = float(sm[y_, x_]); r = float(min(max(0.55 * dt[y_, x_] + 0.18 * hgt, 1.3), 7.5))
         T_.append((x, z, r, hgt))
+    if not T_ and float(nd.max()) < 1.0:
+        # no LIDAR surface (S8: in case the EA does not answer): crowns scattered in the mapped woods, on a jittered 6 m grid
+        wr = Raster(SN, 'L', 0)
+        for t, P in LC['wood']: wr.poly_keep(P, 1)
+        wm = wr.arr() > 0; rs = np.random.RandomState(7); sc0 = SN / CORE[2]
+        for gz in np.arange(CORE[1] + 3, CORE[1] + CORE[2] - 3, 6.0):
+            for gx in np.arange(CORE[0] + 3, CORE[0] + CORE[2] - 3, 6.0):
+                x = gx + rs.uniform(-2.4, 2.4); z = gz + rs.uniform(-2.4, 2.4)
+                if not wm[min(SN - 1, int((z - CORE[1]) * sc0)), min(SN - 1, int((x - CORE[0]) * sc0))]: continue
+                hgt = float(rs.uniform(9, 19)); T_.append((x, z, float(rs.uniform(2.4, 4.4)), hgt))
+        log('tree tops from the mapped woods (no LIDAR)', len(T_))
     log('tree tops', len(T_))
     # thin out: one crown per cell (3.5 m near the school and the golf, 5 m elsewhere), the tallest first
     T_.sort(key=lambda t: -t[3]); taken = set(); keep = []
@@ -711,7 +789,15 @@ def draw_texture(dtm, dgx, dgz, dres, nd, ngx, ngz, bmask, LC, RD, walls, ponds,
         band = (np.floor(ar[None, :] + ar[:, None]).astype(np.int32) & 1).astype(bool)
         stripes = np.where(stm, np.where(band, np.float32(1.05), np.float32(0.96)), np.float32(1.0)); del band
     # water
-    for p in ponds: d.polygon([P(q) for q in p['poly']], fill=(56, 78, 84) if p['river'] else (60, 84, 92))
+    keep = None
+    if any(p.get('holes') for p in ponds):
+        keep = img.copy(); km = Image.new('L', img.size, 0); dk = ImageDraw.Draw(km)
+        for p in ponds:
+            for hole in p.get('holes', ()): dk.polygon([P(q) for q in hole], fill=255)
+    for p in ponds:
+        if p.get('far'): continue
+        d.polygon([P(q) for q in p['poly']], fill=(56, 78, 84) if p['river'] else (60, 84, 92))
+    if keep is not None: img.paste(keep, (0, 0), km); d = ImageDraw.Draw(img); del keep
     for el in ELS:
         t = T(el)
         if el['type'] == 'way' and t.get('waterway') in ('stream', 'ditch', 'drain', 'river', 'canal') and el.get('geometry'):
@@ -1119,8 +1205,11 @@ def build_course_zone(ponds, RD, cls, blds):
     sch = next((pp for pp in POIS_CACHE if pp['k'] == 'school' and 'sedbergh school' == pp['n'].lower()), None) or next((pp for pp in POIS_CACHE if pp['k'] == 'school'), None)
     club = next((pp for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None)
     gref = club['p'] if club else ([area.centroid.x, area.centroid.y] if area is not None else (0, 0))
-    town = osm_pt('Sedbergh Library') or (0, 0)
-    courts, pitches, parking = build_sports(bpolys, (('Colegio', sch['p'] if sch else (0, 0)), ('Club de golf', gref), ('Sedbergh', town)))
+    if ZONE == 'windermere':
+        refs = (('Bowness', osm_pt('Bowness-on-Windermere') or (0, 0)), ('Club de golf', gref), ('Ferry', osm_pt('Ferry Nab') or (-400, 1400)))
+    else:
+        town = osm_pt('Sedbergh Library') or (0, 0); refs = (('Colegio', sch['p'] if sch else (0, 0)), ('Club de golf', gref), ('Sedbergh', town))
+    courts, pitches, parking = build_sports(bpolys, refs)
     REPORT['holes'] = [(h['n'], h['par'], h['L'], h['hcp'], h.get('same')) for h in holes]
     REPORT['courts'] = [(c['c'], c['L'], c['W']) for c in courts]; REPORT['parking'] = [(q['n'], q['c']) for q in parking]
     log('holes', REPORT['holes'], 'par', sum(h['par'] for h in holes)); log('courts', REPORT['courts'], 'parking', REPORT['parking'])
@@ -1310,7 +1399,18 @@ def build_campo(RD):
 
 POIS_CACHE = []
 def zone_routes():
-    """S7, Sedbergh: walks from the school (Lupton House) up the Howgills and along the Rawthey."""
+    """S7, Sedbergh: walks from the school (Lupton House) up the Howgills and along the Rawthey. S8, Windermere: from Bowness."""
+    if ZONE == 'windermere':
+        bw = osm_pt("St. Martin’s Church") or (35, 294); G_ = next((pp['p'] for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None) or next((pp['p'] for pp in POIS_CACHE if pp['k'] == 'golf'), None)
+        O_ = osm_pt('Orrest Head'); B_ = osm_pt('Biskey Howe'); C_ = osm_pt('Cockshott Point'); K_ = osm_pt('Blackwell'); F_ = osm_pt('Ferry House') or (-1112, 1495); S_ = osm_pt('Claife Viewing Station')
+        out = []
+        if O_: out.append(('orrest', 'De Bowness a Orrest Head', [bw, O_]))
+        if B_: out.append(('biskey', 'Al mirador de Biskey Howe', [bw, B_]))
+        if C_: out.append(('cockshott', 'Por la orilla a Cockshott Point', [bw, C_]))
+        if K_: out.append(('blackwell', 'De Bowness a Blackwell', [bw, K_]))
+        if S_: out.append(('claife', 'Del ferry a la Claife Viewing Station', [F_, S_]))
+        if G_: out.append(('golf', 'Al Windermere Golf Club', [bw, G_]))
+        return out
     lup = (-86, -291); W_ = osm_pt('Winder'); A_ = osm_pt('Arant Haw'); C_ = osm_pt('Castlehaw (Motte & Bailey)') or osm_pt('Castlehaw')
     M_ = osm_pt('Millthrop Bridge'); G_ = next((pp['p'] for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None) or next((pp['p'] for pp in POIS_CACHE if pp['k'] == 'golf'), None)
     out = []

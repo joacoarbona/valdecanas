@@ -50,7 +50,10 @@ async function loadWorld(progress){
   const reg=Object.assign(parseH(hr),{x0:F.h_region.x0+F.h_region.step/2,z0:F.h_region.z0+F.h_region.step/2,step:F.h_region.step});
   const surf0=parseRLE(sc), surf=Object.assign(surf0,{x0:F.core[0],z0:F.core[1],step:F.core[2]/surf0.w});
   W.core=core; W.wide=wide; W.reg=reg; W.surf=surf; W.CORE=F.core; W.ORTHO=F.ortho; W.MAPPH=F.mapPhoto||F.ortho;
-  const PONDS=course.ponds.map((p,i)=>({i,name:p.name,poly:p.poly,level:p.level,hole:p.hole,c:ringCentroid(p.poly)}));
+  const PONDS=course.ponds.map((p,i)=>({i,name:p.name,poly:p.poly,level:p.level,hole:p.hole,c:ringCentroid(p.poly),holes:p.holes||null,lake:!!p.lake,far:!!p.far}));
+  // S8: the part of a lake outside the core (no surface raster there): found by its outline, islands excluded
+  const FARP=PONDS.filter(p=>p.far).map(p=>{ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; for(const q of p.poly){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]); z0=Math.min(z0,q[1]); z1=Math.max(z1,q[1]); } return {p,x0,x1,z0,z1}; });
+  function farPond(x,z){ for(const f of FARP){ if(x<f.x0||x>f.x1||z<f.z0||z>f.z1||!pointInPoly(x,z,f.p.poly)) continue; if(f.p.holes&&f.p.holes.some(h=>pointInPoly(x,z,h))) continue; return f.p; } return null; }
   W.PONDS=PONDS; W.SEA=!!WP.sea;
   // ---- heights
   function cell(G,i,j){ i=i<0?0:i>=G.h?G.h-1:i; j=j<0?0:j>=G.w?G.w-1:j; return G.data[i*G.w+j]; }
@@ -83,7 +86,7 @@ async function loadWorld(progress){
     return bilinear(reg,x,z);
   }
   function surfAt(x,z){ const j=Math.floor((x-surf.x0)/surf.step), i=Math.floor((z-surf.z0)/surf.step);
-    if(i<0||j<0||i>=surf.h||j>=surf.w) return W.SEA&&terrain(x,z)<0?0:1; return surf.data[i*surf.w+j]; }
+    if(i<0||j<0||i>=surf.h||j>=surf.w){ if(FARP.length){ const f=farPond(x,z); if(f) return 20+f.i; } return W.SEA&&terrain(x,z)<0?0:1; } return surf.data[i*surf.w+j]; }
   // ---- swimming pools seen in the photo (rectangles, or an outline for the big resort pool)
   const PCELL=10, pgrid=new Map();
   const POOLS=pools.map((p,k)=>{ let ring;

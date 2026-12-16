@@ -71,7 +71,7 @@ function dismountJet(){ const J=P.jet; if(!J) return; P.jet=null; J.v=0; jetSoun
   const F=PIER.B?pierFrame():null, dx=F?J.x-PIER.A[0]:0, dz=F?J.z-PIER.A[1]:0, along=F?dx*F.ux+dz*F.uz:0, lat=F?dx*F.px+dz*F.pz:99;
   if(PIER.plat&&Math.hypot(J.x-PIER.plat[0],J.z-PIER.plat[1])<16){ P.x=PIER.plat[0]; P.z=PIER.plat[1]; P.y=PIER.deckY; P.swim=false; }
   else if(F&&Math.abs(lat)<9&&along>F.L*0.3&&along<F.L+2){ P.x=PIER.A[0]+F.ux*along; P.z=PIER.A[1]+F.uz*along; P.y=PIER.deckY; P.swim=false; }
-  else { const c=Math.cos(J.yaw), s=Math.sin(J.yaw); P.x=J.x-s*1.6; P.z=J.z+c*1.6; P.y=W.waterLevel(P.x,P.z)-0.6; P.swim=true; }
+  else if(!lkDismount(J)){ const c=Math.cos(J.yaw), s=Math.sin(J.yaw); P.x=J.x-s*1.6; P.z=J.z+c*1.6; P.y=W.waterLevel(P.x,P.z)-0.6; P.swim=true; }
   P.vx=P.vz=P.vy=0; setMode('walk'); J.air=false; craftHome(J); mpCraftParked(J); }
 function updateJet(dt){ const J=P.jet; if(!J) return; const V=WCR[J.type||'jet'], th=inp.my, st=inp.mx;
   if(V.sail) sailStep(J,dt);
@@ -83,7 +83,7 @@ function updateJet(dt){ const J=P.jet; if(!J) return; const V=WCR[J.type||'jet']
   if(V.sail){ J.pitch+=((J.air?0.25:0.02)-J.pitch)*(1-Math.exp(-dt*3)); J.roll+=(-st*0.18-J.roll)*(1-Math.exp(-dt*3)); }
   else { J.pitch+=((J.v>0?Math.min(J.type==='boat'?0.09:0.13,J.v*0.009):0)+(th>0.3&&sp<7?0.06:0)-J.pitch)*(1-Math.exp(-dt*3)); J.roll+=(-st*(J.type==='boat'?0.12:0.28)*Math.min(1,sp/8)-J.roll)*(1-Math.exp(-dt*4)); }
   jetPlace(J,T); P.x=J.x; P.z=J.z; P.y=J.y+0.42; P.yaw=J.yaw; if(performance.now()-camS.lastLook>900) camS.yaw=lerpAng(camS.yaw,J.yaw,1-Math.exp(-dt*2.4));
-  if(!J.air&&(!V.sail||sp>3.5)) jetSpray(J,dt); jetSound(V.sail?0:sp,V.eng); }
+  if(!J.air&&!V.oar&&(!V.sail||sp>3.5)) jetSpray(J,dt); jetSound(V.sail||V.oar?0:sp,V.eng); }
 function platHitJet(x,z){ for(const p of platsNear(x,z)){ if(p.bot<3&&insidePlat(p,x,z,0.6)) return true; } return false; }
 // st: where the particles live (JET for us, one per friend on the water)
 function jetSpray(J,dt,st){ st=st||JET; if(!st.spray){ const N=90; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3)); st.sv=[]; for(let i=0;i<N;i++) st.sv.push([0,0,0,0]);

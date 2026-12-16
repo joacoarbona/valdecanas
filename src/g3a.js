@@ -345,8 +345,8 @@ const WBED={c:null,w:null};
 function buildWater(){
   WBED.c=heightTex(W.core); WBED.w=heightTex(W.wide); setWaterBed(waterMat);
   if(W.SEA){ const wm=new THREE.Mesh(new THREE.PlaneGeometry(90000,90000,96,96).rotateX(-Math.PI/2),waterMat); wm.layers.set(1); scene.add(wm); }
-  const pp=[]; for(const p of W.PONDS){ const pts=p.poly.map(q=>new THREE.Vector2(q[0],q[1])); const tris=THREE.ShapeUtils.triangulateShape(pts,[]);
-    for(const t of tris) for(const k of t) pp.push(pts[k].x,p.level,pts[k].y); }
+  const pp=[]; for(const p of W.PONDS){ const pts=p.poly.map(q=>new THREE.Vector2(q[0],q[1])); const hs=(p.holes||[]).map(h=>h.map(q=>new THREE.Vector2(q[0],q[1]))); const tris=THREE.ShapeUtils.triangulateShape(pts,hs); const all=pts.concat(...hs);
+    for(const t of tris) for(const k of t) pp.push(all[k].x,p.level,all[k].y); }
   if(pp.length){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pp,3)); const pm=new THREE.Mesh(g,waterMat); pm.layers.set(1); scene.add(pm); }
 }
 

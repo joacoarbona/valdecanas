@@ -1,0 +1,96 @@
+# S8 · Windermere (ms.py casterton; se une con mkst.py; también con VG_LANG=en). Empieza en Casterton: tres zonas, la ventana
+# para elegir destino y el vuelo a Windermere con «Saltar»; luego Windermere: datos del lago, barca de remos, lancha a 10 mph,
+# barco del lago (subir, salir, andar por la cubierta, bocina, saltar el viaje, bajar al muelle), ferry a pie y en coche, regata,
+# hoja «El lago», guía, glosario, mapa y leyenda.
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); localStorage.removeItem('vg_trip'); localStorage.removeItem('vg_lk'); v.ZN.reload=()=>location.reload();
+  const r={zona:v.zone(), otras:v.znOthers(), kmW:+v.znKm('windermere').toFixed(1), inicio:document.querySelector('#mTrip b').textContent};
+  v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(60,1/30);
+  v.znPick(); const B=document.getElementById('znPick'); r.ventana=!B.hidden; r.botones=[...B.querySelectorAll('[data-zngo]')].map(b=>b.dataset.zngo); return r; })()
+}}
+shot: s8_elegir
+{{
+(async()=>{ const v=__vg; document.querySelector('#znPick [data-zngo="windermere"]').click(); await new Promise(r=>setTimeout(r,900)); v.tick(3,1/30); const T=v.ZN.trip;
+  const r={ventanaCerrada:document.getElementById('znPick').hidden, destino:T&&T.to, rotulo:document.getElementById('znTo').textContent}; v.tick(200,1/30); v.znSkip(); r.guardada=localStorage.getItem('vg_zone_casterton'); return r; })()
+}}
+waitload: 2
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__sl=ms=>new Promise(r=>setTimeout(r,ms)); window.__until=(f,n)=>{ for(let i=0;i<(n||900);i++){ if(f()) return i; v.tick(1,1/30); } return -1; };
+  const R=v.ZN.arr; const r={zona:v.zone(), llegando:!!R, desdeElEste:R&&R.A.x>R.home[0], titulo:document.getElementById('stTitle').textContent}; v.znSkip(); return r; })()
+}}
+{{
+(async()=>{ const v=__vg; await __sl(1200); v.tick(3,1/30); const L=v.LK, D=L.D, J=v.JET.list; const cnt=t=>J.filter(j=>j.type===t).length;
+  return {modo:v.S.mode, lago:L.ok, nombre:D.name, nivel:D.level, muelles:(D.piers||[]).length, barcas:cnt('row'), lanchas:cnt('boat'), windsurf:cnt('wind'), motos:cnt('jet')+J.filter(j=>!j.type).length,
+    limite:+(v.WCR.boat.max*3.6).toFixed(1)+' km/h', barco:!!L.cr&&{m:Math.round(L.cr.len), min:+(L.cr.dur/60).toFixed(1), atras:Math.round(L.cr.rev)}, ferry:!!L.fy&&{m:Math.round(Math.hypot(D.ferry.a[0]-D.ferry.b[0],D.ferry.a[1]-D.ferry.b[1])), na:L.fy.na, nb:L.fy.nb},
+    regata:D.race&&{puertas:D.race.gates.length, m:Math.round(D.race.len)}, isla:D.isle&&D.isle.n, hoyos:v.W.HOLES.length, par:v.W.HOLES.reduce((a,h)=>a+h.par,0),
+    botonLago:!document.getElementById('mLake').hidden, deportes:!!v.WP.s6, agua:v.W.waterLevel(D.isle.c[0]+D.isle.r+60,D.isle.c[1]), lejos:v.W.PONDS.filter(p=>p.far).length}; })()
+}}
+shot: s8_llegada
+# la barca de remos: rema a unos 2,5 m/s, los remos se mueven, vas de espaldas; al bajarte junto al muelle o la orilla, a tierra
+{{
+(async()=>{ const v=__vg; v.lkGoTo('boats'); await __sl(900); v.tick(3,1/30); const J=v.JET.list.filter(j=>j.type==='row').sort((a,b)=>Math.hypot(a.x-v.P.x,a.z-v.P.z)-Math.hypot(b.x-v.P.x,b.z-v.P.z))[0];
+  const r={cerca:Math.round(Math.hypot(J.x-v.P.x,J.z-v.P.z)*10)/10}; v.P.x=J.x+Math.cos(J.yaw+Math.PI/2)*2.5; v.P.z=J.z+Math.sin(J.yaw+Math.PI/2)*2.5; v.tick(2,1/30); v.computeAction(); r.accion=document.getElementById('bAct').textContent;
+  v.mountJet(J); v.camS.yaw=J.yaw; const ph0=J.g.userData.ph; v.inp.my=1; v.tick(300,1/30); r.modo=v.S.mode; r.velocidad=+J.v.toFixed(2); r.remos=J.g.userData.ph!==ph0; r.deEspaldas=Math.abs(Math.atan2(Math.sin(-v.rig.root.rotation.y-J.yaw-Math.PI),Math.cos(-v.rig.root.rotation.y-J.yaw-Math.PI)))<0.2; window.__J=J; return r; })()
+}}
+shot: s8_barca
+{{
+(()=>{ const v=__vg, J=__J; v.inp.my=0; v.tick(150,1/30); const g=v.lkGang()||[J.home[0],J.home[1]]; J.x=J.home[0]; J.z=J.home[1]; J.v=0; v.tick(2,1/30); v.dismountJet(); v.tick(10,1/30);
+  return {modo:v.S.mode, nadando:v.P.swim, enTierra:!v.P.swim&&v.W.terrain(v.P.x,v.P.z)>v.W.waterLevel(v.P.x,v.P.z)}; })()
+}}
+# la lancha: no pasa de 10 millas por hora
+{{
+(()=>{ const v=__vg; const J=v.JET.list.find(j=>j.type==='boat'); v.mountJet(J); v.camS.yaw=J.yaw; v.inp.my=1; v.tick(360,1/30); const r={velocidad:+(J.v*3.6).toFixed(1)+' km/h'}; v.inp.my=0; v.tick(90,1/30); J.x=J.home[0]; J.z=J.home[1]; v.dismountJet(); v.tick(5,1/30); return r; })()
+}}
+# el barco del lago: al muelle, subir (sale en 20 s), andar por la cubierta, salir con él, bocina, saltar el viaje y bajar al muelle
+{{
+(async()=>{ const v=__vg; v.lkGoTo('cr'); await __sl(900); v.tick(3,1/30); v.computeAction(); const r={accion:document.getElementById('bAct').textContent, fase:v.lkCrPhase().st};
+  v.doAction(); v.tick(2,1/30); r.modo=v.S.mode; r.abordo=v.LK.on; r.sale=Math.round(v.lkCrPhase().left); r.panel=document.getElementById('lkHud').textContent; r.enCubierta=Math.round((v.P.y-v.LK.L)*10)/10;
+  const u0=v.LK.u; v.camS.yaw=v.LK.cr.yaw+Math.PI; v.inp.my=1; v.tick(60,1/30); v.inp.my=0; r.andaPorCubierta=+(u0-v.LK.u).toFixed(1); r.dentro=v.lkIn(v.LK.u,v.LK.v); return r; })()
+}}
+{{
+(()=>{ const v=__vg, C=v.LK.cr; v.LK.toff+=Math.ceil(v.lkCrPhase().left*1000)+200; v.tick(5,1/30); const x0=C.x, z0=C.z; for(let i=0;i<30;i++){ v.LK.toff+=1000; v.tick(30,1/30); }
+  const l=Math.hypot(v.P.x-C.x,v.P.z-C.z); v.computeAction(); return {fase:v.lkCrPhase().st, recorrido:Math.round(C.s), movido:Math.round(Math.hypot(C.x-x0,C.z-z0)), velocidad:'~'+Math.round(v.LK_CRV||11)+' m/s', sigueEnElBarco:l<17, accion:document.getElementById('bAct').textContent, panel:document.getElementById('lkS').textContent}; })()
+}}
+shot: s8_barco
+{{
+(()=>{ const v=__vg; v.doAction(); const r={bocina:performance.now()-v.LK.horn<500}; for(let i=0;i<120;i++){ v.LK.toff+=1000; v.tick(30,1/30); } r.dicho=Object.keys(v.LK.said); v.lkCrSkip(); for(let i=0;i<6;i++){ v.LK.toff+=1000; v.tick(30,1/30); } r.fase=v.lkCrPhase().st; r.enElAtraque=Math.round(Math.hypot(v.LK.cr.x-v.LK.cr.berth[0],v.LK.cr.z-v.LK.cr.berth[1]));
+  v.LK.u=-2; v.LK.v=(v.LK.D.berthSide||1)*2.95; v.tick(2,1/30); v.computeAction(); r.accion=document.getElementById('bAct').textContent; v.doAction(); v.tick(5,1/30); r.modo=v.S.mode; r.enElMuelle=Math.round((v.P.y-v.LK.L)*100)/100; r.guardado=JSON.parse(localStorage.getItem('vg_lk')||'{}').cr; return r; })()
+}}
+# el ferry a pie: llamarlo (sin sala), subir por la rampa, cruzar (saltar) y bajar por la otra rampa
+{{
+(async()=>{ const v=__vg, F=v.LK.fy; v.lkGoTo('A'); await __sl(900); v.tick(3,1/30); v.computeAction(); const r={accion:document.getElementById('bAct').textContent};
+  v.lkFyCall('A'); v.LK.toff+=2500; v.tick(10,1/30); r.estado=v.lkFyState().st; const w=(u,vv)=>{ const c=Math.cos(F.yaw), s=Math.sin(F.yaw); return [F.x+u*c-vv*s,F.z+u*s+vv*c]; };
+  const p=w(-18.2,-1); v.P.x=p[0]; v.P.z=p[1]; v.P.y=v.W.terrain(p[0],p[1])+0.3; v.P.swim=false; v.tick(3,1/30); r.modo=v.S.mode; r.abordo=v.LK.on; v.camS.yaw=F.yaw; v.inp.my=1; v.tick(90,1/30); v.inp.my=0; r.u=Math.round(v.LK.u);
+  v.LK.toff+=Math.ceil(v.lkFyState().left*1000)+3000; v.tick(20,1/30); r.cruzando=v.lkFyState().st; r.panel=document.getElementById('lkS').textContent; return r; })()
+}}
+shot: s8_ferry
+{{
+(()=>{ const v=__vg, F=v.LK.fy; v.lkFySkip(); v.LK.toff+=1500; v.tick(10,1/30); const r={estado:v.lkFyState().st, xAntes:Math.round(v.P.x)}; v.camS.yaw=F.yaw; v.inp.my=1; v.tick(220,1/30); v.inp.my=0; v.tick(5,1/30);
+  r.modo=v.S.mode; r.alOeste=v.P.x<F.sa[0]-100; r.enTierra=!v.P.swim; r.cerca=Math.round(Math.hypot(v.P.x-F.sb[0],v.P.z-F.sb[1])); return r; })()
+}}
+# el ferry con un coche: el buggy de la orilla oeste sube, cruza y baja conduciendo en la otra orilla
+{{
+(async()=>{ const v=__vg, F=v.LK.fy; const b=v.buggies.filter(q=>!q.remoteBy).sort((a,c)=>Math.hypot(a.x-F.sb[0],a.z-F.sb[1])-Math.hypot(c.x-F.sb[0],c.z-F.sb[1]))[0];
+  b.x=F.sb[0]+(F.rb[0]-F.sb[0])*0.3; b.z=F.sb[1]+(F.rb[1]-F.sb[1])*0.3; b.yaw=Math.atan2(F.sb[1]-F.rb[1],F.sb[0]-F.rb[0]); v.P.x=b.x; v.P.z=b.z; v.enterBuggy(b); v.tick(3,1/30);
+  v.lkFyCall('B'); v.LK.toff+=2500; v.tick(5,1/30); v.computeAction(); const r={vehiculo:b.type||'buggy', accion:document.getElementById('bAct').textContent}; v.doAction(); await __sl(900); v.tick(3,1/30);
+  r.modo=v.S.mode; r.conVehiculo=!!v.LK.veh; v.LK.toff+=Math.ceil(v.lkFyState().left*1000)+3000; v.tick(10,1/30); r.panel=document.getElementById('lkS').textContent; v.lkFySkip(); v.LK.toff+=3000; v.tick(10,1/30); await __sl(900); v.tick(3,1/30);
+  r.despues=v.S.mode; r.enLaCarretera=Math.round(Math.hypot(b.x-F.ra[0],b.z-F.ra[1])); r.trofeo=!!v.PRG.tro.marinero; return r; })()
+}}
+# la regata: de la hoja, en lancha; pasa las puertas (colocando la lancha antes y después de cada una) y la meta
+{{
+(async()=>{ const v=__vg; v.lkRaceGo('boat',false); await __sl(900); v.tick(3,1/30); const R=v.LK.race, D=v.LK.D.race; const r={modo:v.S.mode, fase:R&&R.st, panel:document.getElementById('lkT').textContent};
+  v.tick(120,1/30); r.ya=v.LK.race.st; const J=v.LK.race.J; const pass=g=>{ const c=Math.cos(g[2]), s=Math.sin(g[2]); J.x=g[0]-c*6; J.z=g[1]-s*6; J.yaw=g[2]; v.tick(2,1/30); J.x=g[0]+c*6; J.z=g[1]+s*6; v.tick(2,1/30); };
+  // por fuera de una puerta no cuenta
+  { const g=D.gates[0], c=Math.cos(g[2]), s=Math.sin(g[2]); J.x=g[0]-c*6-s*14; J.z=g[1]-s*6+c*14; v.tick(2,1/30); J.x=g[0]+c*6-s*14; J.z=g[1]+s*6+c*14; v.tick(2,1/30); r.porFuera=v.LK.race.gi; }
+  for(const g of D.gates) pass(g); pass(D.gates[0]); v.tick(3,1/30); r.acabada=!v.LK.race; r.record=v.LK.st.rec.boat; r.trofeo=!!v.PRG.tro.regata; r.aviso=document.getElementById('toastB').textContent+' · '+document.getElementById('toastS').textContent; return r; })()
+}}
+# la hoja «El lago», guía, glosario, mapa y leyenda
+{{
+(()=>{ const v=__vg; const r={}; for(const t of ['barcos','crucero','ferry','regata','como']){ v.lkSheet(t); r[t]=document.getElementById('lkBody').textContent.length; } document.getElementById('lkSheet').hidden=true;
+  v.openModal('guia'); const g=document.getElementById('sheet').textContent; r.guia=/El lago/.test(g)&&/Windermere/.test(g); v.closeModal(); v.openModal('glosario'); const q=document.getElementById('sheet').textContent; r.glosario=/10 mph/.test(q)&&/Belle Isle/.test(q); v.closeModal();
+  r.leyenda=/Ferry/.test(v.legendHTML()); r.menu=(()=>{ v.openModal('jugar'); const b=document.getElementById('mLakeB'); const t=b&&b.textContent; v.closeModal(); return t; })(); return r; })()
+}}
+{{
+(()=>{ __vg.showMap(); return 'mapa'; })()
+}}
+shot: s8_mapa

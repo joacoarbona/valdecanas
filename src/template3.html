@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-
 .gpk.xbox.kA{background:#2e9a3e}.gpk.xbox.kB{background:#d33c38}.gpk.xbox.kX{background:#2c64c9}.gpk.xbox.kY{background:#c99a0f}
 .gpleg td .gpk{margin:1px 2px 1px 0}
 body.gpbar #modal{padding-bottom:var(--gpbh,50px)}
-body.gpbar #tqSheet,body.gpbar #sxSheet,body.gpbar #kartSheet,body.gpbar #hotelSheet,body.gpbar #cirSheet,body.gpbar #bkSheet,body.gpbar #flSheet,body.gpbar #fgSheet,body.gpbar #hrSheet,body.gpbar #tdSheet,body.gpbar #hlSheet,body.gpbar #kdSheet,body.gpbar #nvSheet,body.gpbar #tgSheet{bottom:var(--gpbh,50px);max-height:calc(82vh - var(--gpbh,50px))}
+body.gpbar #tqSheet,body.gpbar #sxSheet,body.gpbar #lkSheet,body.gpbar #kartSheet,body.gpbar #hotelSheet,body.gpbar #cirSheet,body.gpbar #bkSheet,body.gpbar #flSheet,body.gpbar #fgSheet,body.gpbar #hrSheet,body.gpbar #tdSheet,body.gpbar #hlSheet,body.gpbar #kdSheet,body.gpbar #nvSheet,body.gpbar #tgSheet{bottom:var(--gpbh,50px);max-height:calc(82vh - var(--gpbh,50px))}
 body.gpbar #intro{padding-bottom:calc(var(--gpbh,50px) + 4px)}
 .mode.main.gp{box-shadow:0 0 0 3px #f2c230}
 @media (max-width:380px){ .mode{padding:10px;min-height:66px} .mode span{font-size:12px} }
@@ -366,20 +366,20 @@ body.race #mpFeed{opacity:.55}
 #bkT1{font-family:var(--f-display);font-weight:800;font-size:18px} #bkT2{font-weight:800;font-size:15px;color:var(--flag)} #bkT3,#bkT4{font-size:12.5px;font-weight:700;color:var(--muted)} #bkT4:empty{display:none} #bkOpt{pointer-events:auto;justify-self:center;margin-top:4px}
 #bkTrick{position:fixed;z-index:30;left:50%;top:22%;transform:translate(-50%,-6px);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.8);max-width:90vw}
 #bkTrick.show{opacity:1;transform:translate(-50%,0)} #bkTrick b{display:block;font-family:var(--f-display);font-weight:800;font-size:26px} #bkTrick span{display:block;font-weight:800;font-size:17px;color:#ffd84a}
-body.bkon #status{display:none} #tqSheet ul,#sxSheet ul,#bkSheet ul,#flSheet ul,#fgSheet ul,#hrSheet ul,#tdSheet ul,#hlSheet ul,#kdSheet ul,#nvSheet ul,#tgSheet ul{margin:6px 0 10px;padding-left:18px} #tqSheet h3,#sxSheet h3,#bkSheet h3,#flSheet h3,#fgSheet h3,#hrSheet h3,#tdSheet h3,#hlSheet h3,#kdSheet h3,#nvSheet h3,#tgSheet h3{margin:12px 0 4px}
+body.bkon #status{display:none} #tqSheet ul,#sxSheet ul,#lkSheet ul,#bkSheet ul,#flSheet ul,#fgSheet ul,#hrSheet ul,#tdSheet ul,#hlSheet ul,#kdSheet ul,#nvSheet ul,#tgSheet ul{margin:6px 0 10px;padding-left:18px} #tqSheet h3,#sxSheet h3,#lkSheet h3,#bkSheet h3,#flSheet h3,#fgSheet h3,#hrSheet h3,#tdSheet h3,#hlSheet h3,#kdSheet h3,#nvSheet h3,#tgSheet h3{margin:12px 0 4px}
 @media (max-width:640px){ #bkHud{left:calc(8px + var(--sl));transform:none;top:calc(8px + var(--st));max-width:calc(100vw - 176px);min-width:0;padding:5px 10px;text-align:left} #bkT1{font-size:15px} #bkT2{font-size:13.5px} #bkT3,#bkT4{font-size:11.5px} #bkOpt{justify-self:start;padding:3px 10px;min-height:0;font-size:12px} #bkTrick b{font-size:21px} }
 body.race #bkHud{top:calc(8px + var(--st));padding:4px 10px;min-width:0;gap:0;border-radius:10px} body.race #bkT1,body.race #bkT2{font-size:14px} body.race #bkT3,body.race #bkT4{font-size:11.5px} body.race #bkOpt{margin-top:2px;padding:3px 10px;min-height:0;font-size:12px}
 @media (max-width:640px){ body.race #bkHud{left:calc(8px + var(--sl));transform:none;max-width:calc(100vw - 172px);text-align:left} body.race #bkOpt{justify-self:start} }
 #kartLights{position:fixed;z-index:31;left:50%;top:32%;transform:translate(-50%,-50%);display:flex;gap:12px;padding:12px 18px;align-items:center;pointer-events:none}
 #kartLights i{width:34px;height:34px;border-radius:50%;background:#59605a;border:3px solid #16231b} #kartLights i.r{background:#e23b2e;box-shadow:0 0 16px #e23b2e} #kartLights i.g{background:#2fbf5a;box-shadow:0 0 16px #2fbf5a} #kartGo{font-family:var(--f-display);font-weight:800;font-size:22px;min-width:64px}
-#tqSheet,#sxSheet,#kartSheet,#hotelSheet,#cirSheet,#bkSheet,#flSheet,#fgSheet,#hrSheet,#tdSheet,#hlSheet,#kdSheet,#nvSheet,#tgSheet{position:fixed;z-index:34;left:0;right:0;bottom:0;margin:0 auto;width:min(560px,100%);max-height:82vh;overflow-y:auto;padding:14px 16px calc(16px + var(--sb));border-radius:18px 18px 0 0;box-sizing:border-box}
+#tqSheet,#sxSheet,#lkSheet,#kartSheet,#hotelSheet,#cirSheet,#bkSheet,#flSheet,#fgSheet,#hrSheet,#tdSheet,#hlSheet,#kdSheet,#nvSheet,#tgSheet{position:fixed;z-index:34;left:0;right:0;bottom:0;margin:0 auto;width:min(560px,100%);max-height:82vh;overflow-y:auto;padding:14px 16px calc(16px + var(--sb));border-radius:18px 18px 0 0;box-sizing:border-box}
 #hotelSheet h2,#kartSheet h2,#cirSheet h2,#bkSheet h2,#flSheet h2,#hlSheet h2,#kdSheet h2,#nvSheet h2,#tgSheet h2{font-family:var(--f-display);margin:0 0 6px;font-size:21px} #hotelSheet p,#kartSheet p,#cirSheet p,#bkSheet p,#flSheet p,#hlSheet p,#kdSheet p,#tgSheet p{margin:0 0 8px;font-size:14px;line-height:1.45} #kartSheet .qual{margin:7px 0;font-size:13px} #kartSheet ul{margin:6px 0 10px;padding-left:18px}
 .musvol{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)} .musvol input{width:110px;accent-color:var(--accent)}
 #hotelSheet .drinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px} #hotelSheet .drink{display:grid;gap:3px;text-align:left;padding:10px 12px;height:auto;white-space:normal;line-height:1.3} #hotelSheet .drink span{font-size:12.5px;font-weight:600;color:var(--muted)}
 /* Halloween (H1) */
 #hlHud{position:fixed;z-index:12;left:calc(8px + var(--sl));top:calc(80px + var(--st));padding:6px 11px;display:grid;gap:1px;font-size:13px;line-height:1.3;cursor:pointer;border-left:4px solid #f07f1e;max-width:min(300px,60vw);transition:transform .18s}
 #hlHud #hlT1{font-size:13.5px} #hlHud #hlT3{font-size:12px;color:var(--muted)} #hlHud.bump{animation:hlBump .35s} @keyframes hlBump{50%{transform:scale(1.08)}}
-#hlAsk{border:2px solid #f07f1e} #tqSheet .tabs,#sxSheet .tabs,#hlSheet .tabs,#kdSheet .tabs,#fgSheet .tabs,#hrSheet .tabs,#tdSheet .tabs{padding:0 0 8px}
+#hlAsk{border:2px solid #f07f1e} #tqSheet .tabs,#sxSheet .tabs,#lkSheet .tabs,#hlSheet .tabs,#kdSheet .tabs,#fgSheet .tabs,#hrSheet .tabs,#tdSheet .tabs{padding:0 0 8px}
 #hlFlash{position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.85),rgba(220,225,255,.25) 60%,rgba(0,0,0,0));opacity:0;transition:opacity .45s}
 #hlFlash.on{opacity:1;transition:opacity .06s}
 body.race #hlHud{display:none}
@@ -607,7 +607,12 @@ body.race #mtX2{top:calc(62px + var(--st))}
 #znHud .znr{display:flex;align-items:center;justify-content:space-between;gap:12px}#znHud b{font-size:17px}
 #znSub{font-size:13px;color:#4a5a50;margin-top:3px}
 #znHud .znbar{height:6px;background:#e3e9e5;border-radius:3px;margin-top:8px;overflow:hidden}#znHud .znbar i{display:block;height:100%;width:0;background:#2f6b3a;border-radius:3px}
+#znPick{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:62;width:min(92vw,420px);padding:14px 16px;background:#fff;color:#16231b;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#znPick h3{margin:0 0 4px;font-size:18px}#znPick p{margin:0 0 10px;font-size:14px;color:#44544a}#znPick .znp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin:0 0 8px;text-align:left}#znPick .znp span{font-size:13px;font-weight:400;opacity:.9}
 body.zntrip #btns,body.zntrip #stick,body.zntrip #stickHint,body.zntrip #status,body.zntrip #bBig,body.zntrip #altBox,body.zntrip #tip{visibility:hidden}
+#lkHud{position:fixed;z-index:12;top:calc(8px + var(--st));left:50%;transform:translateX(-50%);padding:8px 12px;min-width:240px;max-width:min(92vw,420px);background:rgba(255,255,255,.95);color:#16231b;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.16)}
+#lkHud .lkr{display:flex;align-items:center;justify-content:space-between;gap:10px}#lkHud b{font-size:16px}#lkHud .lkr span{display:flex;gap:6px}#lkS{font-size:13.5px;color:#34463a;margin-top:2px}
+body.zntrip #lkHud{display:none}
 </style>
 
 <canvas id="c" aria-label="{{CANVAS}}"></canvas>
@@ -623,6 +628,7 @@ body.zntrip #btns,body.zntrip #stick,body.zntrip #stickHint,body.zntrip #status,
 <div id="ofBar" class="panel" hidden role="status"><b>Versión nueva del juego lista</b><button class="btn small primary" id="ofBarUp">Actualizar</button><button class="btn small" id="ofBarLater">Luego</button></div>
 <div id="fade"></div>
 <div id="znFade" hidden><div><span>✈️</span><b id="znFadeT">Sedbergh</b></div></div>
+<div id="znPick" class="panel" hidden role="dialog" aria-label="Viajar a otra zona"><h3>Viajar a otra zona</h3><p>Vuelo rápido en helicóptero. Elige adónde:</p><div id="znPickL"></div><button class="btn small" id="znPickNo">Cancelar</button></div>
 <div id="znHud" class="panel" hidden role="status"><div class="znr"><b id="znTo">Volando</b><button class="btn small" id="znSkip">Saltar</button></div><div id="znSub"></div><div class="znbar"><i id="znBar"></i></div></div>
 
 <div id="intro" hidden><div class="card panel">
@@ -648,6 +654,7 @@ body.zntrip #btns,body.zntrip #stick,body.zntrip #stickHint,body.zntrip #status,
     <button class="mode" id="mDorm" hidden><i aria-hidden="true">👔</i><b>Uniforme y topdorm</b><span>El uniforme de Sedbergh (diario, abrigo, hockey o rugby) y la sala privada topdorm, con contraseña</span></button>
     <button class="mode" id="mTeam" hidden><i aria-hidden="true">🏉</i><b>Deportes de equipo</b><span>Fútbol, hockey, rugby y netball en los campos de verdad del valle, de 5 o de 7 por equipo, contra la máquina o con tus amigos</span></button>
     <button class="mode" id="mTrip" hidden><i aria-hidden="true">✈️</i><b>Viajar</b><span>Vuelo rápido en helicóptero a la otra zona</span></button>
+    <button class="mode" id="mLake" hidden><i aria-hidden="true">⛴️</i><b>El lago</b><span>Barcas de remos, lanchas y windsurf en Bowness, el barco del lago, el ferry y la regata de la bahía</span></button>
     <button class="mode" id="mSports" hidden><i aria-hidden="true">🏏</i><b>Más deportes</b><span>Críquet, atletismo, natación, The Epic por los montes y el torneo entre casas, contra la máquina o con tus amigos</span></button>
     <button class="mode" id="mKick" hidden><i aria-hidden="true">⚽</i><b>Footgolf y más</b><span>Footgolf y rugbygolf en los 9 hoyos del club, y el campo de prácticas con banderas cada 50 m</span></button>
     <button class="mode" id="mFly" hidden><i aria-hidden="true">🚁</i><b>Volar</b><span>Coches voladores y helicópteros: despega del helipuerto, aterriza donde quieras y pasa los aros del cielo</span></button>
@@ -828,6 +835,8 @@ body.zntrip #btns,body.zntrip #stick,body.zntrip #stickHint,body.zntrip #status,
 <div id="fgSheet" class="panel" hidden role="dialog" aria-label="Footgolf, rugbygolf y prácticas"><div id="fgBody"></div></div>
 <div id="tqSheet" class="panel" hidden role="dialog" aria-label="Deportes de equipo"><div id="tqBody"></div></div>
 <div id="sxSheet" class="panel" hidden role="dialog" aria-label="Más deportes"><div id="sxBody"></div></div>
+<div id="lkSheet" class="panel" hidden role="dialog" aria-label="El lago"><div id="lkBody"></div></div>
+<div id="lkHud" hidden role="status"></div>
 <div id="hrSheet" class="panel" hidden role="dialog" aria-label="Caballos, rutas y lugares"><div id="hrBody"></div></div>
 <div id="tdSheet" class="panel" hidden role="dialog" aria-label="Uniforme y topdorm"><div id="tdBody"></div></div>
 <div id="tdCard" hidden></div>

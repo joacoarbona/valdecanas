@@ -122,5 +122,6 @@
 "El navegador no ha dado permiso al micrófono. Actívalo en el candado de la barra de direcciones y vuelve a probar.": "The browser hasn't given permission for the microphone. Turn it on in the padlock in the address bar and try again.",
 "No se pudo abrir el micrófono (": "Couldn't open the microphone (",
 "No se puede conectar con los servidores de salas desde aquí. Comprueba la conexión o abre el juego en ": "Can't connect to the room servers from here. Check the connection or open the game at ",
-". Sigo intentándolo.": ". I'll keep trying."
+". Sigo intentándolo.": ". I'll keep trying.",
+"<button class=\"btn small\" data-act=\"trip\" data-id=\"": "<button class=\"btn small\" data-act=\"trip\" data-id=\""
 }

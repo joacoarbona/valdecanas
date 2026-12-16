@@ -7,7 +7,8 @@ var ZN={trip:null,arr:null,fade:0,done:false,
   reload:()=>{ try{ const u=new URL(location.href); if(u.searchParams.has('zona')){ u.searchParams.delete('zona'); location.replace(u.toString()); return; } }catch(e){} location.reload(); }};
 const ZN_DEF={
   casterton:{n:'Casterton',bng:[362600,479700],d:'Casterton, Sedbergh Prep, el club de golf y el valle del Lune'},
-  sedbergh:{n:'Sedbergh',bng:[365900,491800],d:'Sedbergh School, el pueblo, el Sedbergh Golf Club y los Howgill Fells'}};
+  sedbergh:{n:'Sedbergh',bng:[365900,491800],d:'Sedbergh School, el pueblo, el Sedbergh Golf Club y los Howgill Fells'},
+  windermere:{n:'Windermere',bng:[340200,497200],d:'Bowness, el lago Windermere con sus barcos y el Windermere Golf Club'}};
 const ZN_UP=5, ZN_GO=17, ZN_OUT=1.8, ZN_FROM=1800, ZN_ALT=380;
 function znMix(a,b,t){ return a+(b-a)*t; }
 function znOn(){ return typeof VG_ZONES!=='undefined'&&!!VG_ZONES&&VG_ZONES.length>1; }
@@ -88,10 +89,14 @@ function znBtnText(to){ return (to===VG_ZONES[0]?'Volver a ':'Viajar a ')+znName
 function znFlHTML(){ if(!znOn()) return ''; return '<h3>'+'Viajar a otra zona'+'</h3><p>'+'Vuelo rápido en helicóptero: sube, vuela unos 20 segundos sobre la región y aterrizas en el helipuerto de la otra zona. Tus amigos de la sala te ven allí cuando también llegan.'+'</p><div class="row">'
   +znOthers().map(z=>'<button class="btn primary" data-zngo="'+z+'">'+'✈️ '+znBtnText(z)+' · '+sxDec(znKm(z),1)+' km</button>').join('')+'</div>'; }
 function znWireIn(B){ B.querySelectorAll('[data-zngo]').forEach(b=>b.onclick=()=>znGo(b.dataset.zngo)); }
-function znWire(){ if(!znOn()) return; const to=znOthers()[0]; if(!to) return;
-  for(const id of ['mTrip','mTripB','mapTrip']){ const b=$(id); if(!b) continue; b.hidden=false; const lab=b.querySelector('b')||b; lab.textContent=(id==='mTrip'?'':'✈️ ')+znBtnText(to); b.onclick=()=>znGo(to); }
-  const sp=$('mTrip')&&$('mTrip').querySelector('span'); if(sp) sp.textContent=`Vuelo rápido en helicóptero a ${znName(to)} (${sxDec(znKm(to),1)} km): ${(ZN_DEF[to]||{}).d}`;
-  const sk=$('znSkip'); if(sk) sk.onclick=()=>znSkip(); }
+function znWire(){ if(!znOn()) return; const os=znOthers(); if(!os.length) return; const one=os.length===1?os[0]:null;
+  for(const id of ['mTrip','mTripB','mapTrip']){ const b=$(id); if(!b) continue; b.hidden=false; const lab=b.querySelector('b')||b; lab.textContent=(id==='mTrip'?'':'✈️ ')+(one?znBtnText(one):'Viajar…'); b.onclick=()=>znPick(); }
+  const sp=$('mTrip')&&$('mTrip').querySelector('span'); if(sp) sp.textContent=one?`Vuelo rápido en helicóptero a ${znName(one)} (${sxDec(znKm(one),1)} km): ${(ZN_DEF[one]||{}).d}`:'Vuelo rápido en helicóptero a '+os.map(z=>znName(z)+' ('+sxDec(znKm(z),1)+' km)').join(' · ');
+  const sk=$('znSkip'); if(sk){ sk.onclick=()=>znSkip(); sk.textContent='Saltar'; } const no=$('znPickNo'); if(no) no.onclick=()=>{ $('znPick').hidden=true; }; }
+// with more than one other zone, a small window to choose where to fly
+function znPick(){ const os=znOthers(); if(os.length===1){ znGo(os[0]); return; } const B=$('znPick'); if(!B) return;
+  $('znPickL').innerHTML=os.map(z=>'<button class="btn primary znp" data-zngo="'+z+'"><b>✈️ '+znBtnText(z)+' · '+sxDec(znKm(z),1)+' km</b><span>'+(ZN_DEF[z]||{}).d+'</span></button>').join('');
+  B.querySelectorAll('[data-zngo]').forEach(b=>b.onclick=()=>{ B.hidden=true; znGo(b.dataset.zngo); }); B.hidden=false; }
 function znRoomNote(p){ const z=znPeerZone(p); return z&&z!==VG_ZONE?' · '+`en ${znName(z)}`:''; }
-function znGuideHTML(){ if(!znOn()) return ''; return '<li><b>'+'Viajar entre zonas'+'</b>: '+`este mundo tiene dos zonas, ${znName(VG_ZONES[0])} y ${znName(VG_ZONES[1])}. Botón «Viajar a…» del inicio, del menú, del mapa o de la hoja Volar: subes a un helicóptero, vuela solo unos 20 segundos hacia la otra zona sobre la región de verdad (puedes tocar «Saltar») y aterrizas en su helipuerto. La sala va contigo; los amigos que están en la otra zona no se ven hasta que llegan.`+'</li>'; }
-function znGlossHTML(){ if(!znOn()) return ''; return '<dt>'+'Zona'+'</dt><dd>'+'Cada parte del mundo que se carga entera: el relieve, el suelo, las casas, los árboles y los muros. Aquí, Casterton (el valle del Lune) y Sedbergh (el pueblo y los Howgill Fells), a unos 12 km.'+'</dd><dt>'+'Vuelo rápido'+'</dt><dd>'+'El viaje en helicóptero de una zona a otra: despegue, vuelo hacia la otra zona y aterrizaje en su helipuerto, mientras se cargan sus datos.'+'</dd>'; }
+function znGuideHTML(){ if(!znOn()) return ''; const L=VG_ZONES.map(znName); return '<li><b>'+'Viajar entre zonas'+'</b>: '+`este mundo tiene ${L.length} zonas: ${L.join(', ')}. Botón «Viajar» del inicio, del menú, del mapa o de la hoja Volar (si hay más de una zona a la que ir, eliges cuál): subes a un helicóptero, vuela solo unos 20 segundos hacia la otra zona sobre la región de verdad (puedes tocar «Saltar») y aterrizas en su helipuerto. La sala va contigo; los amigos que están en otra zona no se ven hasta que llegan.`+'</li>'; }
+function znGlossHTML(){ if(!znOn()) return ''; return '<dt>'+'Zona'+'</dt><dd>'+'Cada parte del mundo que se carga entera: el relieve, el suelo, las casas, los árboles y los muros. Aquí, Casterton (el valle del Lune), Sedbergh (el pueblo y los Howgill Fells, a unos 12 km) y Windermere (Bowness y el lago, a unos 28 km).'+'</dd><dt>'+'Vuelo rápido'+'</dt><dd>'+'El viaje en helicóptero de una zona a otra: despegue, vuelo hacia la otra zona y aterrizaje en su helipuerto, mientras se cargan sus datos.'+'</dd>'; }
