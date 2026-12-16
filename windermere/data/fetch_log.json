@@ -1,778 +1,518 @@
 {
- "started": "2026-12-16T14:37:08Z",
+ "started": "2026-12-16T18:42:53Z",
  "steps": [
-  "steps ['lidar', 'os', 'osm', 'region', 'sentinel', 'wide']",
-  "retry 1 https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))",
-  "retry 2 https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))",
-  "overpass fail https://overpass-api.de/api/interpreter failed https://overpass-api.de/api/interpreter: URLError(OSError(101, 'Network is unreachable'))",
-  "overpass fail https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)",
-  "overpass fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)",
-  "retry 1 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Timeout b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\\n<",
-  "osm 106168 elements"
+  "steps ['os', 'region', 'sentinel', 'wide']",
+  "copernicus Copernicus_DSM_COG_10_N54_00_W004_00_DEM 0.1819015625",
+  "copernicus Copernicus_DSM_COG_10_N54_00_W003_00_DEM 0.8181015625",
+  "wrote windermere/data/raw/dtm_wide_20m.tif 1657476",
+  "copernicus Copernicus_DSM_COG_10_N53_00_W004_00_DEM 0.07489722222222223",
+  "copernicus Copernicus_DSM_COG_10_N53_00_W003_00_DEM 0.08736944444444444",
+  "copernicus Copernicus_DSM_COG_10_N53_00_W002_00_DEM 0.00026388888888888886",
+  "copernicus Copernicus_DSM_COG_10_N54_00_W004_00_DEM 0.384275",
+  "copernicus Copernicus_DSM_COG_10_N54_00_W003_00_DEM 0.45679722222222224",
+  "copernicus Copernicus_DSM_COG_10_N54_00_W002_00_DEM 0.0014055555555555555",
+  "wrote windermere/data/raw/dem_region_200m.tif 802482",
+  "sentinel scenes [('S2B_30UWF_20230906_2_L2A', 0.0), ('S2B_30UWF_20230906_1_L2A', 0.0), ('S2A_30UVF_20220810_0_L2A', 0.0), ('S2C_30UWF_20250516_0_L2A', 0.0), ('S2C_30UVF_20250712_0_L2A', 0.0), ('S2B_30UVF_20220812_0_L2A', 0.0), ('S2C_30UVF_20250513_0_L2A', 0.0), ('S2A_30UWF_20220810_0_L2A', 0.0), ('S2C_30UVF_20250516_0_L2A', 0.0), ('S2C_30UWF_20250513_0_L2A', 0.2)]",
+  "sentinel read S2B_30UWF_20230906_2_L2A valid 0.819",
+  "sentinel read S2B_30UWF_20230906_1_L2A valid 0.819",
+  "sentinel read S2A_30UVF_20220810_0_L2A valid 0.793",
+  "sentinel read S2C_30UWF_20250516_0_L2A valid 0.818",
+  "sentinel read S2C_30UVF_20250712_0_L2A valid 0.793",
+  "sentinel read S2B_30UVF_20220812_0_L2A valid 0.793",
+  "sentinel read S2C_30UVF_20250513_0_L2A valid 0.792",
+  "sentinel read S2A_30UWF_20220810_0_L2A valid 0.818",
+  "sentinel read S2C_30UVF_20250516_0_L2A valid 0.792",
+  "sentinel read S2C_30UWF_20250513_0_L2A valid 0.818",
+  "sentinel holes 2.34375e-05",
+  "sentinel composite (1600, 1600, 3)",
+  "os openmap list 169 SD: [('ESRI\u00ae Shapefile', 'opmplc_essh_sd.zip', 103449889), ('GML', 'opmplc_gml3_sd.zip', 106945054), ('GeoTIFF', 'omlras_gtfc_sd.zip', 614007190)]",
+  "os openmap zip 103449889 ['OS OpenMap Local (ESRI Shape File) SD/data/SD_Building.dbf', 'OS OpenMap Local (ESRI Shape File) SD/data/SD_Building.prj', 'OS OpenMap Local (ESRI Shape File) SD/data/SD_Building.shp', 'OS OpenMap Local (ESRI Shape File) SD/data/SD_Building.shx', 'OS OpenMap Local (ESRI Shape File) SD/data/SD_ImportantBuilding.dbf', 'OS OpenMap Local (ESRI Shape File) SD/data/SD_ImportantBuilding.prj']",
+  "os buildings (shapefile) 3025",
+  "done in 36 s"
  ],
- "osm_tags": {
-  "building=house": 2220,
-  "building=yes": 1789,
-  "barrier=wall": 1177,
-  "highway=service": 1028,
-  "natural=tree": 941,
-  "natural=wood": 754,
-  "highway=footway": 716,
-  "barrier=gate": 699,
-  "natural=bare_rock": 369,
-  "highway=residential": 307,
-  "barrier=fence": 278,
-  "waterway=stream": 277,
-  "highway=track": 229,
-  "highway=give_way": 222,
-  "amenity=bench": 203,
-  "building=static_caravan": 187,
-  "barrier=hedge": 185,
-  "highway=unclassified": 181,
-  "highway=path": 158,
-  "amenity=parking": 147,
-  "natural=tree_row": 118,
-  "landuse=forest": 111,
-  "highway=steps": 101,
-  "building=terrace": 99,
-  "amenity=waste_basket": 89,
-  "highway=bus_stop": 88,
-  "highway=primary": 88,
-  "building=apartments": 86,
-  "landuse=residential": 86,
-  "natural=water": 82,
-  "landuse=grass": 79,
-  "barrier=kissing_gate": 75,
-  "natural=scrub": 75,
-  "building=garage": 75,
-  "landuse=farmland": 62,
-  "highway=trunk": 60,
-  "highway=bridleway": 59,
-  "building=farm_auxiliary": 58,
-  "barrier=stile": 54,
-  "building=garages": 48,
-  "amenity=post_box": 46,
-  "highway=crossing": 44,
-  "landuse=meadow": 44,
-  "golf=tee": 43,
-  "landuse=farmyard": 42,
-  "amenity=cafe": 41,
-  "amenity=restaurant": 36,
-  "amenity=grit_bin": 34,
-  "leisure=pitch": 33,
-  "waterway=flowline": 33,
-  "leisure=garden": 32,
-  "highway=secondary": 31,
-  "building=boathouse": 31,
-  "golf=fairway": 31,
-  "barrier=swing_gate": 28,
-  "golf=cartpath": 28,
-  "natural=peak": 27,
-  "golf=rough": 27,
-  "amenity=pub": 25,
-  "amenity=bicycle_parking": 24,
-  "highway=cycleway": 24,
-  "building=farm": 23,
-  "building=greenhouse": 23,
-  "amenity=vending_machine": 22,
-  "golf=green": 21,
-  "amenity=charging_station": 19,
-  "amenity=fast_food": 18,
-  "amenity=toilets": 18,
-  "golf=pin": 18,
-  "barrier=kerb": 18,
-  "building=school": 18,
-  "natural=heath": 18,
-  "golf=hole": 18,
-  "barrier=cattle_grid": 17,
-  "leisure=picnic_table": 17,
-  "amenity=recycling": 17,
-  "barrier=bollard": 16,
-  "barrier=entrance": 16,
-  "building=retail": 15,
-  "leisure=playground": 15,
-  "building=roof": 15,
-  "building=shed": 15,
-  "natural=wetland": 14,
-  "amenity=parking_space": 14,
-  "natural=cliff": 13,
-  "amenity=shelter": 12,
-  "natural=beach": 12,
-  "highway=turning_circle": 11,
-  "golf=lateral_water_hazard": 11,
-  "amenity=waste_disposal": 10,
-  "amenity=atm": 10,
-  "amenity=social_facility": 10,
-  "barrier=retaining_wall": 10,
-  "building=warehouse": 10,
-  "leisure=park": 10,
-  "building=service": 10,
-  "building=barn": 10,
-  "natural=grassland": 10,
-  "amenity=ferry_terminal": 9,
-  "amenity=ice_cream": 9,
-  "highway=tertiary": 9,
-  "amenity=place_of_worship": 9,
-  "amenity=community_centre": 9,
-  "building=hotel": 9,
-  "highway=passing_place": 8,
-  "highway=street_lamp": 8,
-  "leisure=sports_centre": 8,
-  "building=church": 8,
-  "building=residential": 8,
-  "amenity=telephone": 7,
-  "amenity=boat_rental": 7,
-  "leisure=outdoor_seating": 6,
-  "amenity=school": 6,
-  "building=toilets": 6,
-  "landuse=industrial": 6,
-  "leisure=slipway": 5,
-  "natural=bay": 5,
-  "barrier=lift_gate": 4,
-  "amenity=fountain": 4,
-  "highway=stop": 4,
-  "amenity=parcel_locker": 4,
-  "landuse=retail": 4,
-  "amenity=dentist": 4,
-  "building=commercial": 4,
-  "building=detached": 4,
-  "waterway=ditch": 4,
-  "golf=bunker": 4,
-  "natural=scree": 4,
-  "waterway=waterfall": 3,
-  "natural=cape": 3,
-  "barrier=swing_gate;kissing_gate": 3,
-  "amenity=pharmacy": 3,
-  "leisure=fitness_centre": 3,
-  "amenity=bar": 3,
-  "natural=tree_stump": 3,
-  "leisure=miniature_golf": 3,
-  "highway=pedestrian": 3,
-  "waterway=river": 3,
-  "landuse=cemetery": 3,
-  "building=chapel": 3,
-  "leisure=marina": 3,
-  "amenity=grave_yard": 3,
-  "landuse=allotments": 3,
-  "landuse=railway": 3,
-  "building=pavilion": 3,
-  "building=public": 3,
-  "building=civic": 3,
-  "waterway=dam": 3,
-  "landuse=quarry": 3,
-  "barrier=water_gate": 3,
-  "natural=shrubbery": 3,
-  "highway=mini_roundabout": 2,
-  "amenity=clock": 2,
-  "barrier=motorcycle_barrier": 2,
-  "waterway=debris_screen": 2,
-  "highway=traffic_signals": 2,
-  "amenity=bicycle_rental": 2,
-  "barrier=log": 2,
-  "amenity=post_office": 2,
-  "leisure=golf_course": 2
- },
- "osm_named": [
-  [
-   "node",
-   27160066,
-   "Windermere"
-  ],
+ "finished": "2026-12-16T18:43:28Z",
+ "dtm": null,
+ "dsm": null,
+ "os_downloads": [
   [
-   "node",
-   29541260,
-   "Bowness on Windermere"
+   "HP",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_hp.zip",
+   1259271
   ],
   [
-   "node",
-   29541436,
-   "High Wray"
+   "HT",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ht.zip",
+   104944
   ],
   [
-   "node",
-   29670272,
-   "Winster"
+   "HU",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_hu.zip",
+   10964484
   ],
   [
-   "node",
-   434303108,
-   "Balla Wray"
+   "HW",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_hw.zip",
+   61218
   ],
   [
-   "node",
-   434303433,
-   "Three Dubs Crags"
+   "HX",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_hx.zip",
+   19113
   ],
   [
-   "node",
-   434312619,
-   "Lindeth"
+   "HY",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_hy.zip",
+   5541274
   ],
   [
-   "node",
-   434315073,
-   "Mislet"
+   "HZ",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_hz.zip",
+   153942
   ],
   [
-   "node",
-   434320470,
-   "Grassgarth"
+   "NA",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_na.zip",
+   912957
   ],
   [
-   "node",
-   434320528,
-   "Heaning"
+   "NB",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nb.zip",
+   10379656
   ],
   [
-   "node",
-   849997460,
-   "High Cunsey"
+   "NC",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nc.zip",
+   17218222
   ],
   [
-   "node",
-   1197012017,
-   "Carlew Crag"
+   "ND",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nd.zip",
+   7180256
   ],
   [
-   "node",
-   1829193182,
-   "Troutbeck Bridge"
+   "NF",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nf.zip",
+   10095718
   ],
   [
-   "node",
-   2318825023,
-   "Mitchelland"
+   "NG",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ng.zip",
+   20434297
   ],
   [
-   "node",
-   4274230667,
-   "Brantfell Farm"
+   "NH",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nh.zip",
+   36856501
   ],
   [
-   "node",
-   4900093313,
-   "Warriner Yeat"
+   "NJ",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nj.zip",
+   38216263
   ],
   [
-   "node",
-   4999428514,
-   "High Borrans"
+   "NK",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nk.zip",
+   2635961
   ],
   [
-   "node",
-   5104192729,
-   "Millerground"
+   "NL",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nl.zip",
+   1183533
   ],
   [
-   "node",
-   5114984872,
-   "The Common"
+   "NM",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nm.zip",
+   23940414
   ],
   [
-   "node",
-   5292029275,
-   "Storrs"
+   "NN",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nn.zip",
+   35254841
   ],
   [
-   "node",
-   5324026300,
-   "Near Sawrey"
+   "NO",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_no.zip",
+   39870252
   ],
   [
-   "node",
-   5324026301,
-   "Far Sawrey"
+   "NR",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nr.zip",
+   16263039
   ],
   [
-   "node",
-   6060487853,
-   "Cleabarrow"
+   "NS",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ns.zip",
+   91379279
   ],
   [
-   "node",
-   6064705854,
-   "Low Ibbotsholme"
+   "NT",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nt.zip",
+   54121822
   ],
   [
-   "node",
-   10065846479,
-   "Mitchelland Plantation"
+   "NU",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nu.zip",
+   5781680
   ],
   [
-   "node",
-   10065873457,
-   "Batemanfold Allotment"
+   "NW",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nw.zip",
+   465081
   ],
   [
-   "node",
-   10065890986,
-   "Stonehills"
+   "NX",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nx.zip",
+   28542067
   ],
   [
-   "node",
-   10065905098,
-   "High Mill"
+   "NY",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ny.zip",
+   48935823
   ],
   [
-   "node",
-   10065917761,
-   "Oakhead"
+   "NZ",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_nz.zip",
+   69456306
   ],
   [
-   "node",
-   10065943595,
-   "Oak Head"
+   "OV",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ov.zip",
+   32114
   ],
   [
-   "node",
-   10068090992,
-   "Bryan House Plantation"
+   "SD",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sd.zip",
+   103449889
   ],
   [
-   "node",
-   10068150135,
-   "Thornyfields"
+   "SE",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_se.zip",
+   117580266
   ],
   [
-   "node",
-   10068157970,
-   "Bow Mabble Breast"
+   "SH",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sh.zip",
+   38397865
   ],
   [
-   "node",
-   10068167800,
-   "Shepherd Yeat"
+   "SJ",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sj.zip",
+   152346601
   ],
   [
-   "node",
-   10149119909,
-   "High Blind Howe"
+   "SK",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sk.zip",
+   137251364
   ],
   [
-   "node",
-   10149119910,
-   "Low Blind Howe"
+   "SM",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sm.zip",
+   7569244
   ],
   [
-   "node",
-   10149125990,
-   "Crier Of Claife"
+   "SN",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sn.zip",
+   57981323
   ],
   [
-   "node",
-   10149125991,
-   "Round Hill"
+   "SO",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_so.zip",
+   105426154
   ],
   [
-   "node",
-   10149146234,
-   "The Heald"
+   "SP",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sp.zip",
+   127044917
   ],
   [
-   "node",
-   10149146235,
-   "Brown Stone Moss"
+   "SR",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sr.zip",
+   549950
   ],
   [
-   "node",
-   10154251372,
-   "Sawrey Becks Intake"
+   "SS",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ss.zip",
+   48188059
   ],
   [
-   "node",
-   10154251373,
-   "Moss Eccles Intake"
+   "ST",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_st.zip",
+   115754213
   ],
   [
-   "node",
-   10154251414,
-   "Seavy Mire Moss"
+   "SU",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_su.zip",
+   139432723
   ],
   [
-   "node",
-   10154251415,
-   "Seavy Mire Intake"
+   "SV",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sv.zip",
+   692362
   ],
   [
-   "node",
-   10154254317,
-   "Ustick Moss Intake"
+   "SW",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sw.zip",
+   22565331
   ],
   [
-   "node",
-   10154268021,
-   "The Scale"
+   "SX",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sx.zip",
+   54339202
   ],
   [
-   "node",
-   10154290770,
-   "Broad Mire Intake"
+   "SY",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sy.zip",
+   18219762
   ],
   [
-   "node",
-   10154301781,
-   "Black Stone Mires"
+   "SZ",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_sz.zip",
+   22731217
   ],
   [
-   "node",
-   10154301782,
-   "Black Stones Moss"
+   "TA",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_ta.zip",
+   23440056
   ],
   [
-   "node",
-   10154301788,
-   "Low Pate Crag"
+   "TF",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tf.zip",
+   52699197
   ],
   [
-   "node",
-   10154301789,
-   "Pate Crag Intake"
+   "TG",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tg.zip",
+   25501852
   ],
   [
-   "node",
-   10154322393,
-   "Highs Intake"
+   "TL",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tl.zip",
+   110082154
   ],
   [
-   "node",
-   10154322394,
-   "Robinson's Intake"
+   "TM",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tm.zip",
+   42434617
   ],
   [
-   "node",
-   10154352033,
-   "Rough Hows Intake"
+   "TQ",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tq.zip",
+   220434575
   ],
   [
-   "node",
-   10154352034,
-   "Highs"
+   "TR",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tr.zip",
+   21046867
   ],
   [
-   "node",
-   10154399019,
-   "Rough Hows"
+   "TV",
+   "ESRI\u00ae Shapefile",
+   "opmplc_essh_tv.zip",
+   1084953
   ],
   [
-   "node",
-   10154399063,
-   "Renny Crags"
+   "HP",
+   "GML",
+   "opmplc_gml3_hp.zip",
+   1279360
   ],
   [
-   "node",
-   10154399187,
-   "Hodson's Intake"
+   "HT",
+   "GML",
+   "opmplc_gml3_ht.zip",
+   94148
   ],
   [
-   "node",
-   10159058530,
-   "Birkley Moss"
+   "HU",
+   "GML",
+   "opmplc_gml3_hu.zip",
+   11127552
   ],
   [
-   "node",
-   10159058531,
-   "Rigg Intake"
+   "HW",
+   "GML",
+   "opmplc_gml3_hw.zip",
+   53985
   ],
   [
-   "node",
-   10159058532,
-   "Rough Earth"
+   "HX",
+   "GML",
+   "opmplc_gml3_hx.zip",
+   9769
   ],
   [
-   "node",
-   10159058541,
-   "Bass Howe"
+   "HY",
+   "GML",
+   "opmplc_gml3_hy.zip",
+   5740096
   ],
   [
-   "node",
-   10159071183,
-   "Scale Ivy Intakes"
+   "HZ",
+   "GML",
+   "opmplc_gml3_hz.zip",
+   143625
   ],
   [
-   "node",
-   10159109799,
-   "Sawrey Knotts"
+   "NA",
+   "GML",
+   "opmplc_gml3_na.zip",
+   912778
   ],
   [
-   "node",
-   10159109800,
-   "The Held"
+   "NB",
+   "GML",
+   "opmplc_gml3_nb.zip",
+   10581702
   ],
   [
-   "node",
-   10159109801,
-   "Red Brow"
+   "NC",
+   "GML",
+   "opmplc_gml3_nc.zip",
+   17755169
   ],
   [
-   "node",
-   10225974939,
-   "High Fairbank"
+   "ND",
+   "GML",
+   "opmplc_gml3_nd.zip",
+   7319675
   ],
   [
-   "node",
-   10226055655,
-   "Whasdike"
+   "NF",
+   "GML",
+   "opmplc_gml3_nf.zip",
+   10181274
   ],
   [
-   "node",
-   10297969370,
-   "Waterson Intake"
+   "NG",
+   "GML",
+   "opmplc_gml3_ng.zip",
+   20793088
   ],
   [
-   "node",
-   10297969371,
-   "Moss Intake"
+   "NH",
+   "GML",
+   "opmplc_gml3_nh.zip",
+   37595732
   ],
   [
-   "node",
-   10304139271,
-   "Old Intake"
+   "NJ",
+   "GML",
+   "opmplc_gml3_nj.zip",
+   39036881
   ],
   [
-   "node",
-   10304139272,
-   "Katy Intake Plantation"
+   "NK",
+   "GML",
+   "opmplc_gml3_nk.zip",
+   2677902
   ],
   [
-   "node",
-   10304139273,
-   "Beyondfields Fell"
+   "NL",
+   "GML",
+   "opmplc_gml3_nl.zip",
+   1174428
   ],
   [
-   "node",
-   10304139275,
-   "Scab Moss"
+   "NM",
+   "GML",
+   "opmplc_gml3_nm.zip",
+   24321755
   ],
   [
-   "node",
-   10304139276,
-   "Long Height"
+   "NN",
+   "GML",
+   "opmplc_gml3_nn.zip",
+   35736003
   ],
   [
-   "node",
-   10669127346,
-   "The Common"
+   "NO",
+   "GML",
+   "opmplc_gml3_no.zip",
+   40862651
   ],
   [
-   "way",
-   4879975,
-   "Priory Grange"
+   "NR",
+   "GML",
+   "opmplc_gml3_nr.zip",
+   16410592
   ],
   [
-   "way",
-   4879976,
-   "Priory Grange"
+   "NS",
+   "GML",
+   "opmplc_gml3_ns.zip",
+   92745894
   ],
   [
-   "way",
-   4879977,
-   "Priory Grange"
+   "NT",
+   "GML",
+   "opmplc_gml3_nt.zip",
+   55383819
   ],
   [
-   "way",
-   26315880,
-   "Belle Grange Beck"
+   "NU",
+   "GML",
+   "opmplc_gml3_nu.zip",
+   5933423
   ],
   [
-   "way",
-   52490113,
-   "Belle Isle"
-  ],
-  [
-   "way",
-   52490115,
-   "Lady Holme"
-  ],
-  [
-   "way",
-   52490116,
-   "Hen Holme"
-  ],
-  [
-   "way",
-   52490117,
-   "Thompson's Holme"
-  ],
-  [
-   "way",
-   60048101,
-   "Crow Holme"
-  ],
-  [
-   "way",
-   60095812,
-   "Ramp Holme"
-  ],
-  [
-   "way",
-   61690857,
-   "Ling Holme"
-  ],
-  [
-   "way",
-   113496236,
-   "Bowness Pitch & Putt"
-  ],
-  [
-   "way",
-   121559771,
-   "The Lakes School"
-  ],
-  [
-   "way",
-   125953005,
-   "Parklands Country Club"
-  ],
-  [
-   "way",
-   153843468,
-   "Rough Holme"
-  ],
-  [
-   "way",
-   164256287,
-   "Windermere Golf Club"
-  ],
-  [
-   "way",
-   164512325,
-   "MUGA"
-  ],
-  [
-   "way",
-   165638773,
-   "Belle Grange Coppice"
-  ],
-  [
-   "way",
-   165641150,
-   "Belle Grange Crag"
-  ],
-  [
-   "way",
-   166260198,
-   "Snake Holme"
-  ],
-  [
-   "way",
-   166260199,
-   "Fir Holme"
-  ],
-  [
-   "way",
-   260350649,
-   "Windermere School"
-  ],
-  [
-   "way",
-   338190048,
-   "Maiden Holme"
-  ],
-  [
-   "way",
-   389208039,
-   "St Cuthberts Catholic Primary School"
-  ],
-  [
-   "way",
-   389213575,
-   "Goodly Dale Community Primary School"
-  ],
-  [
-   "way",
-   389703527,
-   "St Martin & St Mary Church of England Primary School"
-  ],
-  [
-   "way",
-   398189778,
-   "Windermere Preparatory School"
-  ],
-  [
-   "way",
-   402888919,
-   "Windermere Outdoor Adventure Centre"
-  ],
-  [
-   "way",
-   419903926,
-   "Lyth Valley"
-  ],
-  [
-   "way",
-   429329568,
-   "Lake District Boat Club"
-  ],
-  [
-   "way",
-   516883549,
-   "Dawes Meadow"
-  ],
-  [
-   "way",
-   522974691,
-   "Haws Holme"
-  ],
-  [
-   "way",
-   552469127,
-   "Royal Windermere Yacht Club"
-  ],
-  [
-   "way",
-   566677200,
-   "Windermere Motor Boat Racing Club"
-  ],
-  [
-   "way",
-   567486837,
-   "Bowness Bowling Club"
-  ],
-  [
-   "way",
-   738946222,
-   "Queen's Park Bowling Club"
-  ],
-  [
-   "way",
-   744675530,
-   "Belle Grange Beck"
-  ],
-  [
-   "way",
-   744675531,
-   "Belle Grange Beck"
-  ],
-  [
-   "way",
-   788192035,
-   "Esthwaite Farm"
-  ],
-  [
-   "way",
-   932518953,
-   "Belle Grange Beck"
-  ],
-  [
-   "way",
-   932518954,
-   "Belle Grange Beck"
-  ],
-  [
-   "way",
-   1110480881,
-   "Belle Grange Beck"
-  ],
-  [
-   "way",
-   1110480882,
-   "Belle Grange Beck"
-  ],
-  [
-   "way",
-   1110480893,
-   "Belle Grange Beck"
+   "NW",
+   "GML",
+   "opmplc_gml3_nw.zip",
+   462582
   ]
- ],
- "finished": "2026-12-16T14:38:29Z"
+ ]
 }
