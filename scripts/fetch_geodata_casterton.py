@@ -27,13 +27,14 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from pyproj import Transformer
 
-ZONE = os.environ.get('ZONE', 'casterton')   # S7: ZONE=sedbergh downloads the Sedbergh zone into sedbergh/data with the same steps
+ZONE = os.environ.get('ZONE', 'casterton')   # S7/S8: ZONE=sedbergh or windermere downloads the Sedbergh zone into sedbergh/data with the same steps
 OUT = os.path.join(ZONE, 'data'); RAW = os.path.join(OUT, 'raw'); os.makedirs(RAW, exist_ok=True)
 TMP = os.path.join('/tmp', ZONE); os.makedirs(TMP, exist_ok=True)
 UA = {'User-Agent': 'valdecanas-family-game/1.0 (casterton world; +https://github.com/joacoarbona/valdecanas)'}
 LOG = {'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'steps': []}
 ZONES = {'casterton': (362600, 479700),    # Casterton, Sedbergh Prep (OSM way 556124820), BNG metres
-         'sedbergh': (365900, 491800)}     # Sedbergh School and the town, with Winder and the Howgill Fells to the north (SD 659 918)
+         'sedbergh': (365900, 491800),     # Sedbergh School and the town, with Winder and the Howgill Fells to the north (SD 659 918)
+         'windermere': (340200, 497200)}   # S8: Bowness Bay on Windermere, with Belle Isle, the ferry, Windermere Golf Club (341940, 496160) and Orrest Head
 CX, CY = ZONES[ZONE]
 CORE_H = 3000; MARGIN = 300        # core square: 6 km; LIDAR over 6.6 km
 WIDE_H = 8000                      # 16 km
