@@ -7,9 +7,10 @@ on:
 permissions:
   contents: write
 jobs:
-  fetch:
+  # the land around, the region, the satellite colour and the OS map (Copernicus for the 20 m surroundings: quick)
+  resto:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,8 +19,9 @@ jobs:
       - run: pip install numpy scipy rasterio pyproj shapely pillow pyshp
       - run: python scripts/fetch_geodata_casterton.py
         env:
-          STEPS: 'osm,lidar,wide,region,sentinel,os'
+          STEPS: 'wide,region,sentinel,os'
           ZONE: windermere
+          WIDE_EA: '0'
           GDAL_HTTP_MAX_RETRY: '4'
           GDAL_HTTP_RETRY_DELAY: '3'
           GDAL_DISABLE_READDIR_ON_OPEN: 'EMPTY_DIR'
@@ -30,6 +32,31 @@ jobs:
           git config user.name "valdecanas-datos"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add windermere/data
-          git commit -m "Datos de Windermere (S8): LIDAR de la Environment Agency, Copernicus (relieve y Sentinel-2), OpenStreetMap y OS OpenMap Local" || echo "sin cambios"
-          git pull --rebase origin main || true
-          git push
+          git commit -m "Datos de Windermere (S8): alrededores, región, Sentinel-2 y OS OpenMap Local" || echo "sin cambios"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 10; done
+  # the LIDAR (1 m DTM and DSM): the 5 km survey tiles first, then the WCS
+  lidar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy rasterio pyproj shapely pillow pyshp
+      - run: python scripts/fetch_geodata_casterton.py
+        env:
+          STEPS: 'lidar'
+          ZONE: windermere
+          LIDAR_SRC: survey
+          GDAL_HTTP_MAX_RETRY: '4'
+          GDAL_HTTP_RETRY_DELAY: '3'
+      - name: Guardar el LIDAR en el repo
+        if: always()
+        run: |
+          git config user.name "valdecanas-datos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp windermere/data/fetch_log.json windermere/data/fetch_log_lidar.json || true
+          git add windermere/data/raw/dtm_2m.tif windermere/data/raw/ndsm_1m.tif windermere/data/fetch_log_lidar.json || true
+          git commit -m "Datos de Windermere (S8): LIDAR de la Environment Agency" || echo "sin cambios"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 10; done

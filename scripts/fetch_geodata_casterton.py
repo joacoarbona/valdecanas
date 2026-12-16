@@ -399,12 +399,19 @@ def main():
     save_log()
     # ---- LIDAR, 1 m, over the core + 300 m
     dtm = dsm = dinfo = sinfo = None
-    if 'lidar' in STEPS: dtm, dinfo = wcs_grid(['lidar-composite-digital-terrain-model-dtm-1m'], ['elevation', 'dtm'], cx0, cy0, cx1, cy1, 1.0, 1100)
-    if dtm is None and 'lidar' in STEPS:
+    # S8: LIDAR_SRC=survey tries the 5 km survey tiles first (the WCS did not answer on 16-dec), then the WCS
+    DSM_SLUGS = ['lidar-composite-digital-surface-model-first-return-dsm-1m', 'lidar-composite-first-return-digital-surface-model-fz-dsm-1m',
+                 'lidar-composite-digital-surface-model-dsm-1m', 'lidar-composite-digital-surface-model-last-return-dsm-1m']
+    survey_first = os.environ.get('LIDAR_SRC', 'wcs') == 'survey'
+    if 'lidar' in STEPS and survey_first:
         dtm = survey_tiles('dtm', cx0, cy0, cx1, cy1); dinfo = {'source': 'survey tiles'} if dtm is not None else None
-    if 'lidar' in STEPS: dsm, sinfo = wcs_grid(['lidar-composite-digital-surface-model-first-return-dsm-1m', 'lidar-composite-first-return-digital-surface-model-fz-dsm-1m',
-                           'lidar-composite-digital-surface-model-dsm-1m', 'lidar-composite-digital-surface-model-last-return-dsm-1m'], ['elevation'], cx0, cy0, cx1, cy1, 1.0, 1100)
-    if dsm is None and 'lidar' in STEPS:
+    if 'lidar' in STEPS and dtm is None: dtm, dinfo = wcs_grid(['lidar-composite-digital-terrain-model-dtm-1m'], ['elevation', 'dtm'], cx0, cy0, cx1, cy1, 1.0, 1100)
+    if dtm is None and 'lidar' in STEPS and not survey_first:
+        dtm = survey_tiles('dtm', cx0, cy0, cx1, cy1); dinfo = {'source': 'survey tiles'} if dtm is not None else None
+    if 'lidar' in STEPS and survey_first:
+        dsm = survey_tiles('dsm', cx0, cy0, cx1, cy1); sinfo = {'source': 'survey tiles'} if dsm is not None else None
+    if 'lidar' in STEPS and dsm is None: dsm, sinfo = wcs_grid(DSM_SLUGS, ['elevation'], cx0, cy0, cx1, cy1, 1.0, 1100)
+    if dsm is None and 'lidar' in STEPS and not survey_first:
         dsm = survey_tiles('dsm', cx0, cy0, cx1, cy1); sinfo = {'source': 'survey tiles'} if dsm is not None else None
     LOG['dtm'] = dinfo; LOG['dsm'] = sinfo
     if dtm is not None:
@@ -448,7 +455,7 @@ def main():
 
 def wide_step(wx0, wy0, wx1, wy1):
     cop_w, _ = copernicus(wx0, wy0, wx1, wy1, 20.0)
-    ea_w, winfo = wcs_grid(['lidar-composite-digital-terrain-model-dtm-2m'], ['elevation'], wx0, wy0, wx1, wy1, 20.0, 2000)
+    ea_w, winfo = (None, None) if os.environ.get('WIDE_EA', '1') == '0' else wcs_grid(['lidar-composite-digital-terrain-model-dtm-2m'], ['elevation'], wx0, wy0, wx1, wy1, 20.0, 2000)
     wide = cop_w.copy()
     if ea_w is not None:
         m = ~np.isnan(ea_w); wide[m] = ea_w[m]; LOG['wide'] = winfo
