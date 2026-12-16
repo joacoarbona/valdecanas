@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-
 
 /* intro + character picker */
 #intro{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:calc(10px + var(--st)) max(12px,var(--sr)) calc(12px + var(--sb)) max(12px,var(--sl));pointer-events:none}
-#intro .card{pointer-events:auto;width:min(560px,100%);padding:18px 18px 14px;display:flex;flex-direction:column;gap:11px;min-height:0;flex-shrink:1;max-height:calc(100vh - 26px - var(--st) - var(--sb));max-height:calc(100dvh - 26px - var(--st) - var(--sb));overflow-y:auto}
+#intro .card{box-sizing:border-box;pointer-events:auto;width:min(560px,100%);padding:18px 18px 14px;display:flex;flex-direction:column;gap:11px;min-height:0;flex-shrink:1;max-height:calc(100vh - 26px - var(--st) - var(--sb));max-height:calc(100dvh - 26px - var(--st) - var(--sb));overflow-y:auto}
 #intro h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7.4vw,42px);line-height:.98;margin:0;letter-spacing:-.02em}
 #intro h1 span{color:var(--water)}
 #intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
@@ -494,7 +494,7 @@ body.sxon #status{display:none} body.sxon #prgPop{top:calc(120px + var(--st))} b
 body.epon #status{display:none}
 @media (max-height:460px){ #sxAW{width:92px;height:92px} #sxB,#sxC{width:64px;height:64px} #sxHint{bottom:calc(112px + var(--sb))} #sxBoard{padding:4px 10px} #sxMeter{top:calc(66px + var(--st))} }
 @media (max-width:560px){ #sxBoard{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 150px);padding:5px 9px} #sxMain{font-size:17px} #sxTop{top:calc(76px + var(--st));flex-direction:row} #sxTop .btn{padding:5px 9px;font-size:12.5px}
-  #sxMeter{top:calc(112px + var(--st));left:calc(8px + var(--sl));transform:none} #sxMeter .bar{width:110px} #sxHint{bottom:calc(196px + var(--sb));max-width:min(80vw,360px);font-size:12.5px} #epHud{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 150px);align-items:flex-start} #epT{font-size:17px} #epL{font-size:11.5px} #epHud .bar{width:120px} }
+  #sxMeter{top:calc(112px + var(--st));left:calc(8px + var(--sl));transform:none} #sxMeter .bar{width:110px} #sxHint{bottom:calc(196px + var(--sb));max-width:min(80vw,360px);font-size:12.5px} #epHud{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 176px);align-items:flex-start} #epT{font-size:17px} #epL{font-size:11.5px} #epHud .bar{width:120px} }
 @media (max-height:460px){ #tqShotW{width:92px;height:92px} #tqHint{bottom:calc(112px + var(--sb))} #tqBoard{padding:4px 10px} }
 #tqBoard .tm span{max-width:96px;overflow:hidden;text-overflow:ellipsis} #tqScore{white-space:nowrap}
 @media (max-width:560px){ #tqBoard{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 186px);padding:5px 9px;gap:1px 6px} #tqBoard .tm{font-size:12px;gap:4px} #tqBoard .tm span{max-width:62px} #tqScore{font-size:18px} #tqClock{font-size:11px}
@@ -613,6 +613,7 @@ body.zntrip #btns,body.zntrip #stick,body.zntrip #stickHint,body.zntrip #status,
 #lkHud{position:fixed;z-index:12;top:calc(8px + var(--st));left:50%;transform:translateX(-50%);padding:8px 12px;min-width:240px;max-width:min(92vw,420px);background:rgba(255,255,255,.95);color:#16231b;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.16)}
 #lkHud .lkr{display:flex;align-items:center;justify-content:space-between;gap:10px}#lkHud b{font-size:16px}#lkHud .lkr span{display:flex;gap:6px}#lkS{font-size:13.5px;color:#34463a;margin-top:2px}
 body.zntrip #lkHud{display:none}
+@media (max-width:640px){ #lkHud,#znHud,#epHud{box-sizing:border-box} #lkHud,#znHud{left:calc(8px + var(--sl));transform:none;min-width:0;max-width:calc(100vw - 176px);padding:7px 10px} #znHud{top:calc(8px + var(--st))} #lkHud b,#znHud b{font-size:15px} body:has(#lkHud:not([hidden])) #status{display:none} }
 </style>
 
 <canvas id="c" aria-label="{{CANVAS}}"></canvas>

@@ -40,7 +40,7 @@ with sync_playwright() as p:
         try:
             if k=='js':
                 r=pg.evaluate(a)
-                if r is not None: print('js>', json.dumps(r, ensure_ascii=False)[:1500])
+                if r is not None: print('js>', json.dumps(r, ensure_ascii=False)[:int(os.environ.get('MS_MAX','1500'))])
             elif k=='tick': pg.evaluate("__vg.tick(%d,1/30)"%int(a))
             elif k=='waitload':     # the page reloaded itself (S7, the end of a trip): wait for the new zone to load
                 time.sleep(float(a or 1.5)); pg.wait_for_function("window.__vg&&document.getElementById('loading')&&document.getElementById('loading').hidden", timeout=300000); pg.evaluate("__vg.setRender(false)"); print('reloaded')

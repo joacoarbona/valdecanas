@@ -100,3 +100,18 @@ function znPick(){ const os=znOthers(); if(os.length===1){ znGo(os[0]); return; 
 function znRoomNote(p){ const z=znPeerZone(p); return z&&z!==VG_ZONE?' · '+`en ${znName(z)}`:''; }
 function znGuideHTML(){ if(!znOn()) return ''; const L=VG_ZONES.map(znName); return '<li><b>'+'Viajar entre zonas'+'</b>: '+`este mundo tiene ${L.length} zonas: ${L.join(', ')}. Botón «Viajar» del inicio, del menú, del mapa o de la hoja Volar (si hay más de una zona a la que ir, eliges cuál): subes a un helicóptero, vuela solo unos 20 segundos hacia la otra zona sobre la región de verdad (puedes tocar «Saltar») y aterrizas en su helipuerto. La sala va contigo; los amigos que están en otra zona no se ven hasta que llegan.`+'</li>'; }
 function znGlossHTML(){ if(!znOn()) return ''; return '<dt>'+'Zona'+'</dt><dd>'+'Cada parte del mundo que se carga entera: el relieve, el suelo, las casas, los árboles y los muros. Aquí, Casterton (el valle del Lune), Sedbergh (el pueblo y los Howgill Fells, a unos 12 km) y Windermere (Bowness y el lago, a unos 28 km).'+'</dd><dt>'+'Vuelo rápido'+'</dt><dd>'+'El viaje en helicóptero de una zona a otra: despegue, vuelo hacia la otra zona y aterrizaje en su helipuerto, mientras se cargan sus datos.'+'</dd>'; }
+
+// ---- S9 · Cierre: la guía y el glosario solo hablan de lo que hay en la zona que está cargada (también en Valdecañas y Madrid)
+function vgPrune(root,tab){ if(!root||(tab!=='guia'&&tab!=='glosario')) return;
+  const C=W.COURTS||[], pad=C.some(c=>c.k==='padel'), ten=C.some(c=>c.k!=='padel');
+  const craft=(typeof JET!=='undefined'&&JET.list)||[], sail=craft.some(j=>j.type==='wind'||j.type==='kite');
+  if(tab==='guia'){
+    const drop=[['Piscinas:',!(W.POOLS&&W.POOLS.length)],['Caballos:',!(WP.horses&&WP.horses.length)],['Pádel en dobles:',!pad],['Pádel y tenis:',!pad&&!ten]];
+    root.querySelectorAll('li').forEach(li=>{ const b=li.firstElementChild; if(!b||b.tagName!=='B') return; const k=b.textContent.trim();
+      if(drop.some(d=>d[1]&&d[0]===k)) li.remove();
+      else if(k==='Pádel y tenis:'&&!pad) li.innerHTML='<b>Tenis:</b> las pistas son las de OpenStreetMap, con sus redes y líneas. Acércate a una y pulsa <b>Jugar al tenis</b>: juegas contra uno de tus amigos (sus avatares) o contra un personaje. Te mueves con el joystick (si no lo tocas, corres solo hacia la bola); pulsa <b>GOLPEAR</b> cuando te llegue la bola y mantén para tirar un globo; inclina el joystick a un lado al golpear para dirigirla. Se cuenta como de verdad (15, 30, 40, iguales y ventaja) y gana quien llega a 4 juegos. <b>Nivel</b> cambia la dificultad.'; });
+    return; }
+  const drop=[['Siluro',!PIER.plat],['Proa al viento, ceñida, través, largo y empopada',!sail],['Cazar y soltar la vela',!sail],['Estela',!craft.length],['Doble bote',!pad]];
+  const zd=WP.T.glossDrop||[];
+  root.querySelectorAll('dt').forEach(dt=>{ const k=dt.textContent.trim(); if(drop.some(d=>d[1]&&d[0]===k)||zd.includes(k)){ const dd=dt.nextElementSibling; if(dd&&dd.tagName==='DD') dd.remove(); dt.remove(); } });
+}

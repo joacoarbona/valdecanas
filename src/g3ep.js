@@ -20,7 +20,7 @@ function epSlopeK(g){ return g>0?Math.max(0.45,1-2.2*g):1+0.8*Math.min(0.25,-g);
 // the gate at the start and finish (one place: the race is a loop)
 function epArch(R){ const a=epAt(R,6), g=new THREE.Group(), pm=new THREE.MeshLambertMaterial({color:0x2a3a4a}); g.position.set(a[0],W.terrain(a[0],a[1]),a[1]); g.rotation.y=-a[2];
   for(const s of [-1,1]){ const p=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,3.4,8),pm); p.position.set(0,1.7,s*2.6); g.add(p); }
-  const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.75,5.4),new THREE.MeshLambertMaterial({map:canvasTex(512,72,(c,w,h)=>{ c.fillStyle='#16231b'; c.fillRect(0,0,w,h); c.fillStyle='#f2c230'; c.font='900 40px system-ui, sans-serif'; c.textAlign='center'; c.fillText('THE EPIC',w*0.3,50); c.fillStyle='#fff'; c.font='800 30px system-ui, sans-serif'; c.fillText('SALIDA · META',w*0.74,48); })}));
+  const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.75,5.4),new THREE.MeshLambertMaterial({map:canvasTex(512,72,(c,w,h)=>{ c.fillStyle='#16231b'; c.fillRect(0,0,w,h); c.fillStyle='#f2c230'; c.font='900 40px system-ui, sans-serif'; c.textAlign='center'; c.fillText(epTitle().toUpperCase(),w*0.3,50,w*0.54); c.fillStyle='#fff'; c.font='800 30px system-ui, sans-serif'; c.fillText('SALIDA · META',w*0.77,48,w*0.42); })}));
   b.position.set(0,3.2,0); g.add(b); scene.add(g); EP.arch=g; EP.start=[a[0],a[1],a[2]]; TREE_EXCL.push([a[0]-4,a[0]+4,a[1]-4,a[1]+4]); }
 function epStartNear(){ if(!EP.start||EP.on) return false; return Math.hypot(P.x-EP.start[0],P.z-EP.start[1])<9; }
 function epStartXZ(){ const s=EP.start; if(!s) return null; return [[s[0]-Math.cos(s[2])*4,s[1]-Math.sin(s[2])*4],[s[0]+Math.cos(s[2])*10,s[1]+Math.sin(s[2])*10]]; }
