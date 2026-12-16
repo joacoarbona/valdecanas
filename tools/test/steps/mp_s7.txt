@@ -1,0 +1,9 @@
+# S7 con la sala: A en Casterton y B en Sedbergh (VG_ZONE_B=sedbergh). Cada uno manda su zona; el de la otra zona no se dibuja, la lista dice «en Sedbergh» con el botón para viajar y, al llegar B a Casterton, A lo ve.
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('ZONAS7'); return [__vg.MP.code, __vg.zone()]; })()
+B: (async()=>{ __vg.S.name='Berta'; await __vg.mpJoin('ZONAS7'); return [__vg.MP.code, __vg.zone()]; })()
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(10,1/30); return {modo:v.S.mode, amigos:v.MP.peers.size, zona:(v.mpState()||{}).zn}; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(10,1/30); return {modo:v.S.mode, amigos:v.MP.peers.size, zona:(v.mpState()||{}).zn}; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(5,1/30); const p=[...v.MP.peers.values()][0]; const s=p&&(p.out||p.cur); v.openModal('amigos'); const t=document.getElementById('mpRoster').innerText, b=document.querySelector('#mpRoster [data-act="trip"]'); v.closeModal(); return {zonaDeB:s&&s.zn, dibujada:!!(p&&p.rig&&p.rig.root.visible), lista:t.includes('en Sedbergh'), boton:b&&b.textContent}; })()
+B: (()=>{ const v=__vg; v.tick(5,1/30); const p=[...v.MP.peers.values()][0]; v.openModal('amigos'); const t=document.getElementById('mpRoster').innerText; v.closeModal(); return {dibujada:!!(p&&p.rig&&p.rig.root.visible), lista:t.includes('en Casterton')}; })()

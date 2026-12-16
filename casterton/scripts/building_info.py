@@ -11,10 +11,10 @@ import json, gzip, os, re, sys
 from pyproj import Transformer
 from shapely.geometry import Polygon, Point
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), os.environ.get('ZONE', 'casterton'))
 D = os.path.join(ROOT, 'data'); OUT = os.path.join(ROOT, 'game', 'data')
 CX, CY = json.load(open(os.path.join(D, 'meta.json')))['centre_bng']
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'scripts'))
 from fetch_years_casterton import parse_date   # the same reading of «Late 17th century», «c. 1700»…
 ll = Transformer.from_crs('EPSG:4326', 'EPSG:27700', always_xy=True)
 def loc(lon, lat): e, n = ll.transform(lon, lat); return (e - CX, CY - n)

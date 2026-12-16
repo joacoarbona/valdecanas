@@ -20,7 +20,8 @@ from shapely import affinity
 from scipy.spatial import cKDTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-D = os.path.join(ROOT, 'casterton', 'data'); OUT = os.path.join(ROOT, 'casterton', 'game', 'data')
+ZONE = os.environ.get('ZONE', 'casterton')   # S7: Sedbergh has only the runs (the Wilson Run and its training climb)
+D = os.path.join(ROOT, ZONE, 'data'); OUT = os.path.join(ROOT, ZONE, 'game', 'data')
 meta = json.load(open(os.path.join(D, 'meta.json'))); CX, CY = meta['centre_bng']
 ll = Transformer.from_crs('EPSG:4326', 'EPSG:27700', always_xy=True)
 def loc(g): e, n = ll.transform(g['lon'], g['lat']); return (e - CX, CY - n)
@@ -108,7 +109,8 @@ RUNS = [('epic', 'The Epic (7 millas)', [(-85, 77), (1334, -294), (1900, -700), 
         ('mini', 'The Mini Epic (2 millas)', [(-85, 77), (800, -300), (-85, 77)])]
 
 def build_runs(els):
-    inC = lambda q: CORE[0] + 60 < q[0] < CORE[0] + CORE[2] - 60 and CORE[1] + 60 < q[1] < CORE[1] + CORE[2] - 60
+    m_ = -995 if ZONE == 'sedbergh' else 60     # Sedbergh: the Wilson Run goes out to Cautley and Danny Bridge (OSM reaches 1 km past the core)
+    inC = lambda q: CORE[0] + m_ < q[0] < CORE[0] + CORE[2] - m_ and CORE[1] + m_ < q[1] < CORE[1] + CORE[2] - m_
     npos = {}; adj = {}
     for el in els:
         if el['type'] != 'way' or not el.get('geometry') or not el.get('nodes'): continue
@@ -161,6 +163,21 @@ def build_runs(els):
 
 def add_s6(course):
     els = json.load(gzip.open(os.path.join(D, 'osm.json.gz')))['elements']; pts = ways(els)
+    if ZONE == 'sedbergh':
+        # the Wilson Run (The Ten): from Lupton House east up Ten Mile Lane and Green Hill, down to Thursgill, on to Cautley,
+        # round under Baugh Fell to Danny Bridge and back along the Garsdale road to Library Corner; and the school's climb of Winder
+        def at(nm, d):
+            for e in els:
+                if e.get('tags', {}).get('name') != nm: continue
+                if e['type'] == 'node': return loc(e)
+                if e.get('geometry'): g = e['geometry']; return loc(g[len(g) // 2])
+            return d
+        lup, lib = (-86, -291), at('Sedbergh Library', (-178, -324))
+        RUNS[:] = [('wilson', 'The Wilson Run', [lup, at('Thursgill', (2230, -1615)), at('Saint Mark, Cautley', (3223, -2782)), at('Danny Bridge', (3922, 527)), lib]),
+                   ('winder', 'Entrenamiento: subida al Winder', [lup, at('Winder', (-508, -1473)), lib])]
+        course['s6'] = {'runs': build_runs(els)}
+        log('runs', [(r['id'], r['L']) for r in course['s6']['runs']])
+        return course
     blds = []
     try:
         for b in json.load(open(os.path.join(OUT, 'buildings.json'))):

@@ -84,7 +84,7 @@ function mpState(){
   if(glider&&glider.visible) o.gl=1;
   if(document.hidden) o.aw=1;
   if(MP.voice.mic) o.mic=1;
-  bkNetState(o); flNetState(o); hlNetState(o); pwNetState(o); mgNetState(o); dgNetState(o); tsNetState(o); snNetState(o); tgNetState(o); tdNetState(o); epNetState(o); sxNetState(o);
+  bkNetState(o); flNetState(o); hlNetState(o); pwNetState(o); mgNetState(o); dgNetState(o); tsNetState(o); snNetState(o); tgNetState(o); tdNetState(o); epNetState(o); sxNetState(o); znNetState(o);
   return o;
 }
 async function mpSendVia(conns,o,to){ if(!MP.key) return; const ep=MP.epoch, key=MP.key; o.i=MP.id; o.q=++MP.seq; o.ts=Date.now(); o.v=MPV; const pl=await mpSeal(key,o); if(ep!==MP.epoch) return; const t=to?MP.topic+'/u/'+to:MP.topic+'/r'; for(const c of conns) c.pub(t,pl); }
@@ -187,7 +187,7 @@ function mpSnap(p,o){
     j:Number.isInteger(o.j)?o.j:-1,th:Number.isFinite(o.th)?clamp(o.th,-3,3):0,ja:!!o.ja,sk:Array.isArray(o.sk)&&o.sk.length===4&&o.sk.every(Number.isFinite)?o.sk:null,rd:typeof o.rd==='string'?o.rd.slice(0,32):'',rk:typeof o.rk==='string'?o.rk.slice(0,8):'',tw:!!o.tw,kr:typeof o.kr==='string'?o.kr.slice(0,48):'',kp:Array.isArray(o.kp)&&o.kp.length===3&&o.kp.every(Number.isFinite)?o.kp:null,
     bk:Array.isArray(o.bk)&&o.bk.length===9&&o.bk.every(v=>Number.isFinite(v)&&Math.abs(v)<100)?o.bk:null,bkc:typeof o.bkc==='string'?o.bkc.slice(0,16):'',br:typeof o.br==='string'?o.br.slice(0,48):'',bp:Array.isArray(o.bp)&&o.bp.length===2&&o.bp.every(Number.isFinite)?o.bp:null,
     fl:Array.isArray(o.fl)&&o.fl.length===4&&o.fl.every(v=>Number.isFinite(v)&&Math.abs(v)<100)?o.fl:null,rs:Number.isFinite(o.rs)?clamp(o.rs|0,0,7):0,hc:hlCosOK(o.hc),hn:Number.isFinite(o.hn)?clamp(o.hn|0,0,99999):-1,
-    pw:Array.isArray(o.pw)&&o.pw.length===4&&o.pw.every(v=>Number.isFinite(v)&&Math.abs(v)<60000)?o.pw:null,mg:mgOK(o.mg),dg:dgOKNet(o.dg),tz:tsOKNet(o.tz),nv:snOK(o.nv,4),nw:snOK(o.nw,3),nr:snOK(o.nr,3),tg:snOK(o.tg,5),ep:snOK(o.ep,4),sx:snOK(o.sx,4),un:Number.isFinite(o.un)?clamp(o.un|0,0,15):0};
+    pw:Array.isArray(o.pw)&&o.pw.length===4&&o.pw.every(v=>Number.isFinite(v)&&Math.abs(v)<60000)?o.pw:null,mg:mgOK(o.mg),dg:dgOKNet(o.dg),tz:tsOKNet(o.tz),nv:snOK(o.nv,4),nw:snOK(o.nw,3),nr:snOK(o.nr,3),tg:snOK(o.tg,5),ep:snOK(o.ep,4),sx:snOK(o.sx,4),zn:Number.isInteger(o.zn)?clamp(o.zn,0,7):0,un:Number.isFinite(o.un)?clamp(o.un|0,0,15):0};
   const sn=p.snaps;
   if(sn.length&&s.ts<=sn[sn.length-1].ts){ if(s.ts<sn[0].ts) return; let i=sn.length-1; while(i>0&&sn[i].ts>s.ts) i--; if(sn[i].ts===s.ts) return; sn.splice(i+1,0,s); } else sn.push(s);
   while(sn.length>2&&sn[sn.length-1].ts-sn[0].ts>3000) sn.shift();
@@ -199,7 +199,7 @@ function mpInterp(p,now){
   const sn=p.snaps; if(!sn.length) return null; const rt=now-p.off-MP_DELAY; const o=p.out||(p.out={x:0,y:0,z:0,yaw:0,spd:0});
   let a=sn[sn.length-1], b=null;
   for(let i=sn.length-1;i>=0;i--){ if(sn[i].ts<=rt){ a=sn[i]; b=sn[i+1]||null; break; } if(i===0){ a=sn[0]; b=null; } }
-  const take=s=>{ o.m=s.m; o.a=s.a; o.k=s.k; o.h=s.h; o.c=s.c; o.f=s.f; o.d=s.d; o.iv=s.iv; o.sw=s.sw; o.gl=s.gl; o.aw=s.aw; o.cp=s.cp; o.hz=s.hz; o.j=s.j; o.th=s.th; o.ja=s.ja; o.sk=s.sk; o.rd=s.rd; o.rk=s.rk; o.tw=s.tw; o.kr=s.kr; o.kp=s.kp; o.bk=s.bk; o.bkc=s.bkc; o.br=s.br; o.bp=s.bp; o.fl=s.fl; o.rs=s.rs; o.hc=s.hc; o.hn=s.hn; o.pw=s.pw; o.mg=s.mg; o.dg=s.dg; o.tz=s.tz; o.nv=s.nv; o.nw=s.nw; o.nr=s.nr; o.tg=s.tg; o.ep=s.ep; o.sx=s.sx; o.un=s.un; };
+  const take=s=>{ o.zn=s.zn; o.m=s.m; o.a=s.a; o.k=s.k; o.h=s.h; o.c=s.c; o.f=s.f; o.d=s.d; o.iv=s.iv; o.sw=s.sw; o.gl=s.gl; o.aw=s.aw; o.cp=s.cp; o.hz=s.hz; o.j=s.j; o.th=s.th; o.ja=s.ja; o.sk=s.sk; o.rd=s.rd; o.rk=s.rk; o.tw=s.tw; o.kr=s.kr; o.kp=s.kp; o.bk=s.bk; o.bkc=s.bkc; o.br=s.br; o.bp=s.bp; o.fl=s.fl; o.rs=s.rs; o.hc=s.hc; o.hn=s.hn; o.pw=s.pw; o.mg=s.mg; o.dg=s.dg; o.tz=s.tz; o.nv=s.nv; o.nw=s.nw; o.nr=s.nr; o.tg=s.tg; o.ep=s.ep; o.sx=s.sx; o.un=s.un; };
   if(b){ const u=clamp((rt-a.ts)/Math.max(1,b.ts-a.ts),0,1); const jump=Math.hypot(b.p[0]-a.p[0],b.p[1]-a.p[1],b.p[2]-a.p[2])>45||(a.m!==b.m&&(a.m==='plane'||b.m==='plane'));
     const s=jump?b:null;
     if(s){ o.x=s.p[0]; o.y=s.p[1]; o.z=s.p[2]; o.yaw=s.y; o.spd=0; }
@@ -228,7 +228,7 @@ function mpFrame(dt){
   for(const p of MP.peers.values()){
     const s=mpInterp(p,now);
     if(!s){ if(p.tag) p.tag.hidden=true; continue; }
-    const inWorld=!OFFWORLD.includes(s.m);
+    const inWorld=!OFFWORLD.includes(s.m)&&!znPeerHidden(s);
     const cd=Math.hypot(s.x-camera.position.x,s.y-camera.position.y,s.z-camera.position.z); p.dist=Math.hypot(s.x-meX,s.z-meZ);
     const rsig=p.k+'|'+(p.av?avEncode(p.av).join(','):'')+'|'+(s.hc||'')+'|'+(s.un||0)+'|'+tdPeerSig(p); if(p.rigK!==rsig){ if(p.rig){ scene.remove(p.rig.root); mpDispose(p.rig.root); } p.rig=buildRig(hlPeerSkin(unApply(pSkin(p),s.hc?0:s.un),s)); p.gl=makeGlider(); p.rig.root.add(p.gl); scene.add(p.rig.root); p.rigK=rsig;
       if(p.trail) p.trail.material.color.copy(Cc(pSkin(p).shirt)); }
@@ -392,7 +392,7 @@ function mpPanelWire(){
   const ci=$('mpChat2'); if(ci){ ci.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter'){ e.preventDefault(); mpSay(ci.value); ci.value=''; } }); $('mpSend2').onclick=()=>{ mpSay(ci.value); ci.value=''; ci.focus(); }; }
   const log=$('mpLog'); if(log){ log.innerHTML=MP.chat.length?MP.chat.map(mpChatLine).join(''):'<div class="note">Aún no hay mensajes.</div>'; log.scrollTop=log.scrollHeight; }
   const ro=$('mpRoster'); if(ro) ro.addEventListener('click',e=>{ const b=e.target.closest('button[data-act]'); if(!b) return; const id=b.dataset.id;
-    if(b.dataset.act==='go') mpGoTo(id); else if(b.dataset.act==='hole'){ const p=MP.peers.get(id); if(p&&p.cur&&p.cur.h>=0) mpPlayHole(p.cur.h); } });
+    if(b.dataset.act==='go') mpGoTo(id); else if(b.dataset.act==='trip'){ const z=znPeerZone(MP.peers.get(id)); if(z){ closeModal(); znGo(z); } } else if(b.dataset.act==='hole'){ const p=MP.peers.get(id); if(p&&p.cur&&p.cur.h>=0) mpPlayHole(p.cur.h); } });
 }
 function mpPanelRender(force){
   const sig=MP.panelSig||(MP.panelSig={});
@@ -411,9 +411,10 @@ function mpPanelRender(force){
   // roster
   const ro=$('mpRoster'); if(ro){ const me={n:mpName()+' (tú)',k:S.skin,av:S.av?avById(S.av):null,cur:mpState(),mic:MP.voice.mic,level:MP.voice.level,me:true};
     const list=[me,...[...MP.peers.values()].sort((a,b)=>(a.dist||0)-(b.dist||0))];
-    const html=list.map(p=>{ const c=p.cur; const st=mpDoing(c); const far=!p.me&&p.out&&c&&!OFFWORLD.includes(c.m)?' · a '+fmt(p.dist||0)+' m':'';
+    const html=list.map(p=>{ const c=p.cur; const st=mpDoing(c); let far=!p.me&&p.out&&c&&!OFFWORLD.includes(c.m)?' · a '+fmt(p.dist||0)+' m':'';
       const voice=p.mic?(p.me?' · micrófono abierto':(p.vstate==='failed'?' · voz: sin conexión directa':' · con micrófono')):'';
-      const acts=p.me?'':('<button class="btn small" data-act="go" data-id="'+p.id+'"'+(c&&!OFFWORLD.includes(c.m)&&!['plane','fall','glide'].includes(c.m)?'':' disabled')+'>Ir</button>'+(c&&c.h>=0&&W.HOLES[c.h]?'<button class="btn small" data-act="hole" data-id="'+p.id+'">Jugar el '+W.HOLES[c.h].n+(W.MULTI?' · '+esc(courseOf(W.HOLES[c.h]).short):'')+'</button>':''));
+      const oz=!p.me&&znPeerHidden(c); if(oz) far=znRoomNote(p);
+      const acts=p.me?'':oz?'<button class="btn small" data-act="trip" data-id="'+p.id+'">✈️ '+znName(znPeerZone(p))+'</button>':('<button class="btn small" data-act="go" data-id="'+p.id+'"'+(c&&!OFFWORLD.includes(c.m)&&!['plane','fall','glide'].includes(c.m)?'':' disabled')+'>Ir</button>'+(c&&c.h>=0&&W.HOLES[c.h]?'<button class="btn small" data-act="hole" data-id="'+p.id+'">Jugar el '+W.HOLES[c.h].n+(W.MULTI?' · '+esc(courseOf(W.HOLES[c.h]).short):'')+'</button>':''));
       return '<div class="mprow'+(p.level>0.035?' talk':'')+'">'+((p.me?tdMyFace():tdFace(p))||'<span class="dot" style="background:'+(p.me?curSkin():pSkin(p)).shirt+'"></span>')+'<div class="who"><b>'+esc(p.n||'…')+'</b><span>'+esc(st)+far+voice+'</span></div><div class="acts">'+acts+'</div></div>'; }).join('');
     if(html!==sig.roster){ sig.roster=html; ro.innerHTML=html+(MP.peers.size?'':'<p class="note">Aún no hay nadie más en la sala. Manda el enlace con «Copiar enlace».</p>'); } }
   // voice

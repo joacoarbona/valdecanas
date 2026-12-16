@@ -5,11 +5,14 @@
 // friends of the room. The walls do not stop you during the race (raceNow), but you must stay on the line.
 var EP={clk:0,on:false,k:'epic',ph:'off',R:{},route:null,t0:0,go:0,s:0,idx:0,cpi:0,cps:[],sta:1,exh:false,bots:[],nb:5,df:1,tmp:[],line:null,arch:null,fin:0,off:0,offT:0,res:null,last:null,net:false,g:0,lobby:null,rec:{},ghost:null,gs:[],gT:0,warn:'',warnT:0,hidT:0};
 const EP_MI=1609.34;
-function epLoad(){ try{ const o=JSON.parse(store.get('vg_ep')||'null'); if(o){ EP.nb=[0,3,5,7].includes(o.nb)?o.nb:5; EP.df=clamp(o.df===undefined?1:o.df|0,0,2); if(o.k==='mini'||o.k==='epic') EP.k=o.k; if(o.rec&&typeof o.rec==='object') EP.rec=o.rec; if(o.last) EP.last=o.last; } }catch(e){} }
+function epLoad(){ try{ const o=JSON.parse(store.get('vg_ep')||'null'); if(o){ EP.nb=[0,3,5,7].includes(o.nb)?o.nb:5; EP.df=clamp(o.df===undefined?1:o.df|0,0,2); if(typeof o.k==='string'&&/^[a-z]{2,12}$/.test(o.k)) EP.k=o.k; if(o.rec&&typeof o.rec==='object') EP.rec=o.rec; if(o.last) EP.last=o.last; } }catch(e){} }
 function epSave(){ store.set('vg_ep',JSON.stringify({nb:EP.nb,df:EP.df,k:EP.k,rec:EP.rec,last:EP.last})); }
 function epBoot(){ epLoad(); for(const r of (W.S6&&W.S6.runs)||[]){ const p=[]; for(let i=0;i<r.p.length;i+=2) p.push([r.p[i],r.p[i+1]]); const cum=[0]; for(let i=1;i<p.length;i++) cum.push(cum[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
     EP.R[r.id]={id:r.id,n:enData(r.n),p,cum,L:cum[cum.length-1]}; }
-  const R=EP.R.epic||EP.R.mini; if(R) epArch(R); }
+  const ks=Object.keys(EP.R); if(ks.length&&!EP.R[EP.k]) EP.k=ks[0]; const R=EP.R[ks[0]]; if(R) epArch(R); }
+// S7: the route that is drawn on the map and named on the sheet (The Epic in Casterton, the Wilson Run in Sedbergh)
+function epMain(){ const ks=Object.keys(EP.R); return ks.length?EP.R[ks[0]]:null; }
+function epTitle(){ return (WP.s6&&WP.s6.runTitle)||'The Epic'; }
 function epAt(R,s){ s=clamp(s,0,R.L); let lo=0, hi=R.cum.length-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(R.cum[m]<=s) lo=m; else hi=m; } const a=R.p[lo], b=R.p[hi], L=R.cum[hi]-R.cum[lo]||1, t=(s-R.cum[lo])/L;
   return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0]),lo]; }
 function epGrade(R,s){ const a=epAt(R,s), b=epAt(R,s+8); return (W.terrain(b[0],b[1])-W.terrain(a[0],a[1]))/8; }
@@ -66,8 +69,8 @@ function epFinish(){ const R=EP.route, k=EP.k, t=EP.fin, M=epMedals(k), med=t<=M
   for(const p of MP.peers.values()){ const s=p.out||p.cur; if(s&&s.ep&&s.ep[0]===EP.g%1e6&&s.ep[2]>0) rows.push({name:p.n||'Amigo',house:-1,t:s.ep[2]/10}); }
   rows.sort((a,b)=>a.t-b.t); const pl=rows.findIndex(r=>r.me)+1, rec=EP.rec[k], isRec=!rec||t<rec.t;
   if(isRec){ EP.gs.push(R.L); EP.rec[k]={t,g:EP.gs.slice(0,1800)}; }
-  const coins=(k==='epic'?20:8)+(med==='g'?15:med==='s'?8:med==='b'?4:0)+(isRec?5:0); prgEarn(coins,R.n+': '+sxOrd(pl)+(med?' · '+epMedTxt(med):''));
-  if(k==='epic') prgTrophy('epic'); if(med==='g') prgTrophy('epicoro'); const aw=hsAward(k,rows.filter(r=>r.house>=0).map(r=>r.house));
+  const coins=(k==='epic'||k==='wilson'?20:8)+(med==='g'?15:med==='s'?8:med==='b'?4:0)+(isRec?5:0); prgEarn(coins,R.n+': '+sxOrd(pl)+(med?' · '+epMedTxt(med):''));
+  if(k==='epic') prgTrophy('epic'); if(k==='wilson') prgTrophy('wilson'); if(med==='g') prgTrophy('epicoro'); const aw=hsAward(k,rows.filter(r=>r.house>=0).map(r=>r.house));
   EP.last={k,t,pl,n:rows.length,med,rec:isRec,coins,rows:rows.slice(0,8).map(r=>[r.name,r.house,Math.round(r.t*10)/10,r.me?1:0]),add:aw.add,when:Date.now()}; epSave();
   toast(`⛰️ ${R.n}: ${fmtSecs(t)}`,`Llegas ${sxOrd(pl)} de ${rows.length}`+(med?' · '+epMedTxt(med):'')+(isRec?' · ¡récord!':''));
   EP.ph='end'; EP.res=EP.last; setTimeout(()=>{ if(EP.ph==='end'){ epEnd(true); sxSheet('epic'); } },2600); }
@@ -123,11 +126,11 @@ function epNetIn(p,o){ if(!WP.s6||!EP.R) return; const off=Number.isFinite(o.ts)
   if(o.t==='epb'&&EP.lobby&&EP.lobby.g===o.g&&EP.lobby.host===p.id&&EP.R[o.k]){ EP.lobby=null; if(!sxCanStart()) return; const go=epNow()+((o.t0+off)-Date.now())/1000+3.2;
     epStart(o.k,{},{g:o.g,seed:o.seed|0,nb:[0,3,5,7].includes(o.nb)?o.nb:5,df:clamp(o.df|0,0,2),go}); return; }
   if(o.t==='epx'&&EP.on&&o.g===EP.g) toast(p.n||'Tu amigo','Ha dejado la carrera'); }
-function epNetState(o){ if(EP.on&&EP.net) o.ep=[EP.g%1e6,Math.round(EP.s),Math.round((EP.fin||0)*10),EP.k==='epic'?1:0]; }
+function epNetState(o){ if(EP.on&&EP.net) o.ep=[EP.g%1e6,Math.round(EP.s),Math.round((EP.fin||0)*10),Math.max(0,Object.keys(EP.R).indexOf(EP.k))]; }
 
 /* ---------- sheet, map and legend ---------- */
-function epSheetHTML(room){ const ks=['epic','mini'].filter(k=>EP.R[k]); if(!ks.length) return '<p>No está el recorrido de The Epic en este mundo.</p>';
-  let h='<p>'+'<b>The Epic</b> es la carrera por los montes (fell race) de 7 millas de los de Year 7 y Year 8 de Sedbergh Prep. Aquí, un recorrido de verdad por los caminos y pistas del valle: del colegio a los fells y vuelta, con agua en cada milla. La Mini Epic es un trozo corto para empezar.'+'</p>';
+function epSheetHTML(room){ const ks=Object.keys(EP.R); if(!ks.length) return '<p>'+'No hay carrera por los montes en este mundo.'+'</p>';
+  let h=WP.s6&&WP.s6.runIntro?'<p>'+WP.s6.runIntro+'</p>':'<p>'+'<b>The Epic</b> es la carrera por los montes (fell race) de 7 millas de los de Year 7 y Year 8 de Sedbergh Prep. Aquí, un recorrido de verdad por los caminos y pistas del valle: del colegio a los fells y vuelta, con agua en cada milla. La Mini Epic es un trozo corto para empezar.'+'</p>';
   const L=EP.last; if(L&&EP.R[L.k]) h+='<h3>'+'Tu última carrera'+'</h3><p class="note">'+`${EP.R[L.k].n}: ${fmtSecs(L.t)}, ${sxOrd(L.pl)} de ${L.n}`+(L.med?', '+epMedTxt(L.med):'')+'. '+(L.rec?'¡Récord! ':'')+`+${L.coins} monedas.`+'</p><table>'+L.rows.map((r,i)=>'<tr'+(r[3]?' class="me"':'')+'><td>'+sxOrd(i+1)+'</td><td>'+(r[1]>=0?hsDot(r[1]):'')+esc(r[0])+'</td><td>'+fmtSecs(r[2])+'</td></tr>').join('')+'</table>';
   h+=sxOpt('er','Recorrido',ks.map(k=>[k,EP.R[k].n+' · '+sxDec(EP.R[k].L/1000,1)+' km']),EP.k)+sxOpt('en','Rivales',[['0','0'],['3','3'],['5','5'],['7','7']],String(EP.nb))+sxOpt('ed','Nivel',TQ_DFN.map((n,i)=>[String(i),n]),String(EP.df));
   const R=EP.R[EP.k]||EP.R[ks[0]], M=epMedals(R.id), rec=EP.rec[R.id];
@@ -138,9 +141,9 @@ function epSheetHTML(room){ const ks=['epic','mini'].filter(k=>EP.R[k]); if(!ks.
 function epSheetWire(B,T){ if(T!=='epic') return; const on=(sel,f)=>B.querySelectorAll('['+sel+']').forEach(b=>b.onclick=()=>{ f(b.getAttribute(sel)); epSave(); sxSheet(T); });
   on('data-sxer',v=>EP.k=v); on('data-sxen',v=>EP.nb=+v); on('data-sxed',v=>EP.df=+v);
   const r=$('epRunB'); if(r) r.onclick=()=>sxStart(EP.k,{}); const rm=$('epRoomB'); if(rm) rm.onclick=()=>epInvite(EP.k); const g=$('epGoB'); if(g) g.onclick=()=>sxGoTo('epic'); }
-function epDrawMap(g,m2c,s,big){ const R=EP.on?EP.route:EP.R.epic; if(!R) return; g.strokeStyle=EP.on?'#f2c230':'rgba(242,194,48,0.7)'; g.lineWidth=(EP.on?2.4:1.4)*s; g.setLineDash(EP.on?[]:[4*s,3*s]); g.beginPath();
+function epDrawMap(g,m2c,s,big){ const R=EP.on?EP.route:epMain(); if(!R) return; g.strokeStyle=EP.on?'#f2c230':'rgba(242,194,48,0.7)'; g.lineWidth=(EP.on?2.4:1.4)*s; g.setLineDash(EP.on?[]:[4*s,3*s]); g.beginPath();
   for(let i=0;i<R.p.length;i+=3){ const c=m2c(R.p[i][0],R.p[i][1]); i?g.lineTo(c[0],c[1]):g.moveTo(c[0],c[1]); } g.stroke(); g.setLineDash([]);
   if(EP.on){ for(const s0 of EP.cps.slice(0,-1)){ const a=epAt(R,s0), c=m2c(a[0],a[1]); g.fillStyle='#2a6fb0'; g.beginPath(); g.arc(c[0],c[1],2.2*s,0,7); g.fill(); }
     for(const b of EP.bots){ const a=epAt(R,b.s), c=m2c(a[0],a[1]); g.fillStyle=hsH(b.house).c; g.strokeStyle='#fff'; g.lineWidth=0.8*s; g.beginPath(); g.arc(c[0],c[1],1.7*s,0,7); g.fill(); g.stroke(); } }
-  if(EP.start&&big){ const c=m2c(EP.start[0],EP.start[1]); g.fillStyle='#16231b'; g.font='800 '+(6*s)+'px system-ui, sans-serif'; g.textAlign='center'; g.fillText('⛰️ The Epic',c[0],c[1]-6*s); } }
-function epLegend(){ if(!EP.R.epic) return ''; return '<div><i style="background:#f2c230;border-radius:2px;height:4px;margin-top:6px"></i>The Epic: el recorrido (a trazos; en la carrera, línea seguida con el agua en azul y los corredores con el color de su casa)</div>'; }
+  if(EP.start&&big){ const c=m2c(EP.start[0],EP.start[1]); g.fillStyle='#16231b'; g.font='800 '+(6*s)+'px system-ui, sans-serif'; g.textAlign='center'; g.fillText('⛰️ '+epTitle(),c[0],c[1]-6*s); } }
+function epLegend(){ if(!epMain()) return ''; return '<div><i style="background:#f2c230;border-radius:2px;height:4px;margin-top:6px"></i>'+epTitle()+': '+'el recorrido (a trazos; en la carrera, línea seguida con el agua en azul y los corredores con el color de su casa)</div>'; }

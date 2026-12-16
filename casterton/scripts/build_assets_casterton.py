@@ -29,7 +29,8 @@ from shapely.ops import unary_union
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-D = os.path.join(ROOT, 'casterton', 'data'); OUT = os.path.join(ROOT, 'casterton', 'game', 'data'); TILES = os.path.join(OUT, 'tiles')
+ZONE = os.environ.get('ZONE', 'casterton')   # S7: the same pipeline for Sedbergh (ZONE=sedbergh: sedbergh/data -> sedbergh/game/data)
+D = os.path.join(ROOT, ZONE, 'data'); OUT = os.path.join(ROOT, ZONE, 'game', 'data'); TILES = os.path.join(OUT, 'tiles')
 os.makedirs(TILES, exist_ok=True)
 meta = json.load(open(os.path.join(D, 'meta.json'))); CX, CY = meta['centre_bng']
 DATUM = 0.0
@@ -126,6 +127,20 @@ def poly_of(el):
     U = unary_union(ps); return U if not U.is_empty else None
 ELS = osm['elements']
 def T(el): return el.get('tags', {})
+def rname(n):
+    """River names in Spanish: «River Rawthey» and «Clough River» -> «Río Rawthey», «Río Clough»."""
+    import re as _re
+    if 'Lune' in n: return 'Río Lune'
+    m = _re.match(r'^River (.+)$', n) or _re.match(r'^(.+) River$', n)
+    return 'Río ' + m.group(1) if m else n
+def osm_pt(name):
+    """The game position of the first OSM element with that exact name (node, or the middle of a way)."""
+    for el in ELS:
+        if T(el).get('name') != name: continue
+        if el['type'] == 'node': return loc(el)
+        if el.get('geometry'): g = el['geometry']; return loc(g[len(g) // 2])
+        if el.get('center'): return loc(el['center'])
+    return None
 
 class Raster:
     """Draw game-frame shapes onto a square grid covering the core."""
@@ -233,7 +248,7 @@ def main():
             d = Ln.distance(g)
             if d < 40 and (best is None or d < best[0]): best = (d, n)
         if not best: return 'Arroyo'
-        return 'Río Lune' if 'Lune' in best[1] else best[1]
+        return rname(best[1])
     for kind in ('river', 'water'):
         for t, P in LC[kind]:
             P = P.intersection(core_box)
@@ -260,7 +275,7 @@ def main():
                     hi = sample(dtm, dgx, dgz, dres, MX.ravel()[ins], MZ.ravel()[ins]) if ins.any() else hb
                     level = float(min(np.percentile(hb, 10) - 0.25, np.median(hi) + 0.15))
                     name = t.get('name') or (river_name(g) if river else 'Laguna' if g.area > 4000 else 'Estanque')
-                    if 'Lune' in name: name = 'Río Lune'
+                    name = rname(name)
                     ponds.append({'name': name, 'poly': [list(p) for p in ring], 'level': round(level, 2), 'river': river})
     if len(ponds) > 230:
         ponds.sort(key=lambda p: -abs(ring_area(p['poly']))); ponds = ponds[:230]
@@ -379,7 +394,7 @@ def main():
     course['pois'] = POIS_CACHE
     try:
         from build_s6 import add_s6
-        add_s6(course)          # S6: track, pool, cricket grounds and The Epic
+        add_s6(course)          # S6: track, pool, cricket grounds and The Epic (S7, Sedbergh: the Wilson Run)
     except Exception as e: log('s6 failed', e)
     course['frames'] = {'core': CORE, 'ortho': WIDE, 'mapPhoto': CORE, 'tiles': {'n': NT, 'px': 1024},
                         'h_core': REPORT['h_core'], 'h_wide': REPORT['h_wide'], 'h_region': REPORT['h_region']}
@@ -855,6 +870,7 @@ def side_spot(P, s_, offs, ok):
             if ok(q): return [round(q[0], 1), round(q[1], 1)]
     return [round(p[0], 1), round(p[1], 1)]
 def build_course(ponds, RD, cls=None, blds=()):
+    if ZONE != 'casterton': return build_course_zone(ponds, RD, cls, blds)
     greens = []; tee_cs = []
     for el in ELS:
         t = T(el)
@@ -960,6 +976,19 @@ def build_course(ponds, RD, cls=None, blds=()):
         dF = math.hypot(cup[0] - fte[0], cup[1] - fte[1]); dR = math.hypot(goal[0] - rte[0], goal[1] - rte[1])
         foot.append({'n': k + 1, 'par': 3 if dF < 95 else 4 if dF < 175 else 5, 'L': int(round(dF)), 'tee': fte, 'cup': cup})
         rugby.append({'n': k + 1, 'par': 3 if dR < 95 else 4 if dR < 180 else 5, 'L': int(round(dR)), 'tee': rte, 'goal': goal})
+    club = next((pp for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None)
+    courts, pitches, parking = build_sports(bpolys, (('Colegio', (0, 0)), ('Club de golf', club['p'] if club else (-452, 613)), ('Kirkby Lonsdale', (-1430, 1080))))
+    REPORT['courts'] = [(c['c'], c['L'], c['W']) for c in courts]; REPORT['parking'] = [(q['n'], q['c']) for q in parking]
+    log('courts', REPORT['courts'], 'parking', REPORT['parking'])
+    REPORT['holes'] = [(h['n'], h['par'], h['L'], h['hcp']) for h in holes]
+    REPORT['kick'] = {'foot': [(f['n'], f['par'], f['L']) for f in foot], 'rugby': [(r['n'], r['par'], r['L']) for r in rugby]}
+    log('holes', len(holes), 'courses', [c['id'] for c in courses], 'range', rng_)
+    log('footgolf', REPORT['kick'])
+    roads_c = [{'w': r['w'], 'p': [[round(x, 1), round(z, 1)] for x, z in r['p']], 'cart': True} for r in RD if r['k'] in ('service', 'track') and any(abs(q[0]) < 1500 and abs(q[1]) < 1500 for q in r['p'])]
+    return {'world': 'casterton', 'courses': courses, 'holes': holes, 'ponds': ponds, 'roads': roads_c, 'datum_m': DATUM, 'range': rng_, 'kick': {'foot': foot, 'rugby': rugby}, 'courts': courts, 'parking': parking, 'pitches': pitches}
+
+def build_sports(bpolys, park_refs):
+    """Tennis courts (S2), team-sport pitches (S5) and car parks (S2) from OpenStreetMap."""
     # ---- tennis courts (S2): OSM pitches with tennis, levelled by the engine; not where a building stands
     courts = []
     for el in ELS:
@@ -1013,22 +1042,90 @@ def build_course(ponds, RD, cls=None, blds=()):
         e1 = math.hypot(R[1][0] - R[0][0], R[1][1] - R[0][1]); e2 = math.hypot(R[2][0] - R[1][0], R[2][1] - R[1][1])
         a = math.atan2(R[1][1] - R[0][1], R[1][0] - R[0][0]) if e1 >= e2 else math.atan2(R[2][1] - R[1][1], R[2][0] - R[1][0])
         parks.append({'c': [round(P.centroid.x, 1), round(P.centroid.y, 1)], 'a': round(a, 4), 'L': round(max(e1, e2), 1), 'W': round(min(e1, e2), 1), 'A': P.area})
-    club = next((pp for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None)
     parking = []
-    for nm, ref in (('Colegio', (0, 0)), ('Club de golf', club['p'] if club else (-452, 613)), ('Kirkby Lonsdale', (-1430, 1080))):
+    for nm, ref in park_refs:
         cand = [q for q in parks if math.hypot(q['c'][0] - ref[0], q['c'][1] - ref[1]) < 400 and q not in parking]
         if not cand: continue
         q = min(cand, key=lambda q: math.hypot(q['c'][0] - ref[0], q['c'][1] - ref[1]) - 0.02 * q['A'])
         parking.append(q); q['n'] = nm
     parking = [{k: v for k, v in q.items() if k != 'A'} for q in parking]
+    return courts, pitches, parking
+
+def build_course_zone(ponds, RD, cls, blds):
+    """S7: another zone (Sedbergh). Its golf club's holes as OpenStreetMap maps them (tee, line, green, par and stroke index;
+    the missing pars by length, adjusted to the club's total), holes that share a green share the flag; courts, pitches and car parks."""
+    greens = []; tee_cs = []
+    for el in ELS:
+        t = T(el)
+        if t.get('golf') in ('green', 'tee'):
+            P = poly_of(el)
+            if P is None: continue
+            g = P if P.geom_type == 'Polygon' else max(P.geoms, key=lambda q: q.area)
+            if t['golf'] == 'green': greens.append(g)
+            else: tee_cs.append((g.centroid.x, g.centroid.y))
+    area = None; club_tags = {}; club_name = ''
+    for el in ELS:
+        t = T(el)
+        if t.get('leisure') == 'golf_course' and 'golf' in t.get('name', '').lower():
+            P = poly_of(el)
+            if P is not None and (area is None or P.area > area.area): area = P; club_tags = t; club_name = t['name']
+    bpolys = [Polygon(b['e']) for b in blds if len(b['e']) >= 3]
+    H = holes_in(area, greens, tee_cs) if area is not None else {}
+    holes = []
+    if H:
+        ns = sorted(H)
+        L_ = {}; rows = {}
+        for n in ns:
+            par_osm, pts, gp = H[n]; gc = [gp.centroid.x, gp.centroid.y]
+            tee = snap(pts[0], tee_cs, 15)
+            line = [tee] + [p for p in pts[1:-1] if math.hypot(p[0] - gc[0], p[1] - gc[1]) > 25 and math.hypot(p[0] - tee[0], p[1] - tee[1]) > 25] + [gc]
+            L_[n] = plen(line); rows[n] = (par_osm, tee, line, gp, gc)
+        # pars: OSM, else by length; then the holes without one move towards the club's total (golf:par)
+        par = {n: rows[n][0] or (3 if L_[n] < 215 else 4 if L_[n] < 395 else 5) for n in ns}
+        try: want = int(club_tags.get('golf:par', '0'))
+        except Exception: want = 0
+        free_ = sorted([n for n in ns if not rows[n][0]], key=lambda n: -L_[n])
+        k = 0
+        while want and sum(par.values()) != want and free_ and k < 40:
+            n = free_[k % len(free_)]; d = 1 if sum(par.values()) < want else -1
+            if 3 <= par[n] + d <= 5: par[n] += d
+            k += 1
+        # stroke index: OSM, the rest by length
+        si = {}
+        for n in ns:
+            el = None
+        used = set()
+        for el in ELS:
+            t = T(el)
+            if t.get('golf') == 'hole' and el['type'] == 'way':
+                try: n = int(t.get('ref', '')); h = int(t.get('handicap', ''))
+                except Exception: continue
+                if n in rows and h not in used: si[n] = h; used.add(h)
+        rest = [h for h in range(1, len(ns) + 1) if h not in used]
+        for n in sorted([n for n in ns if n not in si], key=lambda n: -L_[n]): si[n] = rest.pop(0) if rest else len(ns)
+        for idx, n in enumerate(ns):
+            par_osm, tee, line, gp, gc = rows[n]
+            ring = simplify_ring([(round(x, 2), round(z, 2)) for x, z in gp.exterior.coords[:-1]], 0.3)
+            hh = dict(n=n, par=par[n], L=int(round(L_[n])), hcp=si[n], tee=[round(tee[0], 1), round(tee[1], 1)], tees={'amarillas': [round(tee[0], 1), round(tee[1], 1)]},
+                      bends=[[round(x, 1), round(z, 1)] for x, z in line[1:-1]], green=[round(gc[0], 1), round(gc[1], 1)], green_poly=[list(p) for p in ring], info='')
+            same = next((j for j, q in enumerate(holes) if math.hypot(q['green'][0] - gc[0], q['green'][1] - gc[1]) < 4), None)
+            if same is not None:
+                hh['same'] = same; hh['info'] = 'Mismo green y bandera que el hoyo ' + str(holes[same]['n']) + ', desde otro tee.'
+            holes.append(hh)
+    courses = []
+    if holes:
+        courses.append({'id': ZONE, 'name': club_name, 'short': club_name.replace(' Golf Club', ''), 'club': club_name, 'color': '#2f6b3a', 'holes': list(range(len(holes))),
+                        'tee': 'amarillas', 'tees': ['amarillas'], 'note': 'Metros medidos sobre el plano de OpenStreetMap; el par que falta en el plano, por la longitud del hoyo y el par total del club.'})
+    sch = next((pp for pp in POIS_CACHE if pp['k'] == 'school' and 'sedbergh school' == pp['n'].lower()), None) or next((pp for pp in POIS_CACHE if pp['k'] == 'school'), None)
+    club = next((pp for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None)
+    gref = club['p'] if club else ([area.centroid.x, area.centroid.y] if area is not None else (0, 0))
+    town = osm_pt('Sedbergh Library') or (0, 0)
+    courts, pitches, parking = build_sports(bpolys, (('Colegio', sch['p'] if sch else (0, 0)), ('Club de golf', gref), ('Sedbergh', town)))
+    REPORT['holes'] = [(h['n'], h['par'], h['L'], h['hcp'], h.get('same')) for h in holes]
     REPORT['courts'] = [(c['c'], c['L'], c['W']) for c in courts]; REPORT['parking'] = [(q['n'], q['c']) for q in parking]
-    log('courts', REPORT['courts'], 'parking', REPORT['parking'])
-    REPORT['holes'] = [(h['n'], h['par'], h['L'], h['hcp']) for h in holes]
-    REPORT['kick'] = {'foot': [(f['n'], f['par'], f['L']) for f in foot], 'rugby': [(r['n'], r['par'], r['L']) for r in rugby]}
-    log('holes', len(holes), 'courses', [c['id'] for c in courses], 'range', rng_)
-    log('footgolf', REPORT['kick'])
+    log('holes', REPORT['holes'], 'par', sum(h['par'] for h in holes)); log('courts', REPORT['courts'], 'parking', REPORT['parking'])
     roads_c = [{'w': r['w'], 'p': [[round(x, 1), round(z, 1)] for x, z in r['p']], 'cart': True} for r in RD if r['k'] in ('service', 'track') and any(abs(q[0]) < 1500 and abs(q[1]) < 1500 for q in r['p'])]
-    return {'world': 'casterton', 'courses': courses, 'holes': holes, 'ponds': ponds, 'roads': roads_c, 'datum_m': DATUM, 'range': rng_, 'kick': {'foot': foot, 'rugby': rugby}, 'courts': courts, 'parking': parking, 'pitches': pitches}
+    return {'world': ZONE, 'courses': courses, 'holes': holes, 'ponds': ponds, 'roads': roads_c, 'datum_m': DATUM, 'range': None, 'courts': courts, 'parking': parking, 'pitches': pitches}
 
 # ------------------------------------------------------------------ S3: gates and openings in the walls, bridges and real routes
 GATE_W = {'gate': 3.6, 'swing_gate': 3.6, 'lift_gate': 3.8, 'kissing_gate': 1.6, 'stile': 0.9}
@@ -1188,7 +1285,7 @@ def build_campo(RD):
         while path[-1] != a: path.append(prev[path[-1]])
         return path[::-1]
     routes = []
-    for rid, nm, wps in ROUTES:
+    for rid, nm, wps in (ROUTES if ZONE == 'casterton' else zone_routes()):
         seq = []; stops = []; ok = True
         for i in range(len(wps) - 1):
             pth = dijkstra(near_node(wps[i]), near_node(wps[i + 1]))
@@ -1212,6 +1309,17 @@ def build_campo(RD):
     return {'gates': gates, 'bridges': bridges, 'routes': routes}
 
 POIS_CACHE = []
+def zone_routes():
+    """S7, Sedbergh: walks from the school (Lupton House) up the Howgills and along the Rawthey."""
+    lup = (-86, -291); W_ = osm_pt('Winder'); A_ = osm_pt('Arant Haw'); C_ = osm_pt('Castlehaw (Motte & Bailey)') or osm_pt('Castlehaw')
+    M_ = osm_pt('Millthrop Bridge'); G_ = next((pp['p'] for pp in POIS_CACHE if pp['k'] == 'clubhouse'), None) or next((pp['p'] for pp in POIS_CACHE if pp['k'] == 'golf'), None)
+    out = []
+    if W_: out.append(('winder', 'Del colegio al Winder', [lup, W_]))
+    if W_ and A_: out.append(('arant', 'Del Winder a Arant Haw', [W_, A_]))
+    if C_: out.append(('castlehaw', 'Al castillo de Castlehaw', [lup, C_]))
+    if M_: out.append(('millthrop', 'Por el Rawthey hasta Millthrop', [lup, M_]))
+    if G_: out.append(('golf', 'Al Sedbergh Golf Club', [lup, G_]))
+    return out
 
 if __name__ == '__main__':
     main()

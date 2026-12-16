@@ -751,7 +751,7 @@ function doAction(){
 }
 function fadeTo(fn){ const f=$('fade'); f.style.opacity=1; setTimeout(()=>{ fn(); S.snap=true; setTimeout(()=>{ f.style.opacity=0; },60); },260); }
 function statusText(){
-  const m=S.mode; let t=WP.title, s='';
+  const m=S.mode; let t=WP.zoneTitle||WP.title, s='';
   if(m==='plane'){ t='En la avioneta'; s='Elige dónde caer y pulsa SALTAR'; }
   else if(m==='fall'){ t='Caída libre'; s='Joystick para dirigirte · el planeador se abre solo a 110 m'; }
   else if(m==='glide'){ t='Planeando'; s='Joystick para girar · aterriza donde quieras'; }

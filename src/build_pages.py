@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'pwa')
 E=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(E)
 OUT=os.environ.get('PAGES_OUT',os.path.join(ROOT,'build'))
 T=open(os.path.join(E,'template3.html')).read()
-ENGINE=''.join(open(os.path.join(E,f)).read() for f in ('g3a.js','g3f.js','g3b.js','g3d.js','g3e.js','g3g.js','g3h.js','g3i.js','g3j.js','g3k.js','g3l.js','g3m.js','g3n.js','g3o.js','g3p.js','g3q.js','g3r.js','card/g2.js','g3s.js','g3t.js','g3u.js','g3v.js','g3w.js','g3wb.js','g3x.js','g3y.js','g3z.js','g3bk.js','g3fl.js','g3ds.js','g3gp.js','g3hl.js','g3pw.js','g3ez.js','g3dg.js','g3mg.js','g3ox.js','g3an.js','g3ts.js','g3nv.js','g3sn.js','g3tg.js','g3mt.js','g3me.js','g3of.js','g3cs.js','g3lu.js','g3fg.js','g3sc.js','g3hr.js','g3dr.js','g3td.js','g3tq.js','g3hs.js','g3ck.js','g3at.js','g3ep.js','g3c.js'))
+ENGINE=''.join(open(os.path.join(E,f)).read() for f in ('g3a.js','g3f.js','g3b.js','g3d.js','g3e.js','g3g.js','g3h.js','g3i.js','g3j.js','g3k.js','g3l.js','g3m.js','g3n.js','g3o.js','g3p.js','g3q.js','g3r.js','card/g2.js','g3s.js','g3t.js','g3u.js','g3v.js','g3w.js','g3wb.js','g3x.js','g3y.js','g3z.js','g3bk.js','g3fl.js','g3ds.js','g3gp.js','g3hl.js','g3pw.js','g3ez.js','g3dg.js','g3mg.js','g3ox.js','g3an.js','g3ts.js','g3nv.js','g3sn.js','g3tg.js','g3mt.js','g3me.js','g3of.js','g3cs.js','g3lu.js','g3fg.js','g3sc.js','g3hr.js','g3dr.js','g3td.js','g3tq.js','g3hs.js','g3ck.js','g3at.js','g3ep.js','g3zn.js','g3c.js'))
 BIN=('h_core.bin','h_wide.bin','h_region.bin','surface_core.rle','trees.bin')
 WORLDS={
  'valdecanas':dict(
@@ -21,7 +21,7 @@ WORLDS={
  'casterton':dict(
    world=('world_common.js','world_casterton.js'), data=ROOT+'/casterton/game/data', site='https://joaco.org/sedberghprep/', joaco_path='/sedberghprep/data/',
    files=('course.json','buildings.json','pools.json','walls.json','ortho_core_4096.jpg','ortho_core_2048.jpg','ortho_wide_2048.jpg','ortho_map_2048.jpg','map_surface_2048.png','card.json'),
-   tiles=True, repo=ROOT+'/casterton/game/index.html', lang='en',
+   tiles=True, repo=ROOT+'/casterton/game/index.html', lang='en', zones=(('sedbergh',ROOT+'/sedbergh/game/data'),),   # S7: the zones load one at a time (data/<zone>/)
    pwa=dict(scope='/sedberghprep/',name='Casterton and the Lakes',short='Casterton',desc='Casterton, the Lune valley and Sedbergh Prep in 3D: golf, footgolf, horses, the school, drones and more. Works offline.',lang='en',icon='valley'),
    texts=dict(TITLE='Casterton y los Lagos', CANVAS='Casterton y el valle del Lune en 3D', LOAD_LBL='Casterton · valle del Lune · Cumbria', LOAD_H1='Levantando el valle real',
      INTRO_LBL='Casterton · Kirkby Lonsdale · Cumbria', INTRO_H1='Casterton <span>y los Lagos</span>',
@@ -102,30 +102,39 @@ def full(out,vp=VP_GAME,head=''):
     return '<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="'+vp+'">\n'+head+out.replace('<style>','</head>\n<body>\n<style>',1)+'\n</body>\n</html>\n'
 def build(w):
     W=WORLDS[w]; pub=os.path.join(OUT,'publish_'+w); jo=os.path.join(OUT,'joaco_'+w)
-    art=page(w,{'b64':True,'site':W['site']})
+    Z=[z for z,_ in W.get('zones',())]; zc={'zones':[w]+Z} if Z else {}
+    art=page(w,dict({'b64':True,'site':W['site']},**zc))
     os.makedirs(pub,exist_ok=True); open(os.path.join(pub,'index.html'),'w').write(art)
-    os.makedirs(os.path.dirname(W['repo']),exist_ok=True); open(W['repo'],'w').write(full(page(w,{'b64':False,'site':W['site']})))
-    jc={'b64':False,'data':W['joaco_path'],'site':W['site']}; P=W.get('pwa')
+    os.makedirs(os.path.dirname(W['repo']),exist_ok=True); open(W['repo'],'w').write(full(page(w,dict({'b64':False,'site':W['site']},**zc))))
+    jc=dict({'b64':False,'data':W['joaco_path'],'site':W['site']},**zc); P=W.get('pwa')
     if P: jc['pwa']=pwa.cfg(P['scope'])
     os.makedirs(jo,exist_ok=True); open(os.path.join(jo,'index.html'),'w').write(full(page(w,jc),head=pwa.head(P['scope'],P['short']) if P else ''))
     for sub in (pub,jo): os.makedirs(os.path.join(sub,'data'),exist_ok=True)
+    copy_data(W,W['data'],pub,jo,'data')
+    for z,zd in W.get('zones',()):
+        if os.path.exists(os.path.join(zd,'course.json')): copy_data(W,zd,pub,jo,'data/'+z)
+        else: print(w,'zone without data',z)
+    print(w,'artifact',len(art),'files',sum(len(fs) for _,_,fs in os.walk(os.path.join(pub,'data'))))
+def copy_data(W,src_dir,pub,jo,dst):
+    """The data files of a world (or of one of its zones, dst = data/<zone>): binaries as base64 text for the artifact, raw for joaco.org."""
+    for sub in (pub,jo): os.makedirs(os.path.join(sub,dst),exist_ok=True)
     for name in BIN:
-        b=open(os.path.join(W['data'],name),'rb').read()
-        open(os.path.join(pub,'data',name+'.txt'),'w').write(base64.b64encode(b).decode('ascii'))
-        shutil.copy(os.path.join(W['data'],name),os.path.join(jo,'data',name))
+        b=open(os.path.join(src_dir,name),'rb').read()
+        open(os.path.join(pub,dst,name+'.txt'),'w').write(base64.b64encode(b).decode('ascii'))
+        shutil.copy(os.path.join(src_dir,name),os.path.join(jo,dst,name))
     for name in W.get('bins_opt',()):
-        src=os.path.join(W['data'],name)
+        src=os.path.join(src_dir,name)
         if not os.path.exists(src): continue
-        b=open(src,'rb').read(); open(os.path.join(pub,'data',name+'.txt'),'w').write(base64.b64encode(b).decode('ascii')); shutil.copy(src,os.path.join(jo,'data',name))
+        b=open(src,'rb').read(); open(os.path.join(pub,dst,name+'.txt'),'w').write(base64.b64encode(b).decode('ascii')); shutil.copy(src,os.path.join(jo,dst,name))
     for name in W['files']:
-        for sub in (pub,jo): shutil.copy(os.path.join(W['data'],name),os.path.join(sub,'data',name))
+        if not os.path.exists(os.path.join(src_dir,name)): continue
+        for sub in (pub,jo): shutil.copy(os.path.join(src_dir,name),os.path.join(sub,dst,name))
     if W.get('tiles'):
         for sub in (pub,jo):
-            os.makedirs(os.path.join(sub,'data','tiles'),exist_ok=True)
-            for f in glob.glob(os.path.join(W['data'],'tiles','*.jpg')): shutil.copy(f,os.path.join(sub,'data','tiles',os.path.basename(f)))
-    for f in glob.glob(os.path.join(pub,'data','*')):
+            os.makedirs(os.path.join(sub,dst,'tiles'),exist_ok=True)
+            for f in glob.glob(os.path.join(src_dir,'tiles','*.jpg')): shutil.copy(f,os.path.join(sub,dst,'tiles',os.path.basename(f)))
+    for f in glob.glob(os.path.join(pub,dst,'*')):
         if f.endswith('.bin') or f.endswith('.rle'): os.remove(f)
-    print(w,'artifact',len(art),'files',sum(len(fs) for _,_,fs in os.walk(os.path.join(pub,'data'))))
 # the live scorecard for real rounds (joaco.org/<world>/tarjeta/): a light page that shares the course data and the room code of the game
 # the group's cloud (Supabase project joaco-org; tables and functions in card/nube.sql). The publishable key is public by design: without the group's code it reads nothing
 CLOUD=dict(url='https://zdlmpppkwfvtwkohwzct.supabase.co',key='sb_publishable_4M5hYAhlyWb3FlpdtMt5uQ_ZWUFROZY')

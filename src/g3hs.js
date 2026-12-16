@@ -11,13 +11,15 @@ const HS_DEF=[{id:'lune',n:'Lune',c:'#c8312b',d:'el río Lune, que baja por el v
 const HS_PTS=[8,6,5,4,3,2,1,0];
 const HS_DAY=['run100','jump','run200','throw','swim2'];
 const SX_EV={run100:{n:'100 metros',ic:'🏃',u:'s'},run200:{n:'200 metros',ic:'🏃',u:'s'},jump:{n:'Salto de longitud',ic:'🦘',u:'m'},throw:{n:'Lanzamiento de pelota',ic:'🥎',u:'m'},
-  swim2:{n:'Natación: 2 largos',ic:'🏊',u:'s'},swim4:{n:'Natación: 4 largos',ic:'🏊',u:'s'},cricket:{n:'Críquet',ic:'🏏'},epic:{n:'The Epic (7 millas)',ic:'⛰️',u:'s'},mini:{n:'The Mini Epic (2 millas)',ic:'⛰️',u:'s'}};
+  swim2:{n:'Natación: 2 largos',ic:'🏊',u:'s'},swim4:{n:'Natación: 4 largos',ic:'🏊',u:'s'},cricket:{n:'Críquet',ic:'🏏'},epic:{n:'The Epic (7 millas)',ic:'⛰️',u:'s'},mini:{n:'The Mini Epic (2 millas)',ic:'⛰️',u:'s'},
+  wilson:{n:'The Wilson Run',ic:'⛰️',u:'s'},winder:{n:'Subida al Winder',ic:'⛰️',u:'s'}};
 TRO.push({id:'ckwin',n:'Primera victoria en críquet',how:'Gana un partido de críquet.',m:'s',c:30,w:'s6'},
   {id:'ck6',n:'¡Seis!',how:'Manda la pelota por encima de la cuerda sin que bote.',m:'b',c:15,w:'s6'},
   {id:'atoro',n:'Campeón de pista',how:'Gana una carrera de 100 o 200 metros.',m:'s',c:25,w:'s6'},
   {id:'atsalto',n:'Saltador',how:'Salta más de 4 metros de longitud.',m:'b',c:15,w:'s6'},
   {id:'swim',n:'Pez del colegio',how:'Gana una carrera en la piscina.',m:'s',c:25,w:'s6'},
   {id:'epic',n:'The Epic',how:'Termina The Epic entera, las 7 millas.',m:'g',c:60,w:'s6'},
+  {id:'wilson',n:'The Ten',how:'Termina la Wilson Run entera en Sedbergh.',m:'g',c:60,w:'s6'},
   {id:'epicoro',n:'Rey de los fells',how:'Medalla de oro en The Epic o en la Mini Epic.',m:'g',c:40,w:'s6'},
   {id:'casas',n:'Copa de las casas',how:'Gana con tu casa un día de deportes.',m:'g',c:60,w:'s6'});
 
@@ -140,7 +142,7 @@ function sxPoolBuild(){ const F=SX.PF; if(!F) return; const g=new THREE.Group();
   const cs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(q=>sxTW(F,q[0]*(L/2+1),q[1]*(Wd/2+1))); TREE_EXCL.push([Math.min(...cs.map(c=>c[0])),Math.max(...cs.map(c=>c[0])),Math.min(...cs.map(c=>c[1])),Math.max(...cs.map(c=>c[1]))]);
   W.GRASS_CLEAR=(W.GRASS_CLEAR||[]).concat([cs]); }
 function sxBoot(){ if(!WP.s6||!W.S6) return; hsLoad(); try{ SX.TF=sxTFrame(); SX.PF=sxPFrame(); SX.CG=(W.S6.cricket||[]).map(g=>Object.assign({},g,{n:enData(g.n)}));
-    if(SX.TF) sxTrackBuild(); for(const G of SX.CG) sxCricketBuild(G); if(SX.PF) sxPoolBuild(); SX.ok=!!(SX.TF||SX.PF||SX.CG.length); epBoot(); }catch(e){ console.warn('más deportes',e); } }
+    if(SX.TF) sxTrackBuild(); for(const G of SX.CG) sxCricketBuild(G); if(SX.PF) sxPoolBuild(); epBoot(); SX.ok=!!(SX.TF||SX.PF||SX.CG.length||epMain()); }catch(e){ console.warn('más deportes',e); } }
 
 /* ---------- people: rigs in the house vest, cricket whites or a swimsuit ---------- */
 function sxRng(s){ return tqRng(s); }
@@ -166,7 +168,7 @@ function sxPlace(e){ e.R.root.position.set(e.x,e.y,e.z); e.R.root.rotation.set(0
 /* ---------- one session of a sport in the 'sx' mode ---------- */
 function sxCanStart(){ return ['walk','drive','ride','jet','bike','menu','drone','fly','kick','pow','sx'].includes(S.mode)&&!TQ.on&&!EP.on; }
 function sxStart(k,opt){ if(!SX.ok){ toast('Más deportes','No hay sitios para estos deportes en este mundo'); return false; } if(!sxCanStart()){ toast('Más deportes','Termina antes lo que estás haciendo'); return false; }
-  if(k==='epic'||k==='mini'){ epStart(k,opt); return true; } const isCk=k==='cricket';
+  if(EP.R[k]){ epStart(k,opt); return true; } const isCk=k==='cricket';
   if(isCk&&!SX.CG.length||(/^run|jump|throw/.test(k)&&!SX.TF)||(/^swim/.test(k)&&!SX.PF)){ toast(SX_EV[k].n,'No hay sitio para esta prueba en este mundo'); return false; }
   sxHideSheets(); fadeTo(()=>{ if(SX.on) sxEnd(true); tqLeaveOthers(); SX.opt=opt||{}; SX.k=k; SX.on=true; SX.ph='ready'; SX.view=0; SX.hud={}; SX.exitT=0; SX.peers={};
     setMode('sx'); S.snap=true; if(rig) rig.root.visible=false; document.body.classList.add('sxon');
@@ -219,7 +221,7 @@ function sxActNear(){ if(!WP.s6||!SX.ok||SX.on||EP.on||S.mode!=='walk') return n
   if(F){ const q=sxTL(F,P.x,P.z); if(q[0]>F.S/2-F.sp-4&&q[0]<F.S/2+F.R+F.n*F.lw+1&&Math.abs(q[1])<F.R+F.n*F.lw+1) return {k:'sxgo',label:'🏃 Atletismo',ref:'atletismo'}; }
   const PF=SX.PF; if(PF){ const q=sxTL(PF,P.x,P.z); if(Math.abs(q[0]-PF.L/4)<3&&Math.abs(q[1]-SX.doorV*(PF.W/2+1.2))<2.4) return {k:'sxgo',label:'🏊 Entrar en la piscina',ref:'natacion'}; }
   for(const G of SX.CG) if(Math.hypot(P.x-G.c[0],P.z-G.c[1])<14) return {k:'sxgo',label:'🏏 Jugar al críquet',ref:'criquet'};
-  const s=epStartNear(); if(s) return {k:'sxgo',label:'⛰️ The Epic: la salida',ref:'epic'}; return null; }
+  const s=epStartNear(); if(s) return {k:'sxgo',label:'⛰️ '+epTitle()+': '+'la salida',ref:'epic'}; return null; }
 function sxDo(k,ref){ if(k==='sxgo') sxSheet(ref); }
 function sxGoTo(where){ if(!sxCanStart()){ toast('Más deportes','Termina antes lo que estás haciendo'); return; } sxHideSheets();
   fadeTo(()=>{ tqLeaveOthers(); let p=null, look=null; if(where==='atletismo'&&SX.TF){ const F=SX.TF; p=sxTW(F,F.S/2+2,F.R+F.n*F.lw+3); look=sxTW(F,0,F.R); }
@@ -251,13 +253,15 @@ function sxTabHTML(T){ const room=sxRoom();
   if(T==='epic') return epSheetHTML(room);
   if(T==='casas'){ let h='<p>'+'Cuatro casas inventadas con nombres del valle. Cada prueba da puntos a la casa de cada participante: 8 al primero, 6 al segundo, 5, 4, 3, 2 y 1. Ganar un partido de críquet o de un deporte de equipo da 8 a tu casa (4 un empate y 2 jugar).'+'</p>'+sxHouseHTML();
     h+='<h3>'+'Copa de la temporada'+'</h3>'+hsDayTable({pts:HS.pts})+'<p class="note">'+`Copas ganadas por tu casa en días de deportes: ${HS.cups}.`+' <button class="btn small" id="sxReset">'+'Empezar otra temporada'+'</button></p>';
-    const D=HS.day; h+='<h3>'+'Día de deportes'+'</h3><p>'+'Cinco pruebas seguidas: 100 metros, salto de longitud, 200 metros, lanzamiento de pelota y natación (2 largos). Gana la casa con más puntos al final; si es la tuya, Copa de las casas.'+'</p>';
+    const D=SX.TF?HS.day:null; if(SX.TF) h+='<h3>'+'Día de deportes'+'</h3><p>'+'Cinco pruebas seguidas: 100 metros, salto de longitud, 200 metros, lanzamiento de pelota y natación (2 largos). Gana la casa con más puntos al final; si es la tuya, Copa de las casas.'+'</p>';
     if(D&&D.i<HS_DAY.length) h+='<p class="note">'+`En marcha: prueba ${D.i+1} de ${HS_DAY.length}, ${SX_EV[HS_DAY[D.i]].n}.`+'</p>'+hsDayTable(D)+'<div class="row"><button class="btn primary" id="sxDayGo">'+'Seguir: '+SX_EV[HS_DAY[D.i]].n+'</button><button class="btn small" id="sxDayNew">'+'Empezar otro'+'</button></div>';
-    else h+=(D&&D.win?'<p class="note">'+'El último día de deportes:'+'</p>'+hsDayTable(D):'')+'<div class="row"><button class="btn primary" id="sxDayNew">'+'Empezar el día de deportes'+'</button></div>';
+    else if(SX.TF) h+=(D&&D.win?'<p class="note">'+'El último día de deportes:'+'</p>'+hsDayTable(D):'')+'<div class="row"><button class="btn primary" id="sxDayNew">'+'Empezar el día de deportes'+'</button></div>';
     h+='<h3>'+'Las casas'+'</h3><ul>'+HS_DEF.map((x,i)=>'<li>'+hsDot(i)+'<b>'+x.n+'</b>: '+x.d+'.</li>').join('')+'</ul>'; return h; }
   return sxHowHTML(); }
-function sxSheet(tab){ if(!WP.s6) return; closeModal(); if(tab) SX.tab=tab; const T=SX.tab, B=$('sxBody');
-  let h='<h2>'+'Más deportes'+'</h2><div class="tabs">'+SX_TABS.map(t=>'<button data-sxt="'+t[0]+'" class="'+(T===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+sxTabHTML(T);
+// S7: only the tabs of what this zone has (Sedbergh: the Wilson Run and the houses)
+function sxTabs(){ return SX_TABS.filter(t=>t[0]==='criquet'?SX.CG.length:t[0]==='atletismo'?!!SX.TF:t[0]==='natacion'?!!SX.PF:t[0]==='epic'?!!epMain():true).map(t=>t[0]==='epic'?[t[0],'⛰️ '+epTitle()]:t); }
+function sxSheet(tab){ if(!WP.s6) return; closeModal(); if(tab) SX.tab=tab; const TS=sxTabs(); if(!TS.some(t=>t[0]===SX.tab)) SX.tab=TS[0][0]; const T=SX.tab, B=$('sxBody');
+  let h='<h2>'+'Más deportes'+'</h2><div class="tabs">'+TS.map(t=>'<button data-sxt="'+t[0]+'" class="'+(T===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+sxTabHTML(T);
   h+='<div class="row" style="margin-top:12px"><button class="btn small" id="sxClose">'+'Cerrar'+'</button></div>'; B.innerHTML=h; $('sxSheet').hidden=false; $('sxSheet').scrollTop=0;
   B.querySelectorAll('[data-sxt]').forEach(b=>b.onclick=()=>sxSheet(b.dataset.sxt)); $('sxClose').onclick=()=>{ $('sxSheet').hidden=true; };
   const on=(sel,f)=>B.querySelectorAll('['+sel+']').forEach(b=>b.onclick=()=>f(b.getAttribute(sel)));
@@ -266,7 +270,7 @@ function sxSheet(tab){ if(!WP.s6) return; closeModal(); if(tab) SX.tab=tab; cons
   const w=(id,f)=>{ const b=$(id); if(b) b.onclick=f; }; w('sxGoTrack',()=>sxGoTo('atletismo')); w('sxGoPool',()=>sxGoTo('natacion'));
   w('sxDayGo',()=>hsDayNext()); w('sxDayNew',()=>hsDayStart()); w('sxReset',()=>{ if(!SX.rs){ SX.rs=1; toast('¿Otra temporada?','Toca otra vez para poner la tabla a cero'); setTimeout(()=>SX.rs=0,3000); return; } HS.pts=[0,0,0,0]; hsSave(); sxSheet(T); });
   w('sxNowB',()=>{ if(SX.lobby) SX.lobby.go=Date.now(); $('sxSheet').hidden=true; }); }
-function sxHowHTML(){ return '<h3>Cómo se juega</h3><ul><li><b>Críquet</b>: <b>Batear</b> en el momento justo, cuando la pelota llega al bate (antes la mandas a tu izquierda, tarde a tu derecha; el joystick también apunta). <b>Alto</b> la levanta: seis si pasa la cuerda sin botar, pero te la pueden cazar. <b>Correr</b> hace una carrera entre los palos. Al lanzar, el joystick mueve la marca del bote y <b>Lanzar</b>, mantenido, elige la velocidad.</li>'+
+function sxHowHTML(){ if(WP.s6&&WP.s6.how) return WP.s6.how; return '<h3>Cómo se juega</h3><ul><li><b>Críquet</b>: <b>Batear</b> en el momento justo, cuando la pelota llega al bate (antes la mandas a tu izquierda, tarde a tu derecha; el joystick también apunta). <b>Alto</b> la levanta: seis si pasa la cuerda sin botar, pero te la pueden cazar. <b>Correr</b> hace una carrera entre los palos. Al lanzar, el joystick mueve la marca del bote y <b>Lanzar</b>, mantenido, elige la velocidad.</li>'+
   '<li><b>Carreras</b> (atletismo y natación): espera al «¡Ya!» y toca <b>Izq.</b> y <b>Dcha.</b> por turnos, cuanto más rápido mejor (alternar corre más que tocar siempre el mismo). En la piscina, toca <b>Volteo</b> al llegar a la pared. Si sales antes del «¡Ya!» es salida nula.</li>'+
   '<li><b>Salto y lanzamiento</b>: coge carrerilla tocando, pulsa <b>Saltar</b> (o <b>Lanzar</b>) antes de la tabla blanca, mantén para subir el ángulo y suelta en la raya: el mejor está entre 20 y 25° en el salto y cerca de 40° en el lanzamiento. Tres intentos; vale el mejor.</li>'+
   '<li><b>The Epic</b>: se corre a pie de verdad por los caminos, con el joystick y Esprint. Esprintar y subir cuestas gastan resistencia (la barra); en los puestos de agua la recuperas. Sigue la línea amarilla y pasa por los controles.</li>'+
@@ -281,7 +285,7 @@ function sxDrawMap(g,m2c,s,big){ if(!WP.s6||!SX.ok) return; g.save(); const lab=
   for(const G of SX.CG){ const c=m2c(G.c[0],G.c[1]), c2=m2c(G.c[0]+G.r,G.c[1]); g.strokeStyle='#2e8b3d'; g.lineWidth=(big?1.6:1)*s; g.beginPath(); g.arc(c[0],c[1],Math.abs(c2[0]-c[0]),0,7); g.stroke(); lab(G.c[0],G.c[1],'🏏'); }
   epDrawMap(g,m2c,s,big); g.restore(); }
 function sxLegend(){ if(!WP.s6||!SX.ok) return ''; return '<div><i style="background:#fff;border:2px solid #9aa1a8;border-radius:40%"></i>Pista de atletismo; azul, la piscina; círculo verde, los campos de críquet</div>'+epLegend(); }
-function sxGuideHTML(){ if(!WP.s6) return ''; return '<li><b>Más deportes</b> (botón <b>Más deportes</b> del inicio o del menú, o el botón de acción en la pista, la piscina o los campos): críquet contra un colegio inventado, atletismo (100 y 200 metros, salto de longitud y lanzamiento de pelota) en la pista de hierba del colegio, natación en su piscina cubierta, The Epic (la carrera de 7 millas por los montes) y el torneo entre casas, con su día de deportes, monedas y trofeos.</li>'; }
+function sxGuideHTML(){ if(!WP.s6) return ''; if(WP.s6.guide) return WP.s6.guide; return '<li><b>Más deportes</b> (botón <b>Más deportes</b> del inicio o del menú, o el botón de acción en la pista, la piscina o los campos): críquet contra un colegio inventado, atletismo (100 y 200 metros, salto de longitud y lanzamiento de pelota) en la pista de hierba del colegio, natación en su piscina cubierta, The Epic (la carrera de 7 millas por los montes) y el torneo entre casas, con su día de deportes, monedas y trofeos.</li>'; }
 function sxGlossHTML(){ return '<dt>Casa</dt><dd>En los colegios británicos, cada alumno es de una casa, y las casas compiten entre ellas todo el año. En el juego hay cuatro inventadas: '+HS_DEF.map(x=>x.n).join(', ')+'.</dd><dt>Día de deportes</dt><dd>El <i>Sports Day</i>: un día de pruebas de atletismo (y aquí también natación) en el que suman puntos las casas.</dd>'+
   '<dt>Wicket</dt><dd>Los tres palos (<i>stumps</i>) con dos travesaños encima (<i>bails</i>) a cada lado del pitch; también se llama así a cada eliminación.</dd><dt>Pitch</dt><dd>La franja de 20 m de hierba muy corta en el medio del campo de críquet, entre los dos wickets.</dd><dt>Over</dt><dd>Seis lanzamientos seguidos del mismo lanzador.</dd><dt>Carrera (críquet)</dt><dd>Cada vez que los dos bateadores cambian de lado corriendo: un punto.</dd><dt>Cuatro y seis</dt><dd>Si la pelota pasa la cuerda del borde rodando o tras botar, 4 carreras; si la pasa por el aire, 6.</dd><dt>Bowled</dt><dd>Eliminado porque la pelota da en los palos.</dd><dt>Cazado</dt><dd>Eliminado porque un rival coge la pelota bateada antes de que bote.</dd><dt>Run out</dt><dd>Eliminado porque la pelota llega a los palos antes que el bateador que corre hacia ellos.</dd>'+
   '<dt>Calle</dt><dd>Cada una de las franjas de la pista (o de la piscina) por las que va un solo corredor o nadador.</dd><dt>Escalonada</dt><dd>En los 200 metros, las calles de fuera salen más adelantadas porque su curva es más larga; todos corren lo mismo.</dd><dt>Salida nula</dt><dd>Salir antes del «¡Ya!».</dd><dt>Tabla de batida</dt><dd>La tabla blanca desde la que se salta: pisar más allá es nulo.</dd><dt>Volteo</dt><dd>El giro bajo el agua al llegar a la pared de la piscina para empezar el largo siguiente.</dd><dt>Largo</dt><dd>Un recorrido de la piscina de un lado al otro.</dd>'+

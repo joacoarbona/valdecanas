@@ -1,0 +1,433 @@
+{
+ "datum": 0.0,
+ "core": [
+  -3000.0,
+  -3000.0,
+  6000.0
+ ],
+ "landcover": {
+  "wood": 342,
+  "rough": 341,
+  "water": 19,
+  "river": 6,
+  "pitch": 6,
+  "astro": 0,
+  "track": 0,
+  "tennis": 3,
+  "park": 25,
+  "resid": 117,
+  "yard": 63,
+  "parking": 25,
+  "golf": 1,
+  "fairway": 14,
+  "green": 13,
+  "tee": 17,
+  "bunker": 0,
+  "grough": 0,
+  "school": 3,
+  "farm": 0,
+  "cemetery": 9,
+  "quarry": 0
+ },
+ "ponds": 121,
+ "h_core": {
+  "n": 1501,
+  "step": 4.0,
+  "x0": -3000.0,
+  "z0": -3000.0,
+  "min": 68.55000000000001,
+  "max": 606.4356689453125
+ },
+ "h_wide": {
+  "n": 801,
+  "step": 20.0,
+  "x0": -8000.0,
+  "z0": -8000.0,
+  "max": 675.8343505859375,
+  "min": 56.31737518310547
+ },
+ "h_region": {
+  "n": 600,
+  "step": 200.0,
+  "x0": -60000.0,
+  "z0": -60000.0,
+  "max": 942.9119873046875,
+  "min": -6.0
+ },
+ "buildings_os_added": 434,
+ "building_info": {
+  "lv": 75,
+  "g": 4,
+  "y": 0,
+  "n": 0
+ },
+ "buildings": 1792,
+ "building_kinds": {
+  "house": 1497,
+  "farm": 205,
+  "school": 60,
+  "church": 8,
+  "shed": 22
+ },
+ "surface_counts": {
+  "1": 6596040,
+  "2": 68527,
+  "3": 23168,
+  "4": 582,
+  "5": 1854,
+  "6": 1019,
+  "8": 231719,
+  "9": 73323,
+  "10": 8942259
+ },
+ "walls": {
+  "osm": 1656,
+  "lidar": 1970,
+  "km": {
+   "muro": 152.6,
+   "seto": 87.5,
+   "valla": 22.3,
+   "hilera": 16.9
+  }
+ },
+ "conifers": 12,
+ "trees": 16674,
+ "named": 74,
+ "pitches": [
+  [
+   "football",
+   [
+    -390.6,
+    -445.5
+   ],
+   97.1,
+   55.0,
+   593
+  ]
+ ],
+ "holes": [
+  [
+   1,
+   4,
+   228,
+   17,
+   null
+  ],
+  [
+   2,
+   3,
+   95,
+   15,
+   null
+  ],
+  [
+   3,
+   5,
+   404,
+   5,
+   null
+  ],
+  [
+   4,
+   4,
+   279,
+   8,
+   null
+  ],
+  [
+   5,
+   4,
+   254,
+   9,
+   null
+  ],
+  [
+   6,
+   3,
+   148,
+   13,
+   null
+  ],
+  [
+   7,
+   5,
+   458,
+   7,
+   null
+  ],
+  [
+   8,
+   4,
+   386,
+   1,
+   null
+  ],
+  [
+   9,
+   3,
+   136,
+   11,
+   null
+  ],
+  [
+   10,
+   4,
+   246,
+   18,
+   0
+  ],
+  [
+   11,
+   3,
+   122,
+   14,
+   1
+  ],
+  [
+   12,
+   5,
+   442,
+   6,
+   2
+  ],
+  [
+   13,
+   4,
+   339,
+   4,
+   3
+  ],
+  [
+   14,
+   4,
+   366,
+   2,
+   4
+  ],
+  [
+   15,
+   3,
+   148,
+   12,
+   5
+  ],
+  [
+   16,
+   5,
+   404,
+   3,
+   null
+  ],
+  [
+   17,
+   3,
+   135,
+   10,
+   null
+  ],
+  [
+   18,
+   4,
+   230,
+   16,
+   null
+  ]
+ ],
+ "courts": [
+  [
+   [
+    -686.0,
+    -198.8
+   ],
+   23.8,
+   11.0
+  ],
+  [
+   [
+    -673.2,
+    -205.1
+   ],
+   23.6,
+   11.2
+  ],
+  [
+   [
+    40.1,
+    -4.1
+   ],
+   33.0,
+   17.4
+  ]
+ ],
+ "parking": [
+  [
+   "Colegio",
+   [
+    -544.9,
+    -241.9
+   ]
+  ],
+  [
+   "Sedbergh",
+   [
+    -123.6,
+    -379.2
+   ]
+  ]
+ ],
+ "campo": {
+  "gates": 467,
+  "crossings": 257,
+  "walls_cut": 253,
+  "bridges": [
+   [
+    "Millthrop Bridge",
+    "tertiary",
+    22
+   ],
+   [
+    "Straight Bridge",
+    "primary",
+    19
+   ],
+   [
+    "",
+    "unclassified",
+    17
+   ],
+   [
+    "Middleton Bridge",
+    "primary",
+    44
+   ],
+   [
+    "",
+    "unclassified",
+    34
+   ],
+   [
+    "",
+    "footway",
+    17
+   ],
+   [
+    "",
+    "primary",
+    28
+   ],
+   [
+    "Lincoln's Inn Bridge",
+    "primary",
+    40
+   ],
+   [
+    "Jordan Lane",
+    "unclassified",
+    13
+   ],
+   [
+    "Rash Bridge",
+    "unclassified",
+    29
+   ],
+   [
+    "",
+    "unclassified",
+    18
+   ],
+   [
+    "",
+    "service",
+    26
+   ],
+   [
+    "Hobdale Bridge",
+    "track",
+    8
+   ],
+   [
+    "",
+    "track",
+    30
+   ],
+   [
+    "",
+    "footway",
+    18
+   ],
+   [
+    "",
+    "primary",
+    10
+   ],
+   [
+    "",
+    "bridleway",
+    9
+   ],
+   [
+    "",
+    "footway",
+    13
+   ],
+   [
+    "Jordan Lane",
+    "unclassified",
+    25
+   ],
+   [
+    "",
+    "service",
+    8
+   ],
+   [
+    "",
+    "service",
+    10
+   ],
+   [
+    "Howgill Lane",
+    "unclassified",
+    8
+   ],
+   [
+    "Howgill Lane",
+    "unclassified",
+    11
+   ],
+   [
+    "",
+    "footway",
+    9
+   ],
+   [
+    "",
+    "track",
+    31
+   ],
+   [
+    "",
+    "bridleway",
+    18
+   ]
+  ],
+  "routes": [
+   [
+    "winder",
+    1915
+   ],
+   [
+    "arant",
+    1704
+   ],
+   [
+    "castlehaw",
+    703
+   ],
+   [
+    "millthrop",
+    1107
+   ]
+  ]
+ }
+}

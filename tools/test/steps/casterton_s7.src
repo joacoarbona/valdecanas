@@ -1,0 +1,88 @@
+# S7 · Viaje rápido y Sedbergh (ms.py casterton; se une con mkst.py; también con VG_LANG=en). Empieza en Casterton: las dos zonas,
+# los botones de viajar (inicio, menú, mapa y hoja Volar), el vuelo de ida (despegue, rumbo, crucero sobre la región, blanco y recarga),
+# la llegada a Sedbergh (aproximación y aterrizaje en el helipuerto del colegio) y Sedbergh: datos, golf, lugares, rutas, Wilson Run,
+# hojas, guía, glosario, mapa y leyenda; luego la vuelta a Casterton con «Saltar».
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); localStorage.removeItem('vg_ep'); localStorage.removeItem('vg_trip'); v.ZN.reload=()=>location.reload();
+  const r={zona:v.zone(), otras:v.znOthers(), km:+v.znKm('sedbergh').toFixed(1), inicio:document.querySelector('#mTrip b').textContent, inicioVisible:!document.getElementById('mTrip').hidden,
+    mapa:document.getElementById('mapTrip').textContent, oculto:v.znPeerHidden({zn:1}), visible:!v.znPeerHidden({zn:0})};
+  v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(60,1/30); r.estado=(v.mpState()||{}).zn; return r; })()
+}}
+# la hoja Volar y el menú tienen el viaje
+{{
+(()=>{ const v=__vg; v.flSheet(); const b=document.querySelector('#flBody [data-zngo]'); const r={hoja:!!b&&b.textContent}; document.getElementById('flSheet').hidden=true;
+  v.openModal('jugar'); const m=document.getElementById('mTripB'); r.menu=!!m&&m.textContent; v.closeModal(); return r; })()
+}}
+# el vuelo de ida: sube, gira hacia Sedbergh (al nornordeste) y vuela alto sobre la región; al final, blanco y recarga con la otra zona
+{{
+(async()=>{ const v=__vg; v.znGo('sedbergh'); await new Promise(r=>setTimeout(r,900)); v.tick(3,1/30); const T=v.ZN.trip, A=T.A;
+  const r={avion:A.type, modo:v.S.mode, rotulo:document.getElementById('znTo').textContent, controlesOcultos:document.body.classList.contains('zntrip'), rumboSedbergh:+T.hd.toFixed(2)};
+  v.tick(150,1/30); r.subida=Math.round(A.y-v.W.terrain(A.x,A.z)); r.giro=+Math.abs(Math.atan2(Math.sin(T.hd-A.yaw),Math.cos(T.hd-A.yaw))).toFixed(2); return r; })()
+}}
+shot: s7_ida
+{{
+(()=>{ const v=__vg, T=v.ZN.trip, A=T.A; v.tick(300,1/30); const r={t:+T.t.toFixed(1), velocidad:Math.round(A.vf*3.6)+' km/h', sobreElSuelo:Math.round(A.y-v.W.terrain(A.x,A.z)), barra:document.getElementById('znBar').style.width};
+  v.tick(330,1/30); r.blanco=v.ZN.fade; r.guardada=localStorage.getItem('vg_zone_casterton'); r.viaje=JSON.parse(localStorage.getItem('vg_trip')||'{}').to; return r; })()
+}}
+waitload: 2
+# en Sedbergh: llega volando desde Casterton (sursuroeste) y aterriza en el helipuerto del colegio
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__sl=ms=>new Promise(r=>setTimeout(r,ms)); window.__until=(f,n)=>{ for(let i=0;i<(n||900);i++){ if(f()) return i; v.tick(1,1/30); } return -1; };
+  const R=v.ZN.arr; return {zona:v.zone(), llegando:!!R, distancia:R&&Math.round(Math.hypot(R.home[0]-R.A.x,R.home[2]-R.A.z)), altura:R&&Math.round(R.A.y-R.home[1]), desdeElSur:R&&R.A.z>R.home[2], rotulo:document.getElementById('znTo').textContent, viajeBorrado:!localStorage.getItem('vg_trip')}; })()
+}}
+tick: 120
+shot: s7_llegada
+{{
+(async()=>{ const v=__vg; const n=__until(()=>!v.ZN.arr,2000); await __sl(900); v.tick(3,1/30); const H=v.FL.list.find(a=>a.type==='heli');
+  return {segundos:Math.round(n/30)+4, modo:v.S.mode, enElHelipuerto:Math.round(Math.hypot(v.P.x-H.home[0],v.P.z-H.home[2])), hud:document.getElementById('znHud').hidden, aviso:document.getElementById('toast').textContent, titulo:document.getElementById('stTitle').textContent}; })()
+}}
+shot: s7_sedbergh
+# los datos de Sedbergh
+{{
+(()=>{ const v=__vg, W=v.W, C=W.COURSES[0]; const pars=C.holes.map(i=>W.HOLES[i].par);
+  return {campo:C.name, hoyos:C.holes.length, par:pars.reduce((a,b)=>a+b,0), mismoGreen:W.HOLES.filter(h=>h.same!==undefined).length, edificios:v.BLD?v.BLD.length:(W.course&&W.BLD?W.BLD.length:null),
+    rutas:(W.ROUTES||[]).map(r=>r.id+' '+Math.round(r.L)), lugares:v.HR.pl.map(p=>p.C.id), carreras:Object.values(v.EP.R).map(r=>r.id+' '+Math.round(r.L)), helipuertos:v.FL.pads.map(p=>p.n),
+    sinPicadero:!v.HR.ar, sinColegioPorDentro:!v.W.SCHOOL_IN, sinFootgolf:!W.KICK||!W.KICK.foot||!W.KICK.foot.length}; })()
+}}
+# golf: el hoyo 1 del Sedbergh Golf Club
+{{
+(async()=>{ const v=__vg; v.playTee(true); await __sl(800); v.tick(10,1/30); const H=v.W.HOLES[v.S.g.hole]; return {modo:v.S.mode, hoyo:H&&H.n, par:H&&H.par, metros:H&&H.L, cerca:Math.round(Math.hypot(v.P.x-H.tx,v.P.z-H.tz))}; })()
+}}
+# lugares: la cumbre del Winder con su cartel
+{{
+(async()=>{ const v=__vg; v.S.g.hole=-1; v.setMode('walk'); v.hrPlaceGo('winder'); await __sl(800); v.tick(20,1/30); const r={altura:Math.round(v.P.y), aCumbre:Math.round(Math.hypot(v.P.x+508,v.P.z+1473))};
+  const pl=v.HR.pl.find(p=>p.C.id==='winder'); v.P.x=pl.b[0]+1; v.P.z=pl.b[1]; v.P.y=v.W.terrain(v.P.x,v.P.z)+0.1; v.tick(3,1/30); v.computeAction(); r.accion=document.getElementById('bAct').textContent; r.cartelACumbre=Math.round(Math.hypot(pl.b[0]+508,pl.b[1]+1473)); return r; })()
+}}
+shot: s7_winder
+# rutas: la hoja (sin pestaña de saltos) y la ruta al Winder a pie
+{{
+(()=>{ const v=__vg; v.hrSheet(); const t=[...document.querySelectorAll('#hrBody [data-hrt]')].map(b=>b.textContent), txt=document.getElementById('hrBody').innerText; document.getElementById('hrSheet').hidden=true;
+  return {pestanas:t.join(' | '), rutas:['Del colegio al Winder','Del Winder a Arant Haw','Al castillo de Castlehaw','Por el Rawthey hasta Millthrop','Al Sedbergh Golf Club'].filter(n=>txt.includes(n)).length}; })()
+}}
+# la Wilson Run: la hoja, la salida delante de Lupton House y la subida al Winder entera
+{{
+(async()=>{ const v=__vg, EP=v.EP; v.sxSheet(); const tabs=[...document.querySelectorAll('#sxBody [data-sxt]')].map(b=>b.textContent).join(' | '), txt=document.getElementById('sxBody').innerText;
+  document.getElementById('sxSheet').hidden=true; v.sxGoTo('epic'); await __sl(800); v.tick(5,1/30); v.computeAction();
+  return {pestanas:tabs, intro:txt.includes('Bernard Wilson'), recorridos:txt.includes('The Wilson Run')&&txt.includes('Entrenamiento: subida al Winder'), accion:document.getElementById('bAct').textContent, salidaLupton:Math.round(Math.hypot(v.P.x+86,v.P.z+291))}; })()
+}}
+{{
+(async()=>{ const v=__vg, EP=v.EP; EP.k='winder'; EP.nb=3; v.sxStart('winder',{}); await __sl(700); v.tick(2,1/30); const r={cuenta:EP.ph, rivales:EP.bots.length};
+  __until(()=>EP.ph==='run',200); const R=EP.route, P=v.P; let s=0; __until(()=>{ s+=6.0/30; const a=v.epAt(R,s+3); P.x=a[0]; P.z=a[1]; P.vx=Math.cos(a[2])*6; P.vz=Math.sin(a[2])*6; return EP.ph==='end'; },20000);
+  r.tiempo=Math.round(EP.fin); r.medalla=EP.last&&EP.last.med; r.record=!!EP.rec.winder; await __sl(3000); v.tick(2,1/30); r.hoja=!document.getElementById('sxSheet').hidden&&document.getElementById('sxBody').innerText.includes('Tu última carrera');
+  document.getElementById('sxSheet').hidden=true; return r; })()
+}}
+# textos: guía, glosario, mapa con el botón de viajar y la leyenda
+{{
+(()=>{ const v=__vg; const r={}; v.showMap(); const lg=document.getElementById('mapOv').innerText; r.mapa=document.querySelector('#mapHead h2').textContent; r.botonMapa=document.getElementById('mapTrip').textContent;
+  r.leyenda=lg.includes('Wilson Run: el recorrido'); v.hideMap&&v.hideMap(); document.getElementById('mapOv').hidden=true; v.S.overlay=false;
+  v.openModal('guia'); const g=document.getElementById('modal').innerText; r.guia=g.includes('Viajar entre zonas')&&g.includes('Wilson Run'); v.openModal('glosario'); const gl=document.getElementById('modal').innerText; r.glosario=gl.includes('Vuelo rápido')&&gl.includes('Howgill Fells')&&gl.includes('Motte y bailey'); v.closeModal();
+  r.intro=document.querySelector('#intro .lbl').textContent; return r; })()
+}}
+# la vuelta a Casterton con «Saltar»: blanco al momento, recarga, llegada y «Saltar» otra vez (aterriza ya)
+{{
+(async()=>{ const v=__vg; v.setMode('walk'); v.znGo('casterton'); await __sl(900); v.tick(3,1/30); const r={rotulo:document.getElementById('znTo').textContent}; v.tick(30,1/30); v.znSkip(); r.guardada=localStorage.getItem('vg_zone_casterton'); return r; })()
+}}
+waitload: 2
+{{
+(async()=>{ const v=__vg; v.setPaused(true); const r={zona:v.zone(), llegando:!!v.ZN.arr}; v.tick(10,1/30); v.znSkip(); await new Promise(z=>setTimeout(z,900)); v.tick(3,1/30); r.modo=v.S.mode; r.aviso=document.getElementById('toast').textContent; r.titulo=document.getElementById('stTitle').textContent; return r; })()
+}}

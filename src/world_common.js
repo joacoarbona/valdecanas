@@ -6,7 +6,11 @@ function enData(s){ if(typeof VG_EN==='undefined'||!VG_EN||!s||typeof s!=='strin
 /* Relieve: IGN MDT (CC BY 4.0). Foto: IGN PNOA (CC BY 4.0). Edificios: Catastro. Caminos y campos: OpenStreetMap (ODbL).
    The world module after this one defines WP (texts, places and hooks of that world). */
 const VG_CFG0=window.VG_CFG||{};
-const DATA_BASE=VG_CFG0.data||'data/';
+// S7: a world with zones (Casterton: casterton, sedbergh) loads one zone at a time; the first is the world itself (data/), the others live in data/<zone>/.
+// The zone comes from ?zona= or from vg_zone (set before the page reloads at the end of a quick flight between zones).
+const VG_ZONES=VG_CFG0.zones||null;
+const VG_ZONE=(()=>{ if(!VG_ZONES) return ''; let z=''; try{ z=new URLSearchParams(location.search).get('zona')||localStorage.getItem('vg_zone_'+VG_ZONES[0])||''; }catch(e){} return VG_ZONES.includes(z)?z:VG_ZONES[0]; })();
+const DATA_BASE=(VG_CFG0.data||'data/')+(VG_ZONE&&VG_ZONE!==VG_ZONES[0]?VG_ZONE+'/':'');
 // on the artifact host the binary grids travel as base64 text (.txt), because it only serves web file types; joaco.org serves them raw
 const B64=VG_CFG0.b64!==false;
 function b64ToBuf(s){ const bin=atob(s.replace(/\s+/g,'')); const n=bin.length, u=new Uint8Array(n); for(let i=0;i<n;i++) u[i]=bin.charCodeAt(i); return u.buffer; }

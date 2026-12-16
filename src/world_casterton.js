@@ -15,7 +15,7 @@ const WP={
   coreSat:0.92, grassSat:1.0,   // the drawn ground is already as green as the satellite saw it
   bstyle:'lune', walls:true, extraJSON:['walls.json'], kick:true,
   // S2: the school's main building (osm92) has its rooms inside; its door is on the side of the car park
-  school:{id:'osm92', n:'Casterton, Sedbergh Prep', ref:[-85,77]}, cuentas:{}, carParks:true, pwa:{url:'https://joaco.org/sedberghprep/',n:'Casterton',mb:23,feat:'golf (partida con hándicap, prácticas, footgolf y rugbygolf), el colegio y la Grange por dentro, caballos, saltos y rutas, el dron, volar, karts, bicis, uniformes, cuentas, monedas y trofeos'}, ukCars:true, rhd:true,
+  school:{id:'osm92', n:'Casterton, Sedbergh Prep', ref:[-85,77]}, cuentas:{}, carParks:true, pwa:{url:'https://joaco.org/sedberghprep/',n:'Casterton',mb:45,feat:'golf (partida con hándicap, prácticas, footgolf y rugbygolf), el colegio y la Grange por dentro, caballos, saltos y rutas, el dron, volar, karts, bicis, uniformes, deportes, Sedbergh y la Wilson Run, cuentas, monedas y trofeos'}, ukCars:true, rhd:true,
   // S3: walls and gates, the riding centre (searched near arena), the routes of course.json and the places with a board
   dataEn:{exact:{'Campo de prácticas':'Driving range','Prácticas':'Range',
     'Metros desde barras amarillas, de la tarjeta del club (en yardas, pasadas a metros). Los 9 hoyos se juegan dos veces.':'Metres from the yellow tees, from the club scorecard (in yards, turned into metres). The 9 holes are played twice.',
@@ -24,8 +24,11 @@ const WP={
     'Campo de prácticas: tiras bolas desde la alfombrilla; cada golpe vuelve a empezar desde ella.':'Driving range: you hit balls from the mat; each shot starts again from it.',
     "Del colegio al Devil's Bridge":"From the school to the Devil's Bridge","Kirkby Lonsdale y Ruskin's View":"Kirkby Lonsdale and Ruskin's View",
     'Holy Trinity y Casterton Grange':'Holy Trinity and Casterton Grange','Por el valle hasta Barbon':'Along the valley to Barbon','Al círculo de piedras':'To the stone circle',
-    'The Epic (7 millas)':'The Epic (7 miles)','The Mini Epic (2 millas)':'The Mini Epic (2 miles)','Campo del colegio':'School field'},
-    re:[['^Segunda vuelta al hoyo (\\d+): mismas calles, green y bandera\\.$','Back nine: hole $1 again, same fairway, green and flag.']]},
+    'The Epic (7 millas)':'The Epic (7 miles)','The Mini Epic (2 millas)':'The Mini Epic (2 miles)','Campo del colegio':'School field',
+    'Entrenamiento: subida al Winder':'Training: the climb of Winder','Del colegio al Winder':'From the school to Winder','Del Winder a Arant Haw':'From Winder to Arant Haw',
+    'Al castillo de Castlehaw':'To Castlehaw castle','Por el Rawthey hasta Millthrop':'Along the Rawthey to Millthrop','Al Sedbergh Golf Club':'To Sedbergh Golf Club',
+    'Metros medidos sobre el plano de OpenStreetMap; el par que falta en el plano, por la longitud del hoyo y el par total del club.':'Metres measured on the OpenStreetMap plan; the pars missing from the plan, from the length of the hole and the club\'s total par.'},
+    re:[['^Segunda vuelta al hoyo (\\d+): mismas calles, green y bandera\\.$','Back nine: hole $1 again, same fairway, green and flag.'],['^Mismo green y bandera que el hoyo (\\d+), desde otro tee\\.$','Same green and flag as hole $1, from another tee.'],['^Río (.+)$','River $1']]},
   uniform:{}, team:{}, s6:{},
   topdorm:{"it":200000,"s":"pGFTdkqi1U5sxaDxzdb5AQ==","i":"m+LVgIVuOh5mv4Hw","c":"1NcL1PZf8rhgyjUyrv19NIG6h93l9nv62NtGhBimq3zt3Mu4ZRm9nb9Y/bXmW//OmW1ZsomoA3BT9qSY6g4ycvQJ8rhHCGoqCIHnoz41osDEoEIapgniFNYwOgC9by6CxUQrMulSAjs8/9O0/NeFRhKiNa6MHOSMKOSU5LEDDKVUJorzQkOMoOGYceD1QcJGmp4o21I02JbBjYALZZX7H5n2ELXM1gil4ouC5ZXB2xDuNNUcLJWgYZtMC9zxJaLOrH07AB3zEj8fgKVb+S9JrBh0cZxai+6pz8L/CuFfi7JALBYE3BNgp/xLe3HXSxq7xwLCdoxMXgNITN+aj4dhOn9Rk7ReL5tuac2e4pbAJc42yw2KVPPUTVXC27zSPDpIv4wup2Er9xjeIyEVj77RFe9cULWNqEJevWlIUQ5ST9xoy1PXQcocmEn8puTYWb0iwY7+CM8qi9Lqx/tdFVkkiuCYd1HFS/FStLC9DEGbAGF6Wr8GXHkWG6BKAQk9C8BMG5dJbS86z1DpA+xKTviJChaBpXHqgKRkwbYHcxN3+V+z+WZ9dxLDcVDDr5vI3GrUD3c5cDaOBRFP7Og+feNo6KOysNwdcEYuKEr30znrAJGwcyIQoLcqLsonTBKlbbPcygx6r/MzGWgsO5Yc857OVkY+uRDbHsxm168jfM/RMWYNa63Rp+gh58syOYJosJmX1kG9w7K7NYdGeI07CG7WvBz8Hrx43U4ofiZlfSImYun6vNkNZZzY+JIjF+bIFenhOLOrO2LtAdxs4LjmGSf+0URBe/MLTZ13Dh7LPZiG6wkoNf8FEwgWKS6ESHkMQGnkg0K+3rP6YLOrtuQfJHBerRZmU8tkLQ6EiPd3qZv6YXY="},
   campo:{arena:[180,-120], grange:{id:'osm259', ref:[-268,-398]}, places:[
@@ -122,3 +125,77 @@ const WP={
       const J=W.X&&W.X['walls.json']; if(J&&J.w){ const w=J.w.find(w=>w[0]===0&&w[2].length>=8&&Math.hypot(w[2][0]/4-W.SCHOOL[0],w[2][1]/4-W.SCHOOL[1])>700); if(w){ const x=w[2][0]/4, z=w[2][1]/4; add(x,T(x,z)+w[1]/10+0.9,z,'Encima de un muro de piedra seca, en los prados'); } } }
   }
 };
+
+/* ================= S7 · Sedbergh, the other zone of this world: Sedbergh School, the town and the Howgill Fells =================
+   Loaded instead of Casterton when VG_ZONE is 'sedbergh' (data in data/sedbergh/; the quick flight between them is g3zn.js).
+   Game frame: x = east, z = south, metres from British National Grid 365900 E, 491800 N (by Sedbergh School). */
+if(VG_ZONE==='sedbergh'){
+  Object.assign(WP,{zone:'sedbergh', zoneTitle:'Sedbergh', lat:54.3206, lon:-2.5257, center:[-250,-400], centerY:220, orbitR:2500, droneR:750,
+    ranges:[{n:'Howgill Fells (al norte)',z:[-9000,-2600],x:[-4000,5000]},{n:'Baugh Fell (al este)',x:[4200,12000],z:[-4000,3000]},{n:'Whernside y los Yorkshire Dales (al sureste)',x:[3000,20000],z:[5000,22000]},{n:'Fells del Lake District (al oeste)',x:[-40000,-14000],z:[-20000,15000]}],
+    // the wild fell ponies of the Howgills, on the slopes of Winder
+    horses:[[-640,-1050,3]], wildlife:{rabbits:14,deer:2},
+    pwa:Object.assign({},WP.pwa),
+    s6:{runTitle:'Wilson Run',
+      runIntro:'<b>The Wilson Run</b> (o «The Ten») es la carrera de 10 millas por los fells de Sedbergh School, que se corre cada marzo desde 1881 y lleva el nombre de Bernard Wilson, el profesor que la inventó. Sale delante de Lupton House, sube hacia el este por los Howgills hasta Thursgill y Cautley, vuelve por Danny Bridge y la carretera de Garsdale, y acaba en la esquina de la biblioteca, frente a la placa de los récords. En el juego va por los caminos del plano, así que sale algo más larga (unos 18 km). La subida al Winder es el entrenamiento: del colegio a la cumbre y vuelta.',
+      guide:'<li><b>Wilson Run</b> (Sedbergh; botón <b>Más deportes</b> del inicio o del menú, o el botón de acción en la salida, delante de Lupton House): la carrera de 10 millas de Sedbergh School por los Howgill Fells y la subida al Winder de entrenamiento, a pie con resistencia, agua cada milla, corredores de las casas, tu fantasma y medallas; también con la sala.</li>',
+      how:'<h3>Cómo se juega</h3><ul><li><b>Correr</b>: a pie, con el joystick y <b>Esprint</b>. Sigue la línea amarilla; la barra de arriba es tu <b>resistencia</b>: esprintar y subir la gastan, trotar en llano o cuesta abajo la recupera y en cada control de agua recuperas mucho.</li><li><b>Medallas</b>: oro, plata y bronce por tiempo, contra lo que haría un corredor muy bueno en esas cuestas.</li><li><b>Casas</b>: cada carrera da puntos a la casa de cada corredor (8 al primero, 6, 5, 4, 3, 2 y 1).</li></ul><h3>Cómo se lee la pantalla</h3><ul><li><b>Arriba</b>: la carrera, el tiempo, tu puesto y los kilómetros que faltan; la barra es la resistencia.</li><li><b>Mapa</b>: la línea amarilla es el recorrido, los puntos azules el agua y los de colores, los corredores con el color de su casa.</li></ul>'},
+    campo:{arena:false, places:[
+      {id:'winder',n:'Winder',p:[-508,-1473],sub:'Cumbre de 473 m · el monte de Sedbergh',d:'El fell que se ve desde todo el pueblo, con su vértice geodésico (trig point) en la cumbre. Desde arriba se ve Sedbergh, el valle del Rawthey, Dentdale y, en días claros, la bahía de Morecambe. Por sus laderas pastan los ponis de fell de los Howgills.'},
+      {id:'arant',n:'Arant Haw',p:[307,-2829],sub:'Cumbre de 605 m · Howgill Fells',d:'La cumbre siguiente al Winder por la loma, con un mojón de piedras. Los Howgill Fells son montes redondos de hierba, casi sin muros ni árboles, entre los valles del Lune y del Rawthey.'},
+      {id:'crook',n:'Crook',p:[559,-1750],sub:'Cumbre de 460 m',d:'Un hombro de la loma entre el Winder y Arant Haw, sobre Settlebeck Gill, el arroyo que baja al pueblo.'},
+      {id:'castlehaw',n:'Castlehaw',p:[322,-499],sub:'Castillo de motte y bailey',d:'El montículo de un castillo normando de madera, de motte y bailey (montículo con un patio cercado), de hacia el siglo XI o XII. Hoy queda la tierra, con vistas sobre el pueblo.'},
+      {id:'chapel',n:'Sedbergh School Chapel',p:[-101,29],sub:'Capilla del colegio',d:'La capilla de Sedbergh School, de piedra y de finales del siglo XIX. El colegio lo fundó Roger Lupton en 1525.'},
+      {id:'standrew',n:"St Andrew's",p:[-177,-277],sub:'Iglesia de Sedbergh',d:'La iglesia del pueblo, de piedra, con partes de la Edad Media. Está en el centro, junto a la calle principal.'},
+      {id:'placa',n:'Placa de la Wilson Run',p:[-170,-316],sub:'Los récords de la carrera',d:'En el muro, frente a la meta de la Wilson Run, una placa con los récords del recorrido. Los de verdad: 1 h 07 min 05 s (2022) y 1 h 24 min 07 s (2010).'},
+      {id:'millthrop',n:'Millthrop Bridge',p:[239,425],sub:'Puente sobre el río Rawthey',d:'El puente de piedra del camino de Dent sobre el Rawthey, junto al molino de Millthrop. El Rawthey baja de Baugh Fell y se junta con el Lune al oeste del pueblo.'}]},
+    fly:{ceilAbove:'ground', zones:W=>[{n:'Colegio',p:[-430,0],r:140,c:['heli','car','drone']},{n:'Club de golf',p:[-1335,960],r:160,c:['heli','car','drone']}]},
+    mapCol:WP.mapCol, legend:[['water','Agua: los ríos Rawthey, Dee y Clough, arroyos y estanques']].concat(WP.legend.slice(1)),
+    about:{t:'Sedbergh',h:({BLD,W})=>`
+    <p>Sedbergh es un pueblo pequeño de Cumbria, al pie de los Howgill Fells, donde se juntan los ríos Rawthey, Dee y Clough antes de llegar al Lune. Es el «pueblo de los libros» de Inglaterra, con varias librerías, y está a unos 12 km al norte de Casterton.</p>
+    <h3>Qué hay</h3>
+    <ul><li><b>Sedbergh School</b>, por fuera: el colegio que fundó Roger Lupton en 1525, con su capilla, sus casas de piedra y sus campos de deporte. Sin dormitorios por dentro ni escudos.</li>
+    <li><b>Los Howgill Fells</b>: el Winder (473 m) sobre el pueblo, Crook y Arant Haw (605 m), con carteles en las cumbres y los ponis de fell en las laderas.</li>
+    <li><b>La Wilson Run</b>: la carrera de 10 millas del colegio por los fells, y la subida al Winder de entrenamiento (botón Más deportes).</li>
+    <li><b>Sedbergh Golf Club</b>: sus 18 hoyos tal como están en el plano, con el par y el hándicap del club.</li>
+    <li><b>Rutas</b> a pie, a caballo o en bici: al Winder, a Arant Haw, al castillo de Castlehaw, al puente de Millthrop y al club de golf; muros de piedra seca, setos y cancelas.</li>
+    <li><b>Volar</b>: helicópteros, coches voladores y drones en el colegio y en el club de golf, y el vuelo rápido de vuelta a Casterton.</li></ul>
+    <h3>Qué sale de datos reales</h3>
+    <ul><li><b>Relieve:</b> el LIDAR de la Environment Agency, con 1 m de detalle (aquí, cada 4 m).</li><li><b>Casas:</b> ${BLD.length.toLocaleString('es-ES')} edificios de OpenStreetMap y del Ordnance Survey, con la altura del LIDAR.</li><li><b>Árboles:</b> ${W.TREES.length.toLocaleString('es-ES')} copas del LIDAR.</li><li><b>Suelo:</b> dibujado con el color del satélite Sentinel-2 y el relieve del LIDAR.</li></ul>
+    <p class="src">Datos: relieve y LIDAR © Environment Agency (Open Government Licence) · región: Copernicus GLO-30 · color: Copernicus Sentinel-2 · casas, caminos y campo de golf © colaboradores de OpenStreetMap (ODbL) y OS OpenMap Local (OGL).</p>`},
+    afterLoad(W){
+      const PO=(W.course.pois||[]); const find=(re,k)=>PO.find(p=>re.test(p.n)&&(!k||p.k.startsWith(k)));
+      const school=find(/^Sedbergh School$/i,'school')||{p:[-400,-50]}; const golf=find(/Sedbergh Golf/i,'golf');
+      W.SCHOOL=school.p; W.GOLFC=golf?golf.p:[-1335,960];
+      const L=(n,x,z,dy)=>({n,p:[x,W.terrain(x,z)+(dy||14),z]});
+      W.POIS=[L('Sedbergh School',school.p[0],school.p[1],22),L('Sedbergh',-168,-330,26)]; if(golf) W.POIS.push(L('Sedbergh Golf Club',golf.p[0],golf.p[1],14));
+      for(const [re,lab,dy] of [[/^Winder$/,'Winder (473 m)',12],[/^Arant Haw$/,'Arant Haw (605 m)',12],[/^Crook$/,'Crook',10],[/Castlehaw \(Motte/,'Castlehaw (castillo)',10],[/^Millthrop Bridge$/,'Millthrop Bridge',8],[/Sedbergh School Chapel/,'Capilla del colegio',22],[/^Saint Andrew/,'Iglesia de St Andrew',22],[/^Straight Bridge$/,'Straight Bridge',8]]){ const p=find(re); if(p) W.POIS.push(L(lab,p.p[0],p.p[1],dy)); }
+      { const r=PO.find(p=>p.k==='river'&&/Rawthey/i.test(p.n)); if(r) W.POIS.push(L('Río Rawthey',r.p[0],r.p[1],8)); }
+    },
+    buggySpots({rows,atTee,W}){ rows(W.SCHOOL[0]+40,W.SCHOOL[1]+30,3); rows(W.GOLFC[0]+20,W.GOLFC[1]+20,3); for(const C of W.COURSES) for(const n of [1,4,7]) if(C.holes[n-1]!==undefined) atTee(C.holes[n-1]); },
+    goldSpots({add,T,W,BLD,insideGoldSpot,spots}){
+      const PO=(W.course.pois||[]); const at=(re,txt,dy)=>{ const p=PO.find(q=>re.test(q.n)); if(p) add(p.p[0],T(p.p[0],p.p[1])+(dy||1.0),p.p[1],txt); return p; };
+      { let best=null; for(const b of BLD){ if(b.kd!=='school'||!b.walkY) continue; if(!best||b.area>best.area) best=b; } if(best) add(best.c[0],(best.roofTop||best.walkY)+0.9,best.c[1],'En lo más alto del edificio grande del colegio: llega planeando'); }
+      at(/^Winder$/,'En la cumbre del Winder, junto al vértice geodésico'); at(/^Arant Haw$/,'En la cumbre de Arant Haw, la más alta de este mapa'); at(/^Crook$/,'En Crook, sobre Settlebeck Gill');
+      at(/Castlehaw \(Motte/,'En lo alto del montículo del castillo de Castlehaw'); at(/^Millthrop Bridge$/,'En el puente de Millthrop, sobre el Rawthey'); at(/^Saint Andrew/,'Junto a la iglesia de St Andrew');
+      at(/^Sedbergh$/,'En el centro del pueblo de Sedbergh'); at(/^Straight Bridge$/,'En Straight Bridge, sobre el Rawthey');
+      if(W.HOLES.length){ const H=W.HOLES[W.HOLES.length-1]; add(H.gx,T(H.gx,H.gz)+1.0,H.gz,'En el último green del Sedbergh Golf Club'); }
+      { const r=W.PONDS.filter(p=>/Rawthey/.test(p.name))[0]; if(r) add(r.c[0],r.level+0.6,r.c[1],'Flotando en el río Rawthey: hay que nadar'); }
+      { const q=insideGoldSpot([W.SCHOOL[0]+200,W.SCHOOL[1]-200]); if(q){ add(q.x,q.y,q.z,'En el salón de una casa del pueblo: busca el haz dorado que sale del tejado y entra'); if(spots.length) spots[spots.length-1].vb=q.b; } }
+    },
+    introWire(){ const q=(s)=>document.querySelector(s); const set=(s,t)=>{ const e=q(s); if(e) e.textContent=t; };
+      set('#intro .lbl','Sedbergh · Howgill Fells · Cumbria'); set('#intro p','Sedbergh School, el pueblo y los Howgill Fells, 12 km al norte de Casterton, con su relieve, sus muros de piedra seca, sus casas y sus árboles de datos reales. Sube al Winder, corre la Wilson Run, juega el Sedbergh Golf Club o vuelve volando a Casterton.');
+      set('#btnPlay b','Explorar Sedbergh'); set('#btnPlay span','Salta de la avioneta sobre Sedbergh y recórrelo a pie, en buggy o a caballo'); set('#stTitle','Sedbergh'); set('#mapHead h2','Mapa de Sedbergh');
+      const ms=q('#mSports span'); if(ms) ms.textContent='La Wilson Run por los Howgill Fells, la subida al Winder y el torneo entre casas, contra la máquina o con tus amigos'; }
+  });
+  Object.assign(WP.T,{
+    loadData:'Descargando los datos de Sedbergh…', loadRegion:'Los Howgill Fells, Dentdale y el valle del Lune…',
+    landed:['¡En Sedbergh!','Sube al Winder, corre por los Howgills o baja al río Rawthey'], walking:'Paseando por Sedbergh', notJumped:'aún no ha saltado sobre Sedbergh',
+    place:'Sedbergh', where:'en Sedbergh', mapTitle:'Mapa de Sedbergh', invite:'Sedbergh y los Howgill Fells', samePlace:'Sedbergh', onGround:'En Sedbergh',
+    sounds:'ovejas y pájaros de día, búhos de noche y el río Rawthey cuando estás cerca', exploreMode:'Explorar Sedbergh',
+    guideIntro:'Es Sedbergh, en Cumbria (norte de Inglaterra): Sedbergh School, el pueblo, el Sedbergh Golf Club y los Howgill Fells, a unos 12 km al norte de Casterton. Se llega y se vuelve con el vuelo rápido en helicóptero.',
+    glossary:WP.T.glossary+'<dt>Howgill Fells</dt><dd>Montes redondos de hierba al norte de Sedbergh, entre los valles del Lune y del Rawthey, casi sin muros ni árboles.</dd><dt>Wilson Run</dt><dd>La carrera de 10 millas por los fells de Sedbergh School, desde 1881; también «The Ten».</dd><dt>Vértice geodésico</dt><dd>El pilar de hormigón de la cumbre del Winder (trig point), con el que se medía el mapa de Gran Bretaña.</dd><dt>Motte y bailey</dt><dd>Castillo normando de madera sobre un montículo de tierra (motte) con un patio cercado (bailey).</dd><dt>Poni de fell</dt><dd>Los ponis medio salvajes que pastan en los Howgills.</dd>',
+    cardNote:'Los 18 hoyos del Sedbergh Golf Club con el par y el hándicap del plano.', poster:'Sedbergh · Howgill Fells', horsesWhere:'en la ladera del Winder (los ponis de fell de los Howgills)'
+  });
+  delete WP.kick; delete WP.school; delete WP.team;
+  try{ const set=()=>{ const l=document.querySelector('#loading .lbl'); if(l) l.textContent='Sedbergh · Howgill Fells · Cumbria'; }; set(); document.addEventListener('DOMContentLoaded',set); }catch(e){}
+}

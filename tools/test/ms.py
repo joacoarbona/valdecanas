@@ -25,7 +25,9 @@ with sync_playwright() as p:
     pg.route('https://local/', lambda r: r.fulfill(body=page_html, content_type='text/html'))
     pg.add_init_script("try{localStorage.setItem('vg_q','med');localStorage.setItem('vg_snd','0')}catch(e){}")
     pg.add_init_script('window.__TDPW='+json.dumps(os.environ.get('TD_PW','')))
-    pg.add_init_script("try{localStorage.setItem('vg_lang','"+os.environ.get('VG_LANG','es')+"')}catch(e){}")  # tests run in Spanish unless VG_LANG=en  # topdorm password: never in the repo
+    pg.add_init_script("try{localStorage.setItem('vg_lang','"+os.environ.get('VG_LANG','es')+"')}catch(e){}")
+    if os.environ.get('VG_ZONE'):   # S7: the zone of the first load (a trip later reloads the page with the other one)
+        pg.add_init_script("try{if(!sessionStorage.getItem('__zi')){sessionStorage.setItem('__zi','1');localStorage.removeItem('vg_trip');localStorage.setItem('vg_zone_casterton','"+os.environ['VG_ZONE']+"')}}catch(e){}")  # tests run in Spanish unless VG_LANG=en  # topdorm password: never in the repo
     pg.goto('https://local/'); t0=time.time(); pg.wait_for_selector('#loading', state='hidden', timeout=300000)
     print('load s', round(time.time()-t0,1)); pg.evaluate("__vg.setRender(false)")
     for st in steps:
@@ -37,6 +39,8 @@ with sync_playwright() as p:
                 r=pg.evaluate(a)
                 if r is not None: print('js>', json.dumps(r, ensure_ascii=False)[:1500])
             elif k=='tick': pg.evaluate("__vg.tick(%d,1/30)"%int(a))
+            elif k=='waitload':     # the page reloaded itself (S7, the end of a trip): wait for the new zone to load
+                time.sleep(float(a or 1.5)); pg.wait_for_function("window.__vg&&document.getElementById('loading')&&document.getElementById('loading').hidden", timeout=300000); pg.evaluate("__vg.setRender(false)"); print('reloaded')
             elif k=='shot':
                 pg.evaluate("(()=>{ const v=__vg; if(v.snapExpo) v.snapExpo(); v.ppRender(1/30); return 1; })()")
                 pg.screenshot(path=os.path.join(OUTDIR,a+'.png'), timeout=180000); print('shot', a)

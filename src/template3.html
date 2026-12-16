@@ -598,6 +598,16 @@ body.race #mtX2{top:calc(62px + var(--st))}
 @media (max-width:640px){ #mtX2{left:calc(8px + var(--sl));transform:none;top:calc(104px + var(--st))} .mtstats{grid-template-columns:repeat(2,1fr)} }
 @media (max-height:520px){ .mtq{font-size:34px;margin:2px 0} .mtk{height:44px;font-size:21px} .mtpad{gap:6px} #mtCard h2{font-size:20px} #mtCard{padding:10px 12px} }
 @media (max-height:820px) and (min-width:600px){ #mtCard{width:min(780px,calc(100vw - 16px))} #mtCardB.q{display:grid;grid-template-columns:1fr minmax(230px,300px);column-gap:16px;align-items:start} #mtCardB.q>*{grid-column:1} #mtCardB.q>.mtpad{grid-column:2;grid-row:1 / span 9;margin:4px 0 0;max-width:none} #mtCardB.q>.mtfoot{grid-column:2} }
+
+/* S7 · the quick flight between zones */
+#znFade{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#f1f5f9 55%,#dde6ee 100%);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:none}
+#znFade div{display:flex;flex-direction:column;align-items:center;gap:6px;color:#1d3a2a}
+#znFade span{font-size:42px}#znFade b{font-size:28px;letter-spacing:.5px}
+#znHud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:61;min-width:260px;max-width:min(92vw,440px);padding:10px 14px;background:rgba(255,255,255,.94);color:#16231b;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#znHud .znr{display:flex;align-items:center;justify-content:space-between;gap:12px}#znHud b{font-size:17px}
+#znSub{font-size:13px;color:#4a5a50;margin-top:3px}
+#znHud .znbar{height:6px;background:#e3e9e5;border-radius:3px;margin-top:8px;overflow:hidden}#znHud .znbar i{display:block;height:100%;width:0;background:#2f6b3a;border-radius:3px}
+body.zntrip #btns,body.zntrip #stick,body.zntrip #stickHint,body.zntrip #status,body.zntrip #bBig,body.zntrip #altBox,body.zntrip #tip{visibility:hidden}
 </style>
 
 <canvas id="c" aria-label="{{CANVAS}}"></canvas>
@@ -612,6 +622,8 @@ body.race #mtX2{top:calc(62px + var(--st))}
 <div id="labels"></div>
 <div id="ofBar" class="panel" hidden role="status"><b>Versión nueva del juego lista</b><button class="btn small primary" id="ofBarUp">Actualizar</button><button class="btn small" id="ofBarLater">Luego</button></div>
 <div id="fade"></div>
+<div id="znFade" hidden><div><span>✈️</span><b id="znFadeT">Sedbergh</b></div></div>
+<div id="znHud" class="panel" hidden role="status"><div class="znr"><b id="znTo">Volando</b><button class="btn small" id="znSkip">Saltar</button></div><div id="znSub"></div><div class="znbar"><i id="znBar"></i></div></div>
 
 <div id="intro" hidden><div class="card panel">
   <div class="lbl">{{INTRO_LBL}}</div>
@@ -635,6 +647,7 @@ body.race #mtX2{top:calc(62px + var(--st))}
     <button class="mode" id="mCampo" hidden><i aria-hidden="true">🐴</i><b>Caballos, rutas y lugares</b><span>Pista de saltos del centro ecuestre, rutas reales a caballo, a pie o en bici, el Devil's Bridge, Kirkby Lonsdale y Ruskin's View</span></button>
     <button class="mode" id="mDorm" hidden><i aria-hidden="true">👔</i><b>Uniforme y topdorm</b><span>El uniforme de Sedbergh (diario, abrigo, hockey o rugby) y la sala privada topdorm, con contraseña</span></button>
     <button class="mode" id="mTeam" hidden><i aria-hidden="true">🏉</i><b>Deportes de equipo</b><span>Fútbol, hockey, rugby y netball en los campos de verdad del valle, de 5 o de 7 por equipo, contra la máquina o con tus amigos</span></button>
+    <button class="mode" id="mTrip" hidden><i aria-hidden="true">✈️</i><b>Viajar</b><span>Vuelo rápido en helicóptero a la otra zona</span></button>
     <button class="mode" id="mSports" hidden><i aria-hidden="true">🏏</i><b>Más deportes</b><span>Críquet, atletismo, natación, The Epic por los montes y el torneo entre casas, contra la máquina o con tus amigos</span></button>
     <button class="mode" id="mKick" hidden><i aria-hidden="true">⚽</i><b>Footgolf y más</b><span>Footgolf y rugbygolf en los 9 hoyos del club, y el campo de prácticas con banderas cada 50 m</span></button>
     <button class="mode" id="mFly" hidden><i aria-hidden="true">🚁</i><b>Volar</b><span>Coches voladores y helicópteros: despega del helipuerto, aterriza donde quieras y pasa los aros del cielo</span></button>
@@ -780,7 +793,7 @@ body.race #mtX2{top:calc(62px + var(--st))}
 </div>
 
 <div id="mapOv" hidden>
-  <div id="mapHead"><h2>{{MAPTITLE}}</h2><div class="seg" role="group" aria-label="Capa del mapa"><button id="lyFoto">Foto aérea</button><button id="lyPlano">Plano</button></div><button class="btn small" id="mapClear">Quitar marca</button><button class="btn small" id="mapClose">Cerrar</button></div>
+  <div id="mapHead"><h2>{{MAPTITLE}}</h2><div class="seg" role="group" aria-label="Capa del mapa"><button id="lyFoto">Foto aérea</button><button id="lyPlano">Plano</button></div><button class="btn small" id="mapClear">Quitar marca</button><button class="btn small" id="mapTrip" hidden>✈️</button><button class="btn small" id="mapClose">Cerrar</button></div>
   <div id="mapWrap">
     <div id="mapCanvasBox"><canvas id="bigMap" width="1080" height="1008" aria-label="{{MAPTITLE}}. Toca para poner una marca."></canvas></div>
     <div id="mapLegend"></div>

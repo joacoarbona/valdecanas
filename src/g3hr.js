@@ -336,7 +336,7 @@ function hrDo(k,ref){ if(k==='hrClimb') hrClimb(ref); else if(k==='hrRead') hrSh
 /* ---------- build everything (before the trees, so none grow in the arena) ---------- */
 function hrBuild(){ if(!WP.campo) return; hrLoad(); HR.A=[]; hrWallsLoad(); hrGridBuild();
   try{ hrBridges(); }catch(e){ console.warn('puentes',e); }
-  try{ const s=hrArenaFind(); if(s){ HR.ar={cx:s.cx,cz:s.cz,aa:s.aa,wl:s.wl}; hrClearArenaWalls(); HR.A=[]; hrWallsLoad();
+  try{ const s=WP.campo.arena===false?null:hrArenaFind(); if(s){ HR.ar={cx:s.cx,cz:s.cz,aa:s.aa,wl:s.wl}; hrClearArenaWalls(); HR.A=[]; hrWallsLoad();
       const c=[[-36,-24],[36,-24],[36,36],[-36,36]].map(q=>hrArF(HR.ar,q[0],q[1])); TREE_EXCL.push([Math.min(...c.map(q=>q[0])),Math.max(...c.map(q=>q[0])),Math.min(...c.map(q=>q[1])),Math.max(...c.map(q=>q[1]))]);
       W.GRASS_CLEAR=(W.GRASS_CLEAR||[]).concat([[[-33,-21],[33,-21],[33,21],[-33,21]].map(q=>hrArF(HR.ar,q[0],q[1]))]);
       hrArenaBuild(HR.ar); const hp=hrArF(HR.ar,0,24); WP.horses=[[hp[0],hp[1],3]].concat(WP.horses||[]); } }catch(e){ console.warn('picadero',e); HR.ar=null; }
@@ -346,8 +346,8 @@ function hrBuild(){ if(!WP.campo) return; hrLoad(); HR.A=[]; hrWallsLoad(); hrGr
   hrGridBuild(); HR.ok=true; }
 
 /* ---------- the sheet: jumping, routes, places and how it works ---------- */
-function hrSheet(tab,arg){ if(!WP.campo) return; closeModal(); HR.tab=tab||HR.tab||'saltos'; const T=HR.tab, B=$('hrBody');
-  let h='<h2>Caballos, rutas y lugares</h2><div class="tabs">'+[['saltos','🐴 Saltos'],['rutas','🧭 Rutas'],['lugares','📍 Lugares'],['como','❓ Cómo se juega']].map(t=>'<button data-hrt="'+t[0]+'" class="'+(T===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>';
+function hrSheet(tab,arg){ if(!WP.campo) return; closeModal(); HR.tab=tab||HR.tab||'saltos'; if(HR.tab==='saltos'&&!HR.ar) HR.tab='rutas'; const T=HR.tab, B=$('hrBody');
+  let h='<h2>Caballos, rutas y lugares</h2><div class="tabs">'+[['saltos','🐴 Saltos'],['rutas','🧭 Rutas'],['lugares','📍 Lugares'],['como','❓ Cómo se juega']].filter(t=>t[0]!=='saltos'||HR.ar).map(t=>'<button data-hrt="'+t[0]+'" class="'+(T===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>';
   h+=T==='saltos'?hrSjHTML():T==='rutas'?hrRtHTML():T==='lugares'?hrPlHTML(arg):hrHowHTML();
   h+='<div class="row" style="margin-top:12px"><button class="btn small" id="hrClose">Cerrar</button></div>'; B.innerHTML=h; $('hrSheet').hidden=false; $('hrSheet').scrollTop=0;
   B.querySelectorAll('[data-hrt]').forEach(b=>b.onclick=()=>hrSheet(b.dataset.hrt)); $('hrClose').onclick=()=>{ $('hrSheet').hidden=true; };
