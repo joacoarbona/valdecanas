@@ -1,0 +1,44 @@
+{
+ "world": "windermere",
+ "crs": "EPSG:27700",
+ "centre_bng": [
+  340200,
+  497200
+ ],
+ "centre_lonlat": [
+  -2.9218876001654643,
+  54.36678922843789
+ ],
+ "core_bbox_bng": [
+  337200,
+  494200,
+  343200,
+  500200
+ ],
+ "lidar_bbox_bng": [
+  336900,
+  493900,
+  343500,
+  500500
+ ],
+ "wide_bbox_bng": [
+  332200,
+  489200,
+  348200,
+  505200
+ ],
+ "region_bbox_bng": [
+  280200,
+  437200,
+  400200,
+  557200
+ ],
+ "sources": {
+  "lidar": "Environment Agency LIDAR Composite DTM and First Return DSM, 1 m (OGL) (c) Environment Agency copyright and/or database right",
+  "wide": "Environment Agency LIDAR Composite DTM 2 m (OGL); Copernicus GLO-30 DEM where missing",
+  "region": "Copernicus GLO-30 DEM (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+  "colour": "Copernicus Sentinel-2 L2A (modified Copernicus Sentinel data), Earth Search (AWS open data)",
+  "osm": "(c) OpenStreetMap contributors, ODbL",
+  "os": "Contains OS data (c) Crown copyright and database right (OS OpenMap Local, OGL)"
+ }
+}

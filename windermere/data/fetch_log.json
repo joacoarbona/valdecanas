@@ -1,0 +1,778 @@
+{
+ "started": "2026-12-16T14:37:08Z",
+ "steps": [
+  "steps ['lidar', 'os', 'osm', 'region', 'sentinel', 'wide']",
+  "retry 1 https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))",
+  "retry 2 https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))",
+  "overpass fail https://overpass-api.de/api/interpreter failed https://overpass-api.de/api/interpreter: URLError(OSError(101, 'Network is unreachable'))",
+  "overpass fail https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)",
+  "overpass fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)",
+  "retry 1 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Timeout b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\\n<",
+  "osm 106168 elements"
+ ],
+ "osm_tags": {
+  "building=house": 2220,
+  "building=yes": 1789,
+  "barrier=wall": 1177,
+  "highway=service": 1028,
+  "natural=tree": 941,
+  "natural=wood": 754,
+  "highway=footway": 716,
+  "barrier=gate": 699,
+  "natural=bare_rock": 369,
+  "highway=residential": 307,
+  "barrier=fence": 278,
+  "waterway=stream": 277,
+  "highway=track": 229,
+  "highway=give_way": 222,
+  "amenity=bench": 203,
+  "building=static_caravan": 187,
+  "barrier=hedge": 185,
+  "highway=unclassified": 181,
+  "highway=path": 158,
+  "amenity=parking": 147,
+  "natural=tree_row": 118,
+  "landuse=forest": 111,
+  "highway=steps": 101,
+  "building=terrace": 99,
+  "amenity=waste_basket": 89,
+  "highway=bus_stop": 88,
+  "highway=primary": 88,
+  "building=apartments": 86,
+  "landuse=residential": 86,
+  "natural=water": 82,
+  "landuse=grass": 79,
+  "barrier=kissing_gate": 75,
+  "natural=scrub": 75,
+  "building=garage": 75,
+  "landuse=farmland": 62,
+  "highway=trunk": 60,
+  "highway=bridleway": 59,
+  "building=farm_auxiliary": 58,
+  "barrier=stile": 54,
+  "building=garages": 48,
+  "amenity=post_box": 46,
+  "highway=crossing": 44,
+  "landuse=meadow": 44,
+  "golf=tee": 43,
+  "landuse=farmyard": 42,
+  "amenity=cafe": 41,
+  "amenity=restaurant": 36,
+  "amenity=grit_bin": 34,
+  "leisure=pitch": 33,
+  "waterway=flowline": 33,
+  "leisure=garden": 32,
+  "highway=secondary": 31,
+  "building=boathouse": 31,
+  "golf=fairway": 31,
+  "barrier=swing_gate": 28,
+  "golf=cartpath": 28,
+  "natural=peak": 27,
+  "golf=rough": 27,
+  "amenity=pub": 25,
+  "amenity=bicycle_parking": 24,
+  "highway=cycleway": 24,
+  "building=farm": 23,
+  "building=greenhouse": 23,
+  "amenity=vending_machine": 22,
+  "golf=green": 21,
+  "amenity=charging_station": 19,
+  "amenity=fast_food": 18,
+  "amenity=toilets": 18,
+  "golf=pin": 18,
+  "barrier=kerb": 18,
+  "building=school": 18,
+  "natural=heath": 18,
+  "golf=hole": 18,
+  "barrier=cattle_grid": 17,
+  "leisure=picnic_table": 17,
+  "amenity=recycling": 17,
+  "barrier=bollard": 16,
+  "barrier=entrance": 16,
+  "building=retail": 15,
+  "leisure=playground": 15,
+  "building=roof": 15,
+  "building=shed": 15,
+  "natural=wetland": 14,
+  "amenity=parking_space": 14,
+  "natural=cliff": 13,
+  "amenity=shelter": 12,
+  "natural=beach": 12,
+  "highway=turning_circle": 11,
+  "golf=lateral_water_hazard": 11,
+  "amenity=waste_disposal": 10,
+  "amenity=atm": 10,
+  "amenity=social_facility": 10,
+  "barrier=retaining_wall": 10,
+  "building=warehouse": 10,
+  "leisure=park": 10,
+  "building=service": 10,
+  "building=barn": 10,
+  "natural=grassland": 10,
+  "amenity=ferry_terminal": 9,
+  "amenity=ice_cream": 9,
+  "highway=tertiary": 9,
+  "amenity=place_of_worship": 9,
+  "amenity=community_centre": 9,
+  "building=hotel": 9,
+  "highway=passing_place": 8,
+  "highway=street_lamp": 8,
+  "leisure=sports_centre": 8,
+  "building=church": 8,
+  "building=residential": 8,
+  "amenity=telephone": 7,
+  "amenity=boat_rental": 7,
+  "leisure=outdoor_seating": 6,
+  "amenity=school": 6,
+  "building=toilets": 6,
+  "landuse=industrial": 6,
+  "leisure=slipway": 5,
+  "natural=bay": 5,
+  "barrier=lift_gate": 4,
+  "amenity=fountain": 4,
+  "highway=stop": 4,
+  "amenity=parcel_locker": 4,
+  "landuse=retail": 4,
+  "amenity=dentist": 4,
+  "building=commercial": 4,
+  "building=detached": 4,
+  "waterway=ditch": 4,
+  "golf=bunker": 4,
+  "natural=scree": 4,
+  "waterway=waterfall": 3,
+  "natural=cape": 3,
+  "barrier=swing_gate;kissing_gate": 3,
+  "amenity=pharmacy": 3,
+  "leisure=fitness_centre": 3,
+  "amenity=bar": 3,
+  "natural=tree_stump": 3,
+  "leisure=miniature_golf": 3,
+  "highway=pedestrian": 3,
+  "waterway=river": 3,
+  "landuse=cemetery": 3,
+  "building=chapel": 3,
+  "leisure=marina": 3,
+  "amenity=grave_yard": 3,
+  "landuse=allotments": 3,
+  "landuse=railway": 3,
+  "building=pavilion": 3,
+  "building=public": 3,
+  "building=civic": 3,
+  "waterway=dam": 3,
+  "landuse=quarry": 3,
+  "barrier=water_gate": 3,
+  "natural=shrubbery": 3,
+  "highway=mini_roundabout": 2,
+  "amenity=clock": 2,
+  "barrier=motorcycle_barrier": 2,
+  "waterway=debris_screen": 2,
+  "highway=traffic_signals": 2,
+  "amenity=bicycle_rental": 2,
+  "barrier=log": 2,
+  "amenity=post_office": 2,
+  "leisure=golf_course": 2
+ },
+ "osm_named": [
+  [
+   "node",
+   27160066,
+   "Windermere"
+  ],
+  [
+   "node",
+   29541260,
+   "Bowness on Windermere"
+  ],
+  [
+   "node",
+   29541436,
+   "High Wray"
+  ],
+  [
+   "node",
+   29670272,
+   "Winster"
+  ],
+  [
+   "node",
+   434303108,
+   "Balla Wray"
+  ],
+  [
+   "node",
+   434303433,
+   "Three Dubs Crags"
+  ],
+  [
+   "node",
+   434312619,
+   "Lindeth"
+  ],
+  [
+   "node",
+   434315073,
+   "Mislet"
+  ],
+  [
+   "node",
+   434320470,
+   "Grassgarth"
+  ],
+  [
+   "node",
+   434320528,
+   "Heaning"
+  ],
+  [
+   "node",
+   849997460,
+   "High Cunsey"
+  ],
+  [
+   "node",
+   1197012017,
+   "Carlew Crag"
+  ],
+  [
+   "node",
+   1829193182,
+   "Troutbeck Bridge"
+  ],
+  [
+   "node",
+   2318825023,
+   "Mitchelland"
+  ],
+  [
+   "node",
+   4274230667,
+   "Brantfell Farm"
+  ],
+  [
+   "node",
+   4900093313,
+   "Warriner Yeat"
+  ],
+  [
+   "node",
+   4999428514,
+   "High Borrans"
+  ],
+  [
+   "node",
+   5104192729,
+   "Millerground"
+  ],
+  [
+   "node",
+   5114984872,
+   "The Common"
+  ],
+  [
+   "node",
+   5292029275,
+   "Storrs"
+  ],
+  [
+   "node",
+   5324026300,
+   "Near Sawrey"
+  ],
+  [
+   "node",
+   5324026301,
+   "Far Sawrey"
+  ],
+  [
+   "node",
+   6060487853,
+   "Cleabarrow"
+  ],
+  [
+   "node",
+   6064705854,
+   "Low Ibbotsholme"
+  ],
+  [
+   "node",
+   10065846479,
+   "Mitchelland Plantation"
+  ],
+  [
+   "node",
+   10065873457,
+   "Batemanfold Allotment"
+  ],
+  [
+   "node",
+   10065890986,
+   "Stonehills"
+  ],
+  [
+   "node",
+   10065905098,
+   "High Mill"
+  ],
+  [
+   "node",
+   10065917761,
+   "Oakhead"
+  ],
+  [
+   "node",
+   10065943595,
+   "Oak Head"
+  ],
+  [
+   "node",
+   10068090992,
+   "Bryan House Plantation"
+  ],
+  [
+   "node",
+   10068150135,
+   "Thornyfields"
+  ],
+  [
+   "node",
+   10068157970,
+   "Bow Mabble Breast"
+  ],
+  [
+   "node",
+   10068167800,
+   "Shepherd Yeat"
+  ],
+  [
+   "node",
+   10149119909,
+   "High Blind Howe"
+  ],
+  [
+   "node",
+   10149119910,
+   "Low Blind Howe"
+  ],
+  [
+   "node",
+   10149125990,
+   "Crier Of Claife"
+  ],
+  [
+   "node",
+   10149125991,
+   "Round Hill"
+  ],
+  [
+   "node",
+   10149146234,
+   "The Heald"
+  ],
+  [
+   "node",
+   10149146235,
+   "Brown Stone Moss"
+  ],
+  [
+   "node",
+   10154251372,
+   "Sawrey Becks Intake"
+  ],
+  [
+   "node",
+   10154251373,
+   "Moss Eccles Intake"
+  ],
+  [
+   "node",
+   10154251414,
+   "Seavy Mire Moss"
+  ],
+  [
+   "node",
+   10154251415,
+   "Seavy Mire Intake"
+  ],
+  [
+   "node",
+   10154254317,
+   "Ustick Moss Intake"
+  ],
+  [
+   "node",
+   10154268021,
+   "The Scale"
+  ],
+  [
+   "node",
+   10154290770,
+   "Broad Mire Intake"
+  ],
+  [
+   "node",
+   10154301781,
+   "Black Stone Mires"
+  ],
+  [
+   "node",
+   10154301782,
+   "Black Stones Moss"
+  ],
+  [
+   "node",
+   10154301788,
+   "Low Pate Crag"
+  ],
+  [
+   "node",
+   10154301789,
+   "Pate Crag Intake"
+  ],
+  [
+   "node",
+   10154322393,
+   "Highs Intake"
+  ],
+  [
+   "node",
+   10154322394,
+   "Robinson's Intake"
+  ],
+  [
+   "node",
+   10154352033,
+   "Rough Hows Intake"
+  ],
+  [
+   "node",
+   10154352034,
+   "Highs"
+  ],
+  [
+   "node",
+   10154399019,
+   "Rough Hows"
+  ],
+  [
+   "node",
+   10154399063,
+   "Renny Crags"
+  ],
+  [
+   "node",
+   10154399187,
+   "Hodson's Intake"
+  ],
+  [
+   "node",
+   10159058530,
+   "Birkley Moss"
+  ],
+  [
+   "node",
+   10159058531,
+   "Rigg Intake"
+  ],
+  [
+   "node",
+   10159058532,
+   "Rough Earth"
+  ],
+  [
+   "node",
+   10159058541,
+   "Bass Howe"
+  ],
+  [
+   "node",
+   10159071183,
+   "Scale Ivy Intakes"
+  ],
+  [
+   "node",
+   10159109799,
+   "Sawrey Knotts"
+  ],
+  [
+   "node",
+   10159109800,
+   "The Held"
+  ],
+  [
+   "node",
+   10159109801,
+   "Red Brow"
+  ],
+  [
+   "node",
+   10225974939,
+   "High Fairbank"
+  ],
+  [
+   "node",
+   10226055655,
+   "Whasdike"
+  ],
+  [
+   "node",
+   10297969370,
+   "Waterson Intake"
+  ],
+  [
+   "node",
+   10297969371,
+   "Moss Intake"
+  ],
+  [
+   "node",
+   10304139271,
+   "Old Intake"
+  ],
+  [
+   "node",
+   10304139272,
+   "Katy Intake Plantation"
+  ],
+  [
+   "node",
+   10304139273,
+   "Beyondfields Fell"
+  ],
+  [
+   "node",
+   10304139275,
+   "Scab Moss"
+  ],
+  [
+   "node",
+   10304139276,
+   "Long Height"
+  ],
+  [
+   "node",
+   10669127346,
+   "The Common"
+  ],
+  [
+   "way",
+   4879975,
+   "Priory Grange"
+  ],
+  [
+   "way",
+   4879976,
+   "Priory Grange"
+  ],
+  [
+   "way",
+   4879977,
+   "Priory Grange"
+  ],
+  [
+   "way",
+   26315880,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   52490113,
+   "Belle Isle"
+  ],
+  [
+   "way",
+   52490115,
+   "Lady Holme"
+  ],
+  [
+   "way",
+   52490116,
+   "Hen Holme"
+  ],
+  [
+   "way",
+   52490117,
+   "Thompson's Holme"
+  ],
+  [
+   "way",
+   60048101,
+   "Crow Holme"
+  ],
+  [
+   "way",
+   60095812,
+   "Ramp Holme"
+  ],
+  [
+   "way",
+   61690857,
+   "Ling Holme"
+  ],
+  [
+   "way",
+   113496236,
+   "Bowness Pitch & Putt"
+  ],
+  [
+   "way",
+   121559771,
+   "The Lakes School"
+  ],
+  [
+   "way",
+   125953005,
+   "Parklands Country Club"
+  ],
+  [
+   "way",
+   153843468,
+   "Rough Holme"
+  ],
+  [
+   "way",
+   164256287,
+   "Windermere Golf Club"
+  ],
+  [
+   "way",
+   164512325,
+   "MUGA"
+  ],
+  [
+   "way",
+   165638773,
+   "Belle Grange Coppice"
+  ],
+  [
+   "way",
+   165641150,
+   "Belle Grange Crag"
+  ],
+  [
+   "way",
+   166260198,
+   "Snake Holme"
+  ],
+  [
+   "way",
+   166260199,
+   "Fir Holme"
+  ],
+  [
+   "way",
+   260350649,
+   "Windermere School"
+  ],
+  [
+   "way",
+   338190048,
+   "Maiden Holme"
+  ],
+  [
+   "way",
+   389208039,
+   "St Cuthberts Catholic Primary School"
+  ],
+  [
+   "way",
+   389213575,
+   "Goodly Dale Community Primary School"
+  ],
+  [
+   "way",
+   389703527,
+   "St Martin & St Mary Church of England Primary School"
+  ],
+  [
+   "way",
+   398189778,
+   "Windermere Preparatory School"
+  ],
+  [
+   "way",
+   402888919,
+   "Windermere Outdoor Adventure Centre"
+  ],
+  [
+   "way",
+   419903926,
+   "Lyth Valley"
+  ],
+  [
+   "way",
+   429329568,
+   "Lake District Boat Club"
+  ],
+  [
+   "way",
+   516883549,
+   "Dawes Meadow"
+  ],
+  [
+   "way",
+   522974691,
+   "Haws Holme"
+  ],
+  [
+   "way",
+   552469127,
+   "Royal Windermere Yacht Club"
+  ],
+  [
+   "way",
+   566677200,
+   "Windermere Motor Boat Racing Club"
+  ],
+  [
+   "way",
+   567486837,
+   "Bowness Bowling Club"
+  ],
+  [
+   "way",
+   738946222,
+   "Queen's Park Bowling Club"
+  ],
+  [
+   "way",
+   744675530,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   744675531,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   788192035,
+   "Esthwaite Farm"
+  ],
+  [
+   "way",
+   932518953,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   932518954,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   1110480881,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   1110480882,
+   "Belle Grange Beck"
+  ],
+  [
+   "way",
+   1110480893,
+   "Belle Grange Beck"
+  ]
+ ],
+ "finished": "2026-12-16T14:38:29Z"
+}
