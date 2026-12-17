@@ -726,8 +726,8 @@ function computeAction(){
     if(!k && !P.swim){ const sb=scNear(); if(sb){ k='enterHouse'; ref=sb; label=scSpec(sb).ent; } }
     if(!k && !P.swim&&HR.ok){ const q=hrNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k && !P.swim){ const vb=villaNear(P.x,P.z); if(vb){ k='enterHouse'; ref=vb; label=csIs(vb)?'Entrar en casa':'Entrar'; } }
-    if(!k && g.hole>=0 && g.ballVisible){ k='goBall'; label=goLabel(k,'Ir a la bola'); }
-    if(!k && g.hole<0 && g.next>=0){ k='goTee'; ref=g.next; label=goLabel(k,'Ir al tee '+W.HOLES[g.next].n); }
+    if(!k && !svOn() && g.hole>=0 && g.ballVisible){ k='goBall'; label=goLabel(k,'Ir a la bola'); }
+    if(!k && !svOn() && g.hole<0 && g.next>=0){ k='goTee'; ref=g.next; label=goLabel(k,'Ir al tee '+W.HOLES[g.next].n); }
   }
   actKind=k; actRef=ref; const b=$('bAct'); b.hidden=!k; if(k && b.textContent!==label) b.textContent=label;
   const arm=!!k&&GOB.k===k&&GOB.arm>performance.now(); if(b.classList.contains('confirm')!==arm) b.classList.toggle('confirm',arm);

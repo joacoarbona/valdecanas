@@ -291,5 +291,7 @@
 " al hotel": " to the hotel",
 " y la chaqueta verde.</li></ul>": " and the green jacket.</li></ul>",
 "<dt>Monedas</dt><dd>Premio por jugar bien; se gastan en la tienda. Se guardan en este navegador.</dd><dt>Trofeo</dt><dd>Logro que queda en la vitrina, con copa de oro, plata o bronce.</dd><dt>Puerta</dt><dd>Paso entre dos boyas o dos postes de un circuito; hay que cruzarlas en orden.</dd><dt>Fantasma</dt><dd>Columna dorada que repite tu mejor vuelta del circuito, para correr contra ella.</dd><dt>Slalom</dt><dd>Esquí acuático rodeando boyas alternas a cada lado de la estela de la lancha.</dd><dt>Hándicap de juego</dt><dd>Golpes que se descuentan a un jugador en cada ronda del torneo para igualar niveles.</dd><dt>Bruto y neto</dt><dd>Golpes totales; y los mismos golpes menos el hándicap.</dd>": "<dt>Coins</dt><dd>A prize for playing well; you spend them in the shop. They're saved in this browser.</dd><dt>Trophy</dt><dd>An achievement that stays in the cabinet, with a gold, silver or bronze cup.</dd><dt>Gate</dt><dd>A passage between two buoys or two posts on a course; you have to go through them in order.</dd><dt>Ghost</dt><dd>A gold column that repeats your best lap of the course, so you can race against it.</dd><dt>Slalom</dt><dd>Water-skiing round alternate buoys on each side of the boat's wake.</dd><dt>Playing handicap</dt><dd>Shots taken off a player in each round of the tournament to even out levels.</dd><dt>Gross and net</dt><dd>Total shots; and the same shots minus the handicap.</dd>",
-"Avisos: ": "Messages: "
+"Avisos: ": "Messages: ",
+"Misión de superhéroes": "Superhero mission",
+"8 · oro +12 · plata +7 · bronce +4 · récord +5 · ganar a la sala +10": "8 · gold +12 · silver +7 · bronze +4 · record +5 · beating the room +10"
 }

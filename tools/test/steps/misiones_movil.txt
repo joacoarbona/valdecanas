@@ -1,0 +1,19 @@
+# SH2 en el móvil (390x844 y 844x390): los dos botones de poder, el marcador de la misión, la hoja y el resultado, sin nada que se salga ni se tape
+js: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__wait=ms=>new Promise(r=>setTimeout(r,ms)); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; document.getElementById('prgPop').classList.remove('show'); }; window.__tapa=()=>{ const ids=['bFly','bPow','bPow2','bSup','bDog','bSnow','bSprint','bJump','bAct','altBox','mapBox','svHud','stickHint','status'], B=ids.map(i=>{ const e=document.getElementById(i); if(!e||e.hidden) return null; const r=e.getBoundingClientRect(); return r.width?[i,r.left,r.top,r.right,r.bottom]:null; }).filter(Boolean), t=[]; for(let i=0;i<B.length;i++){ const a=B[i]; if(a[1]<-1||a[2]<-1||a[3]>innerWidth+1||a[4]>innerHeight+1) t.push('fuera:'+a[0]+':'+a.slice(1).map(Math.round)); for(let k=i+1;k<B.length;k++){ const b=B[k]; if(Math.min(a[3],b[3])-Math.max(a[1],b[1])>4&&Math.min(a[4],b[4])-Math.max(a[2],b[2])>4) t.push(a[0]+'/'+b[0]); } } return t; }; document.getElementById('mHero').click(); const s=document.getElementById('shSheet'), o={}; for(const t of ['heroes','misiones','ayuda']){ v.shSheet(t); o[t]=s.scrollWidth<=s.clientWidth+1; } v.shPlay('fuego'); return o; })()
+js: __wait(1000)
+tick: 20
+js: (()=>{ const v=__vg; const a=__tapa(); document.getElementById('bPow2').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); const n=v.SV.balls.length; v.tick(6,1/30); __q(); return {pie:a,bola:n}; })()
+shot: mv_pie
+js: (()=>{ const v=__vg; v.shFlyPress(); v.tick(25,1/30); __q(); return {volando:__tapa()}; })()
+shot: mv_vuela
+js: (async()=>{ __vg.svStart('estrellas'); await __wait(800); __vg.tick(150,1/30); __q(); return {mision:__tapa(),hud:document.getElementById('svHud').innerText}; })()
+shot: mv_mision
+js: (()=>{ const v=__vg; v.shSheet('misiones'); document.getElementById('shSheet').scrollTop=0; __q(); return document.getElementById('shSheet').scrollWidth<=document.getElementById('shSheet').clientWidth+1; })()
+shot: mv_hoja
+js: (()=>{ const s=document.getElementById('shSheet'); s.scrollTop=s.scrollHeight; return 1; })()
+shot: mv_hoja2
+js: (async()=>{ const v=__vg; document.getElementById('shSheet').hidden=true; v.svQuit(true); v.shSet('turbo',true); v.setMode('walk'); v.SV.cd=0; v.svPress(); v.tick(100,1/30); __q(); return {bomba:__tapa(),k:v.PW.k}; })()
+shot: mv_bomba
+js: (async()=>{ const v=__vg; v.shSet('giga',true); await (v.svStart('propia'),__wait(800)); v.tick(130,1/30); v.svMount(); v.tick(1,1/30); v.svMount(); v.tick(8,1/30); __q(); return {mini:__tapa(),perro:v.SH.A&&v.SH.A.dog}; })()
+shot: mv_mini
+

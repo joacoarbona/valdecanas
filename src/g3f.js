@@ -184,7 +184,7 @@ function distToRingXZ(x,z,ring){ let best=1e9; for(let i=0,j=ring.length-1;i<rin
 function updateGrass(){
   if(!GRASS.u) return; const m=S.mode; const off=['menu','drone','loading','plane'].includes(m);
   const cx=off?camera.position.x:P.x, cz=off?camera.position.z:P.z; GRASS.u.uCam.value.set(cx,cz);
-  if(m==='walk'||m==='aim'||m==='swing'||m==='wait'||m==='flight') GRASS.u.uPlayer.value.set(P.x,P.z); else GRASS.u.uPlayer.value.set(1e6,1e6);
+  if(m==='walk'||m==='aim'||m==='swing'||m==='wait'||m==='flight'||(m==='pow'&&PW.k==='shmini')) GRASS.u.uPlayer.value.set(P.x,P.z); else GRASS.u.uPlayer.value.set(1e6,1e6);
   const hc=camera.position.y-Math.max(0,W.terrain(camera.position.x,camera.position.z)); const on=(1-sstep(40,90,hc))*(SNOWU.value>0.3?0:1);
   GRASS.u.uOn.value=on; GRASS.mesh.visible=on>0.01;
 }

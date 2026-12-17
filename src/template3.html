@@ -380,7 +380,23 @@ body.race #bkHud{top:calc(8px + var(--st));padding:4px 10px;min-width:0;gap:0;bo
 #bFly{position:absolute;right:-3px;bottom:calc(100% + 84px);width:60px;height:60px;padding:0;background:rgba(31,95,208,.9);font-size:23px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px} #bFly.run{background:rgba(22,35,27,.78)}
 #bFly small{display:block;font-size:10px;font-weight:800;max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-height:460px){ #bFly{right:auto;left:-62px;bottom:66px;width:52px;height:52px;font-size:20px} }
-@media (max-height:760px){ body.shon #altBox{right:calc(88px + var(--sr))} } @media (max-height:460px){ body.shon #altBox{right:calc(156px + var(--sr))} } #shSheet{font-size:14.5px;line-height:1.4} @media (max-width:420px){ #mHero b{font-size:15px;letter-spacing:-.01em} }
+#bPow2{position:absolute;right:66px;bottom:calc(100% + 84px);width:60px;height:60px;padding:0;background:rgba(214,92,20,.92);font-size:23px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;--pwr:1;--pwc:#ffe08a}
+#bPow2 small{display:block;font-size:10px;font-weight:800;max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bPow2::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--pwc) calc(var(--pwr)*360deg),rgba(255,255,255,.3) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));pointer-events:none}
+#bPow2.cd{background:rgba(82,66,56,.78)} #bPow2.cd span{opacity:.55} #bPow2.run{background:#c2410c;--pwc:#7ee0ff}
+@media (max-height:460px){ #bPow2{right:auto;left:-62px;bottom:128px;width:52px;height:52px;font-size:20px} }
+#svHud{position:fixed;z-index:12;left:50%;transform:translateX(-50%);top:calc(8px + var(--st));padding:6px 14px 8px;display:grid;gap:0;text-align:center;pointer-events:none;min-width:220px;max-width:min(440px,70vw)} #svHud[hidden]{display:none}
+#svT1{font-weight:800;font-size:13px} #svQ{font-family:var(--f-display);font-size:30px;font-weight:900;line-height:1.12;color:#16231b} #svT2{font-size:12.5px;color:#4c5950;font-variant-numeric:tabular-nums} #svHud.big #svQ{font-size:58px;color:#d6442a}
+#svArr{display:flex;gap:7px;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:2px} #svArr[hidden]{display:none} #svArr i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1f9d4c;color:#fff;font-style:normal;font-size:13px;line-height:1;transform-origin:50% 50%}
+#svHud button{pointer-events:auto;justify-self:center;margin-top:4px} #svHud.ok{animation:mtOk .45s} body.svon #status{display:none} body.svon #bDog,body.svon #bSnow{display:none} body.shon #btns{grid-template-columns:minmax(102px,auto) auto} body.svon #mtX2{top:calc(150px + var(--st))}
+@media (max-width:640px){ #svHud{left:calc(8px + var(--sl));transform:none;max-width:calc(100vw - 172px);min-width:0;text-align:left;padding:5px 10px 7px} #svHud button{justify-self:start} #svArr{justify-content:flex-start} #svQ{font-size:26px} #svT1,#svT2{font-size:12px} }
+@media (max-height:460px){ #svHud{left:calc(8px + var(--sl));transform:none;text-align:left;min-width:0;max-width:40vw;padding:4px 10px 6px} #svHud button{justify-self:start} #svArr{justify-content:flex-start} #svQ{font-size:24px} #svHud.big #svQ{font-size:40px} }
+#svFx{position:fixed;inset:0;z-index:11;pointer-events:none} #svFx.hielo{background:radial-gradient(ellipse at center,rgba(220,244,255,0) 42%,rgba(190,232,255,.6) 78%,rgba(235,250,255,.95) 100%)} #svFx.fuego{background:radial-gradient(ellipse at center,rgba(255,170,60,0) 45%,rgba(255,130,30,.4) 80%,rgba(70,30,10,.8) 100%)}
+.svgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media (max-width:560px){ .svgrid{grid-template-columns:1fr} }
+.svc{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:13px;line-height:1.35} .svc>b{font-family:var(--f-display);font-size:18px;line-height:1.15} .svc>b i{font-style:normal;margin-right:6px} #shSheet .svc p{font-size:13px;margin:0 0 3px} .svc .row{margin-top:auto;padding-top:4px} .svm{font-weight:700;font-variant-numeric:tabular-nums} .tagh{font-size:11.5px;font-weight:800;color:#fff;background:var(--hc);border-radius:999px;padding:2px 9px}
+.svres{border:2px solid #f2c230;background:#fffaf0;border-radius:14px;padding:10px 14px;margin:0 0 12px} .svres>b{font-family:var(--f-display);font-size:19px} #shSheet .svtm{font-family:var(--f-display);font-size:30px;font-weight:900;margin:2px 0;line-height:1.1} #shSheet .svres ol{margin:4px 0 8px;padding-left:22px} .svres li span{font-weight:800;font-variant-numeric:tabular-nums;margin-left:6px} .svres li.me{color:var(--flag);font-weight:800}
+.svtab td,.svtab th{white-space:nowrap} .svtab td:first-child{white-space:normal;min-width:96px}
+@media (max-height:760px){ body.shon #altBox{right:calc(156px + var(--sr))} } @media (max-height:460px){ body.shon #altBox{right:calc(280px + var(--sr))} } #shSheet{font-size:14.5px;line-height:1.4} @media (max-width:420px){ #mHero b{font-size:15px;letter-spacing:-.01em} }
 .shgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media (max-width:520px){ .shgrid{grid-template-columns:1fr} }
 .shc{display:grid;grid-template-columns:112px 1fr;gap:10px;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden} .shc.on{border-color:var(--hc);box-shadow:0 0 0 2px var(--hc)} .shc.off .shp{filter:grayscale(.8);opacity:.6}
 .shp{background:radial-gradient(circle at 50% 38%,#fff 0,var(--hc2) 46%,var(--hc) 130%);display:flex;align-items:center;justify-content:center;min-height:150px} .shp img{width:112px;height:auto;display:block} .shp i{font-size:44px;font-style:normal}
@@ -658,7 +674,7 @@ body.zntrip #lkHud{display:none}
     <button class="mode" id="mHallo" hidden><i aria-hidden="true">🎃</i><b>Halloween</b><span>Noche de miedo suave: calabazas encendidas, fantasmas y brujas, truco o trato por las villas y disfraces</span></button>
       <button class="mode" id="mTag" hidden><i aria-hidden="true">🔦</i><b>Pilla-pilla</b><span>Escondite y pilla-pilla de noche con linterna por las villas, con la sala o con jugadores de la máquina</span></button>
       <button class="mode" id="mXmas" hidden><i aria-hidden="true">🎄</i><b>Navidad</b><span>Nieve en la isla: trineos, bolas de nieve, muñecos, luces en las villas y regalos de Reyes</span></button>
-    <button class="mode" id="mHero" hidden><i aria-hidden="true">🦸</i><b>Superhéroes</b><span>Llamarada, Turbo, Escarcha y Gigantón: cuatro héroes que vuelan, cada uno con su traje y su poder, solo o con la sala</span></button>
+    <button class="mode" id="mHero" hidden><i aria-hidden="true">🦸</i><b>Superhéroes</b><span>Llamarada, Turbo, Escarcha y Gigantón: cuatro héroes que vuelan, cada uno con su traje, sus dos poderes y sus misiones, solo o con la sala</span></button>
     <button class="mode" id="mKids" hidden><i aria-hidden="true">🐶</i><b>Para los peques</b><span>Perro, minigolf loco, búsqueda del tesoro con cromos, caballos y patos, tirolina, tobogán, fuegos artificiales y modo fácil</span></button>
     <button class="mode" id="mMath" hidden><i aria-hidden="true">🔢</i><b>Cuentas</b><span>Sumas y restas para los peques: retos con monedas ×2, supercarga de los poderes y modo deberes</span></button>
     <button class="mode" id="mSchool" hidden><i aria-hidden="true">🏫</i><b>El colegio por dentro</b><span>Entra en el edificio principal: recepción, biblioteca, aulas, laboratorio, salón de actos y comedor, con recorrido guiado y plano</span></button>
@@ -711,6 +727,7 @@ body.zntrip #lkHud{display:none}
     <button class="rb pe" id="bJump" aria-label="Saltar">Saltar</button>
     <button class="rb pe" id="bPow" hidden aria-label="Poder del disfraz"><span id="bPowI">🎃</span><small id="bPowT">Poder</small></button>
     <button class="rb pe" id="bFly" hidden aria-label="Volar" title="Volar (V, o L1 / LB en el mando)"><span id="bFlyI">🦸</span><small id="bFlyT">Volar</small></button>
+    <button class="rb pe" id="bPow2" hidden aria-label="Segundo poder"><span id="bPow2I">☄️</span><small id="bPow2T">Poder 2</small></button>
     <button class="rb pe" id="bSup" hidden aria-label="Supercarga del poder con una cuenta" title="Supercarga: una cuenta (K, o R3 en el mando)"><span>⚡</span><small>Cuenta</small></button>
     <button class="rb pe" id="bDog" hidden aria-label="Tirarle la pelota al perro"><span id="bDogI">🎾</span><small id="bDogT">Pelota</small></button>
     <button class="rb pe" id="bSnow" hidden aria-label="Lanzar una bola de nieve"><span>❄</span><small>Bola</small></button>
@@ -860,6 +877,8 @@ body.zntrip #lkHud{display:none}
 <div id="mtCard" class="panel" hidden role="dialog" aria-modal="true" aria-label="Cuentas"><div id="mtCardB"></div></div>
 <div id="meHud" class="panel" hidden aria-live="polite"><div id="meT1"></div><div id="meQ" class="num"></div><div id="meT2" class="num"></div><button class="btn small" id="meX">Dejarlo</button></div>
 <div id="hlSheet" class="panel" hidden role="dialog" aria-label="Halloween"><div id="hlBody"></div></div>
+<div id="svFx" hidden aria-hidden="true"></div>
+<div id="svHud" class="panel" hidden aria-live="polite"><div id="svT1"></div><div id="svQ" class="num"></div><div id="svT2" class="num"></div><div id="svArr" hidden><i id="svArrI" aria-hidden="true">➤</i><span id="svArrT" class="num"></span></div><button class="btn small" id="svX">Dejarla</button></div>
 <div id="shSheet" class="panel" hidden role="dialog" aria-label="Superhéroes de Valdecañas"><div id="shBody"></div></div>
 <div id="nvSheet" class="panel" hidden role="dialog" aria-label="Navidad y Reyes"><div id="nvBody"></div></div>
 <div id="tgSheet" class="panel" hidden role="dialog" aria-label="Pilla-pilla y escondite de noche"><div id="tgBody"></div></div>

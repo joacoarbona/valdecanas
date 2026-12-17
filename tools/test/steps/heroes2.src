@@ -1,0 +1,68 @@
+# SH2 · superhéroes (Valdecañas): el segundo poder de cada uno (bola de fuego, bomba cohete, ventisca, mini y a lomos del perro), el campo de entrenamiento y las misiones con récords, medallas, monedas y trofeos
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia');
+  window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; };
+  window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); };
+  window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shOff(true); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.pitch=0.22; v.camS.lastLook=0; v.PW.cd=0; v.SV.cd=0; v.tick(3,1/30); };
+  window.__wait=ms=>new Promise(r=>setTimeout(r,ms));
+  v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0;
+  const G=v.svGround(); return {campo:[Math.round(G.x),Math.round(G.z)]}; })()
+}}
+# bola de fuego a pie y volando, contra las cajas y las dianas del campo
+{{
+(()=>{ const v=__vg, G=v.svGround(), s=G.uv(-16,0), o={}; __put(s[0],s[1],G.yaw); v.shSet('fuego',true); v.tick(3,1/30); o.campo=v.SV.fld&&v.SV.fld.items.length; o.boton=[!document.getElementById('bPow2').hidden,document.getElementById('bPow2T').textContent]; v.svPress(); o.bolas=v.SV.balls.length; v.tick(4,1/30); return o; })()
+}}
+js: (()=>{ const v=__vg; v.S.snap=true; v.tick(1,1/60); __q(); return 1; })()
+shot: h2_bola
+{{
+(()=>{ const v=__vg, o={}; v.tick(20,1/30); o.rotas1=v.SV.fld.items.filter(i=>i.st).length; for(let k=0;k<14;k++){ v.SV.cd=0; v.svPress(); v.tick(16,1/30); } o.rotas=v.SV.fld.items.filter(i=>i.st).length; o.caidas=v.SV.fld.items.filter(i=>i.kind==='caja'&&!i.st&&i.y<i.y0-0.5).length; return o; })()
+}}
+{{
+(()=>{ const v=__vg, o={}; v.tick(520,1/30); o.vuelven=v.SV.fld.items.filter(i=>i.st).length; v.shFlyPress(); v.inp.jh=true; v.tick(20,1/30); v.inp.jh=false; v.SV.cd=0; v.camS.yaw=v.svGround().yaw; v.svPress(); v.tick(30,1/30); o.volando=[v.PW.k,v.SV.fld.items.filter(i=>i.st).length]; return o; })()
+}}
+# bomba cohete
+{{
+(()=>{ const v=__vg, o={}, G=v.svGround(), s=G.uv(-30,0); __put(s[0],s[1],G.yaw); for(const i of v.SV.fld.items) i.st=0; v.shSet('turbo',true); v.tick(2,1/30); const y0=v.P.y; v.svPress(); o.k=v.PW.k; v.tick(30,1/30); o.sube=Math.round(v.P.y-y0); v.tick(50,1/30); o.arriba=[v.SH.A.ph,Math.round(v.P.y-y0)]; o.estado=v.svStatus(); const p=G.uv(6,0); v.SH.A.tx=p[0]; v.SH.A.tz=p[1]; v.tick(25,1/30); __q(); return o; })()
+}}
+shot: h2_bomba_apuntar
+js: (()=>{ const v=__vg; v.svPress(); v.tick(24,1/30); __q(); return [v.SH.A.ph,Math.round(v.SH.A.vy*3.6)]; })()
+shot: h2_bomba_cae
+js: (()=>{ const v=__vg; v.tick(13,1/30); __q(); return [v.SH.A&&v.SH.A.ph,v.SV.fld.items.filter(i=>i.st).length]; })()
+shot: h2_bomba_impacto
+js: (()=>{ const v=__vg; v.tick(40,1/30); return {fin:[v.S.mode,v.P.onGround,v.PW.k], rotas:v.SV.fld.items.filter(i=>i.st).length, recarga:v.SV.cd>0, crater:v.SV.cra.length}; })()
+{{
+(()=>{ const v=__vg, o={}, B=v.WP.pier.B; __put(v.WP.pier.A[0]-8,v.WP.pier.A[1]+8,0); v.shSet('turbo',true); v.SV.cd=0; v.svPress(); v.tick(80,1/30); v.SH.A.tx=B[0]+40; v.SH.A.tz=B[1]+30; v.SH.A.x=B[0]; v.SH.A.z=B[1]; v.svPress(); v.tick(60,1/30); o.alAgua=[v.PW.k,v.P.y>v.W.waterLevel(v.P.x,v.P.z)]; return o; })()
+}}
+# ventisca: rompe lo de cerca y cada toque es una bola de hielo; también volando
+{{
+(()=>{ const v=__vg, o={}, G=v.svGround(), s=G.uv(2,0); __put(s[0],s[1],G.yaw); for(const i of v.SV.fld.items) i.st=0; v.shSet('hielo',true); v.tick(2,1/30); v.svPress(); o.bz=!!v.SV.bz; v.tick(25,1/30); o.boton=document.getElementById('bPow2T').textContent; return o; })()
+}}
+js: __side(2.6,0.18)
+shot: h2_ventisca
+{{
+(()=>{ const v=__vg, o={}; v.camS.lastLook=0; v.camS.yaw=v.svGround().yaw; const n0=v.SV.balls.length; v.svPress(); o.bola=v.SV.balls.length-n0; v.tick(100,1/30); o.rotas=v.SV.fld.items.filter(i=>i.st).length; v.shFlyPress(); v.tick(10,1/30); o.volando=[v.PW.k,!!v.SV.bz]; v.tick(260,1/30); o.acaba=[!!v.SV.bz,v.SV.cd>0]; return o; })()
+}}
+# mini: pequeño, anda, salta, monta en el perro, corre, salta y baja
+{{
+(()=>{ const v=__vg, o={}, c=v.svPlan('propia','giga').s; __put(c[0],c[1],c[2]); v.shSet('giga',true); v.tick(60,1/30); v.svPress(); o.k=v.PW.k; v.tick(40,1/30); o.alto=+(v.SH.A.s*1.86*0.7).toFixed(2); o.boton=[document.getElementById('bPow2T').textContent,document.getElementById('bPowT').textContent]; v.inp.my=1; v.tick(30,1/30); o.kmh=+(v.SH.A.v*3.6).toFixed(1); v.inp.my=0; v.tick(20,1/30); v.computeAction(); o.accion=document.getElementById('bAct').textContent; __q(); return o; })()
+}}
+shot: h2_mini
+{{
+(()=>{ const v=__vg, o={}; v.svMount(); v.tick(2,1/30); v.svMount(); v.tick(3,1/30); o.monta=v.SH.A.dog; v.inp.my=1; v.tick(40,1/30); o.kmh=Math.round(v.SH.A.v*3.6); v.inp.keys.ShiftLeft=true; v.tick(25,1/30); o.esprint=Math.round(v.SH.A.v*3.6); v.inp.keys={}; v.inp.jumpQ=true; v.tick(6,1/30); o.salta=+(v.DG.jy).toFixed(2); v.tick(30,1/30); v.inp.my=0.6; v.tick(20,1/30); v.computeAction(); o.accion=document.getElementById('bAct').textContent; __q(); return o; })()
+}}
+js: __side(1.9,0.2)
+shot: h2_perro
+js: (()=>{ const v=__vg, o={}; v.inp.my=0; v.svUnmount(); v.tick(10,1/30); o.baja=[v.SH.A.dog,v.DG.job]; v.svPress(); v.tick(20,1/30); o.crece=[v.S.mode,+v.rig.root.scale.y.toFixed(2)]; return o; })()
+# tecla R, R1 del mando, Escape, y lo que no se puede: en casa, nadando, recargando; el muñeco de nieve también cae
+{{
+(()=>{ const v=__vg, o={}, G=v.svGround(), s=G.uv(-16,0); __put(s[0],s[1],G.yaw); v.shSet('fuego',true); v.tick(3,1/30); const key=(c,k)=>dispatchEvent(new KeyboardEvent('keydown',{code:c,key:k||c,bubbles:true})); key('KeyR','r'); o.R=v.SV.balls.length; v.tick(40,1/30);
+  const pad={id:'DualSense Wireless Controller (Vendor: 054c)',mapping:'standard',connected:true,index:0,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}; const real=navigator.getGamepads; navigator.getGamepads=()=>[pad]; v.tick(3,1/30); const tap=i=>{ pad.buttons[i]={pressed:true,value:1}; v.tick(2,1/30); pad.buttons[i]={pressed:false,value:0}; v.tick(2,1/30); };
+  v.SV.cd=0; const n=v.SV.balls.length; tap(5); o.R1=v.SV.balls.length-n; v.tick(40,1/30); v.shSet('giga',true); v.tick(2,1/30); tap(5); o.mini=v.PW.k; v.tick(30,1/30); tap(1); o.circulo=v.PW.k; navigator.getGamepads=real; v.tick(30,1/30);
+  v.SV.cd=0; v.svPress(); v.tick(20,1/30); v.shPress(); o.deMiniAGigante=v.PW.k; v.tick(60,1/30); v.SV.cd=0; v.svPress(); v.tick(30,1/30); o.deGiganteAMini=v.PW.k; v.shFlyPress(); v.tick(5,1/30); o.deMiniAVolar=[v.PW.k,v.SV.cd>0,+v.rig.root.scale.y.toFixed(2)]; return o; })()
+}}
+{{
+(()=>{ const v=__vg, o={}; const B=v.WP.pier.B; if(v.S.mode==='pow') v.shOff(true); v.setMode('walk'); v.P.x=B[0]+40; v.P.z=B[1]+30; v.P.y=v.W.waterLevel(v.P.x,v.P.z)-1.2; v.P.swim=true; v.tick(5,1/30); v.shSet('fuego',true); v.SV.cd=0; v.svPress(); o.fuegoNadando=v.SV.balls.length; v.shSet('giga',true); v.SV.cd=0; v.svPress(); o.miniNadando=v.PW.k; v.shSet('hielo',true); v.SV.cd=0; v.svPress(); o.ventiscaNadando=!!v.SV.bz; v.shOff(true); v.tick(2,1/30); o.sinTraje=[!!v.SV.bz,document.getElementById('bPow2').hidden]; return o; })()
+}}
+{{
+(()=>{ const v=__vg, o={}, G=v.svGround(), s=G.uv(-20,8); v.nvSet(true,{quiet:true}); v.NV.auto=false; __put(s[0],s[1],G.yaw); v.snManAdd(s[0]+Math.cos(G.yaw+1.4)*14,s[1]+Math.sin(G.yaw+1.4)*14,0,7,false); v.shSet('fuego',true); v.tick(3,1/30); v.camS.yaw=G.yaw+1.4; v.SV.cd=0; v.svPress(); v.tick(30,1/30); o.muneco=v.SN.men[v.SN.men.length-1].down>0; v.tick(30,1/30); o.botones=['bSnow','bPow2','bFly'].map(i=>!document.getElementById(i).hidden); v.nvSet(false,{quiet:true}); return o; })()
+}}

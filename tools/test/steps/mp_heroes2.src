@@ -1,0 +1,114 @@
+# SH2 con la sala: B ve la bola, la bomba, la ventisca y el mini de A (a lomos del perro), recibe el golpe, y las misiones juntos: estrellas (piezas de todos, misma clasificación), gatitos (el que lleva el amigo), aros (cada uno los suyos, por tiempo) y el que se va
+{{
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('HEROES2'); return __vg.MP.code; })()
+}}
+{{
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('HEROES2'); return __vg.MP.code; })()
+}}
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; v.shPlay('fuego'); return 1; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; v.shPlay('hielo'); return 1; })()
+wait: 1500
+{{
+A: (()=>{ const v=__vg, G=v.svGround(), p=G.uv(-20,0); window.__pb=()=>[...v.MP.peers.values()][0]; window.__at=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=y; v.camS.lastLook=performance.now()+1e7; v.tick(3,1/30); }; __at(p[0],p[1],G.yaw); return [v.SH.h,v.S.mode]; })()
+}}
+{{
+B: (()=>{ const v=__vg, G=v.svGround(), p=G.uv(-8,0); window.__pa=()=>[...v.MP.peers.values()][0]; window.__at=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=y; v.camS.lastLook=performance.now()+1e7; v.tick(3,1/30); }; __at(p[0],p[1],G.yaw+Math.PI); return [v.SH.h,v.S.mode]; })()
+}}
+wait: 1500
+# bola de fuego de Ana a Berto
+{{
+A: (()=>{ const v=__vg; v.tick(4,1/30); const q=__pb().out; v.camS.yaw=Math.atan2(q.z-v.P.z,q.x-v.P.x); for(const i of v.SV.fld?v.SV.fld.items:[]) i.st=1; v.SV.cd=0; v.svPress(); const b=v.SV.balls.length; v.tick(12,1/30); return {bola:b,tip:document.getElementById('tip').textContent}; })()
+}}
+wait: 800
+B: (()=>{ const v=__vg; v.tick(2,1/30); return {aviso:document.getElementById('toastB').textContent+' · '+document.getElementById('toastS').textContent, marco:[document.getElementById('svFx').className,!document.getElementById('svFx').hidden], bolasDeAna:v.SV.balls.length}; })()
+shot: B mp2_golpe
+# ventisca de Berto vista por Ana
+B: (()=>{ const v=__vg; __q(); v.tick(60,1/30); v.SV.cd=0; v.svPress(); v.tick(20,1/30); return !!v.SV.bz; })()
+wait: 900
+{{
+A: (()=>{ const v=__vg; __q(); v.tick(30,1/30); const p=__pb(); v.camS.yaw=Math.atan2(p.out.z-v.P.z,p.out.x-v.P.x); v.S.snap=true; v.tick(2,1/30); return {s2:p.out.s2, nieve:!!(p.shV.snow&&p.shV.snow.visible)}; })()
+}}
+shot: A mp2_ventisca
+# Ana es Turbo: la bomba cae al lado de Berto
+{{
+A: (()=>{ const v=__vg; v.shSet('turbo',true); v.SV.cd=0; v.svPress(); v.tick(40,1/30); return v.SH.A.ph; })()
+}}
+wait: 700
+B: (()=>{ const v=__vg; v.SV.bz=null; __q(); v.tick(4,1/30); const s=__pa().out; return {codigo:s.pw&&s.pw.slice(0,2), alto:Math.round(s.y-v.P.y)}; })()
+{{
+A: (()=>{ const v=__vg, q=__pb().out; v.tick(45,1/30); v.SH.A.tx=q.x+6; v.SH.A.tz=q.z; v.svPress(); v.tick(40,1/30); return v.SH.A&&v.SH.A.ph; })()
+}}
+wait: 700
+B: (()=>{ const v=__vg; v.tick(3,1/30); return {aviso:document.getElementById('toastB').textContent, salta:!v.P.onGround&&v.P.vy>2, crater:v.SV.cra.length}; })()
+shot: B mp2_bomba
+# Ana es Gigantón: mini a lomos del perro
+{{
+A: (()=>{ const v=__vg, G=v.svGround(), p=G.uv(-14,4); v.tick(40,1/30); v.shSet('giga',true); __at(p[0],p[1],G.yaw); v.tick(20,1/30); v.SV.cd=0; v.svPress(); v.tick(20,1/30); v.svMount(); v.tick(1,1/30); v.svMount(); v.inp.my=0.5; v.tick(12,1/30); v.inp.my=0; v.tick(10,1/30); return [v.PW.k,v.SH.A.dog]; })()
+}}
+wait: 900
+{{
+B: (()=>{ const v=__vg; __q(); v.tick(40,1/30); const p=__pa(), s=p.out; __at(s.x-1.6,s.z-1.2,Math.atan2(1.2,1.6)); v.camS.pitch=0.3; v.S.snap=true; v.tick(12,1/30); return {codigo:s.pw, escala:+p.rig.root.scale.y.toFixed(3), perro:!!(p.dgM&&p.dgM.root.visible), altoSobrePerro:+(s.y-p.dgM.root.position.y).toFixed(2)}; })()
+}}
+shot: B mp2_perro
+# estrellas juntos
+A: (()=>{ const v=__vg; v.svMiniEnd(); v.tick(5,1/30); v.shSheet('misiones'); document.querySelector('[data-svi=estrellas]').click(); return {sala:!!v.SV.lobby}; })()
+wait: 900
+B: (()=>{ const q=document.getElementById('mpPrompt'), t=document.getElementById('mpPromptTxt').textContent; const vis=!q.hidden; document.getElementById('mpPromptYes').click(); return {invitacion:vis&&t}; })()
+wait: 700
+A: (()=>{ const v=__vg; v.tick(2,1/30); return {apuntados:v.SV.lobby&&v.SV.lobby.ids.length}; })()
+wait: 1800
+A: (()=>{ __vg.tick(1,1/30); return 1; })()
+wait: 1500
+{{
+A: (()=>{ const v=__vg; let n=0; while(v.SV.m&&v.SV.m.st==='count'&&n++<200) v.tick(1,1/30); return {m:v.SV.m&&[v.SV.m.k,v.SV.m.st,v.SV.m.sh,v.SV.m.net.ids.length]}; })()
+}}
+{{
+B: (()=>{ const v=__vg; let n=0; while(v.SV.m&&v.SV.m.st==='count'&&n++<200) v.tick(1,1/30); return {m:v.SV.m&&[v.SV.m.k,v.SV.m.st,v.SV.m.sh,v.SV.m.net.ids.length], heroe:v.SH.h}; })()
+}}
+{{
+A: (()=>{ const v=__vg; window.__take=(lo,hi)=>{ for(let i=lo;i<hi;i++){ const it=v.SV.m&&v.SV.m.items[i]; if(!it||it.st) continue; v.setMode('walk'); v.P.x=it.x; v.P.z=it.z; v.P.y=it.y-0.5; v.P.vy=0; v.tick(1,1/30); } return v.SV.m&&[v.SV.m.n,v.SV.m.mine]; }; return __take(0,12); })()
+}}
+wait: 1200
+{{
+B: (()=>{ const v=__vg; v.tick(1,1/30); const antes=v.SV.m.n; window.__take=(lo,hi)=>{ for(let i=lo;i<hi;i++){ const it=v.SV.m&&v.SV.m.items[i]; if(!it||it.st) continue; v.setMode('walk'); v.P.x=it.x; v.P.z=it.z; v.P.y=it.y-0.5; v.P.vy=0; v.tick(1,1/30); } return v.SV.m&&[v.SV.m.n,v.SV.m.mine]; }; const r=__take(12,19); v.svHud(); return {antes,r,hud:document.getElementById('svHud').innerText}; })()
+}}
+wait: 1000
+A: (()=>{ __vg.tick(1,1/30); const r=__take(19,20); return r; })()
+wait: 2300
+A: (()=>{ const v=__vg; v.tick(2,1/30); return {res:document.querySelector('.svres')&&document.querySelector('.svres').innerText, trofeo:!!v.PRG.tro.herosala}; })()
+B: (()=>{ const v=__vg; v.tick(2,1/30); return {res:document.querySelector('.svres')&&document.querySelector('.svres').innerText}; })()
+shot: B mp2_resultado
+# gatitos: Berto invita y lleva uno
+B: (()=>{ const v=__vg; document.querySelector('[data-svi=gatos]').click(); return !!v.SV.lobby; })()
+wait: 900
+A: (()=>{ document.getElementById('mpPromptYes').click(); return !!__vg.SV.lobby; })()
+wait: 2500
+B: (()=>{ __vg.tick(1,1/30); return 1; })()
+wait: 1600
+A: (()=>{ const v=__vg; let n=0; while(v.SV.m&&v.SV.m.st==='count'&&n++<200) v.tick(1,1/30); return v.SV.m&&v.SV.m.k; })()
+B: (()=>{ const v=__vg; let n=0; while(v.SV.m&&v.SV.m.st==='count'&&n++<200) v.tick(1,1/30); const it=v.SV.m.items[1]; v.P.x=it.x+1; v.P.z=it.z; v.P.y=it.y; v.tick(2,1/30); return {lleva:v.SV.m.carry&&v.SV.m.carry.i}; })()
+wait: 900
+A: (()=>{ const v=__vg; v.tick(6,1/30); const it=v.SV.m.items[1], p=__pb(); return {conBerto:it.by===p.id, encima:+Math.hypot(it.g.position.x-p.out.x,it.g.position.z-p.out.z).toFixed(1), flecha:v.svGoal(v.SV.m).i!==1}; })()
+B: (()=>{ const v=__vg, M=v.SV.m; v.P.x=M.base[0]; v.P.z=M.base[2]; v.P.y=M.base[1]; v.tick(2,1/30); return [M.n,M.mine]; })()
+wait: 900
+A: (()=>{ const v=__vg; v.tick(2,1/30); const M=v.SV.m; const r={llevan:[M.n,M.mine],enManta:!!M.items[1].home}; v.svQuit(); return r; })()
+wait: 700
+B: (()=>{ const v=__vg; v.tick(1,1/30); const r={aviso:document.getElementById('toastS').textContent}; v.svQuit(true); return r; })()
+# aros: cada uno los suyos, gana el más rápido
+A: (()=>{ const v=__vg; v.shSheet('misiones'); document.querySelector('[data-svi=aros]').click(); return 1; })()
+wait: 900
+B: (()=>{ document.getElementById('mpPromptYes').click(); return 1; })()
+wait: 2500
+A: (()=>{ __vg.tick(1,1/30); return 1; })()
+wait: 1600
+{{
+A: (()=>{ const v=__vg; window.__ring=k=>{ for(let i=0;i<k;i++){ const M=v.SV.m, it=M&&M.items[M.next]; if(!it||M.st!=='run') break; if(v.PW.k!=='shfly') v.shFlyPress(); const A=v.SH.A; const put=u=>{ A.x=v.P.x=it.x+it.tx*u; A.z=v.P.z=it.z+it.tz*u; A.y=v.P.y=it.y-0.7; A.vf=0; A.vy=0; }; put(-5); v.SV.px=A.x; v.SV.py=A.y; v.SV.pz=A.z; A.vf=40; A.yaw=Math.atan2(it.tz,it.tx); v.tick(9,1/30); } return v.SV.m&&v.SV.m.n; }; let n=0; while(v.SV.m&&v.SV.m.st==='count'&&n++<200) v.tick(1,1/30); return [v.PW.k,__ring(12)]; })()
+}}
+wait: 900
+{{
+B: (()=>{ const v=__vg; let n=0; while(v.SV.m&&v.SV.m.st==='count'&&n++<200) v.tick(1,1/30); const o={mios:v.SV.m.n,fin:Object.values(v.SV.m.fin).length}; v.tick(60,1/30); window.__ring=k=>{ for(let i=0;i<k;i++){ const M=v.SV.m, it=M&&M.items[M.next]; if(!it||M.st!=='run') break; if(v.PW.k!=='shfly') v.shFlyPress(); const A=v.SH.A; A.x=v.P.x=it.x-it.tx*5; A.z=v.P.z=it.z-it.tz*5; A.y=v.P.y=it.y-0.7; A.vy=0; v.SV.px=A.x; v.SV.py=A.y; v.SV.pz=A.z; A.vf=40; A.yaw=Math.atan2(it.tz,it.tx); v.tick(9,1/30); } return v.SV.m&&v.SV.m.n; }; o.r=__ring(12); return o; })()
+}}
+wait: 2300
+A: (()=>{ __vg.tick(2,1/30); return document.querySelector('.svres')&&document.querySelector('.svres').innerText; })()
+B: (()=>{ __vg.tick(2,1/30); return document.querySelector('.svres')&&document.querySelector('.svres').innerText; })()
