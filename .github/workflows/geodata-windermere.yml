@@ -4,11 +4,17 @@ on:
     paths:
       - '.github/workflows/geodata-windermere.yml'
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'all = los dos trabajos; lidar = solo el LIDAR'
+        required: false
+        default: 'all'
 permissions:
   contents: write
 jobs:
   # the land around, the region, the satellite colour and the OS map (Copernicus for the 20 m surroundings: quick)
   resto:
+    if: github.event_name != 'workflow_dispatch' || inputs.only != 'lidar'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -34,10 +40,10 @@ jobs:
           git add windermere/data
           git commit -m "Datos de Windermere (S8): alrededores, región, Sentinel-2 y OS OpenMap Local" || echo "sin cambios"
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 10; done
-  # the LIDAR (1 m DTM and DSM): the 5 km survey tiles first, then the WCS
+  # the LIDAR (1 m DTM and DSM): the ArcGIS image services first, then the survey tiles and the WCS (at most 70 min)
   lidar:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +54,8 @@ jobs:
         env:
           STEPS: 'lidar'
           ZONE: windermere
-          LIDAR_SRC: survey
+          LIDAR_SRC: image
+          WCS_BUDGET_MIN: '70'
           GDAL_HTTP_MAX_RETRY: '4'
           GDAL_HTTP_RETRY_DELAY: '3'
       - name: Guardar el LIDAR en el repo
@@ -57,6 +64,8 @@ jobs:
           git config user.name "valdecanas-datos"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp windermere/data/fetch_log.json windermere/data/fetch_log_lidar.json || true
-          git add windermere/data/raw/dtm_2m.tif windermere/data/raw/ndsm_1m.tif windermere/data/fetch_log_lidar.json || true
+          git checkout -- windermere/data/fetch_log.json windermere/data/meta.json 2>/dev/null || true
+          for f in windermere/data/raw/dtm_2m.tif windermere/data/raw/ndsm_1m.tif windermere/data/fetch_log_lidar.json; do [ -f "$f" ] && git add -f "$f"; done
           git commit -m "Datos de Windermere (S8): LIDAR de la Environment Agency" || echo "sin cambios"
+          git stash -u || true
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 10; done

@@ -76,6 +76,7 @@ def bng_box_ll(x0, y0, x1, y1):
 
 # ------------------------------------------------------------------ Environment Agency WCS
 WCS_BASE = 'https://environment.data.gov.uk/spatialdata/{slug}/wcs'
+WCS_END = None   # set in main from WCS_BUDGET_MIN: after it, the WCS gives up (16-dec it refused every tile for 5 h)
 def wcs_caps(slug):
     d, _ = get(WCS_BASE.format(slug=slug) + '?request=GetCapabilities&service=WCS&version=2.0.1', timeout=90, tries=3)
     t = d.decode('utf-8', 'replace')
@@ -120,6 +121,8 @@ def wcs_grid(slugs, want, x0, y0, x1, y1, res, chunk):
         ok = [0]; bad = []; failed = []
         def one(job):
             a, b, ch = job; a2 = min(a + ch, x1); b2 = min(b + ch, y1)
+            if WCS_END and time.time() > WCS_END:
+                failed.append(job); return
             try:
                 arr, tr = read_tiff(wcs_tile(url, cid, ax, int(a), int(b), int(a2), int(b2)))
             except Exception as e:
@@ -141,8 +144,11 @@ def wcs_grid(slugs, want, x0, y0, x1, y1, res, chunk):
         with ThreadPoolExecutor(2) as ex: list(ex.map(one, jobs))
         for ps in range(4):   # the tiles refused for the rate limit: again, one at a time, in halves after the first pass
             if not failed: break
-            todo = failed[:]; failed.clear(); log('wcs retry pass', ps + 1, len(todo), 'tiles'); time.sleep(30)
+            if WCS_END and time.time() > WCS_END:
+                log('wcs time budget over'); break
+            todo = failed[:]; failed.clear(); log('wcs retry pass', ps + 1, len(todo), 'tiles', ' | '.join(sorted(set(b[:90] for b in bad))[:3])); time.sleep(30)
             for a, b, ch in todo:
+                if WCS_END and time.time() > WCS_END: failed.append((a, b, ch)); continue
                 if ps == 0: one((a, b, ch))
                 else:
                     h_ = ch / 2
@@ -152,6 +158,74 @@ def wcs_grid(slugs, want, x0, y0, x1, y1, res, chunk):
         cover = float(np.mean(~np.isnan(G)))
         log('wcs grid', slug, cid, f'{ok[0]} tiles ok of {len(jobs)}, cover {cover:.4f}, still failed {len(failed)}', ('errors: ' + ' | '.join(b[-120:] for b in bad[:3])) if bad else '')
         if cover > 0.5: return G, {'slug': slug, 'coverage': cid, 'cover': cover}
+    return None, None
+
+# ------------------------------------------------------------------ Environment Agency ArcGIS image services (17-dec: the WCS answered 429 to every tile)
+IMG_ROOT = 'https://environment.data.gov.uk/image/rest/services'
+IMG_FALLBACK = {'dtm': ['SURVEY/LIDAR_Composite_1m_DTM_Elevation', 'SURVEY/LIDAR_Composite_1m_DTM_2022_Elevation'],
+                'dsm': ['SURVEY/LIDAR_Composite_1m_FZ_DSM_Elevation', 'SURVEY/LIDAR_Composite_1m_First_Return_DSM_Elevation',
+                        'SURVEY/LIDAR_Composite_1m_FZ_DSM_2022_Elevation', 'SURVEY/LIDAR_Composite_1m_DSM_2022_Elevation']}
+def img_services(kind):
+    """The 1 m composite image services of the EA for kind 'dtm' or 'dsm' (first return), newest first."""
+    names = []
+    try:
+        d, _ = get(IMG_ROOT + '/SURVEY?f=json', timeout=60, tries=2)
+        names = [s.get('name', '') for s in json.loads(d).get('services', []) if s.get('type') == 'ImageServer']
+        LOG['img_services'] = [n for n in names if 'composite' in n.lower()][:120]
+    except Exception as e:
+        log('image list fail', str(e)[:200])
+    def ok(n):
+        l = n.lower()
+        if 'composite' not in l or 'elevation' not in l or '1m' not in l.replace('_', ''): return False
+        if kind == 'dtm': return 'dtm' in l
+        return 'dsm' in l and ('fz' in l or 'first' in l)
+    def year(n):
+        ys = [int(y) for y in re.findall(r'20\d\d', n)]
+        return max(ys) if ys else 9999   # no year = the current one
+    found = sorted([n for n in names if ok(n)], key=lambda n: (-year(n), n))
+    if kind == 'dsm' and not found:   # no first-return layer: the plain DSM is the next best
+        found = sorted([n for n in names if 'composite' in n.lower() and 'elevation' in n.lower() and 'dsm' in n.lower() and '1m' in n.lower().replace('_', '') and 'last' not in n.lower()], key=lambda n: (-year(n), n))
+    return found + [n for n in IMG_FALLBACK[kind] if n not in found]
+def img_grid(kind, x0, y0, x1, y1, res=1.0, chunk=1000, budget=5400):
+    """Mosaic an EA image service (exportImage, GeoTIFF float32) over [x0,x1]x[y0,y1] (BNG); NaN where missing."""
+    import rasterio
+    t_end = time.time() + budget
+    for name in img_services(kind):
+        url = f'{IMG_ROOT}/{name}/ImageServer/exportImage'
+        nx = int(round((x1 - x0) / res)); ny = int(round((y1 - y0) / res)); G = np.full((ny, nx), np.nan, 'float32')
+        jobs = [(a, b) for b in np.arange(y0, y1, chunk) for a in np.arange(x0, x1, chunk)]
+        ok = [0]; bad = []; failed = []
+        def one(job):
+            a, b = job; a2 = min(a + chunk, x1); b2 = min(b + chunk, y1)
+            w = int(round((a2 - a) / res)); h = int(round((b2 - b) / res))
+            q = url + '?' + urllib.parse.urlencode([('bbox', f'{a},{b},{a2},{b2}'), ('bboxSR', '27700'), ('imageSR', '27700'), ('size', f'{w},{h}'),
+                ('format', 'tiff'), ('pixelType', 'F32'), ('noData', '-9999'), ('interpolation', 'RSP_NearestNeighbor'), ('f', 'image')])
+            try:
+                if time.time() > t_end: raise RuntimeError('time budget')
+                d, ct = get(q, timeout=150, tries=3, quiet=True)
+                if d[:4] not in (b'II*\x00', b'MM\x00*'): raise RuntimeError('not a tiff: ' + ct + ' ' + d[:240].decode('utf-8', 'replace'))
+                with rasterio.MemoryFile(d) as mf, mf.open() as s:
+                    arr = s.read(1).astype('float32'); nd = s.nodata
+                    if not ok[0]: LOG.setdefault('img_first', {})[name] = {'shape': list(arr.shape), 'transform': list(s.transform)[:6], 'crs': str(s.crs)}
+            except Exception as e:
+                bad.append(str(e)[:220]); failed.append(job); return
+            if nd is not None: arr[arr == nd] = np.nan
+            arr[(arr < -1000) | (arr > 5000)] = np.nan
+            if arr.shape != (h, w):
+                bad.append(f'shape {arr.shape} vs {(h, w)}'); return
+            c0 = int(round((a - x0) / res)); r0 = int(round((y1 - b2) / res))
+            dst = G[r0:r0 + h, c0:c0 + w]; m = ~np.isnan(arr); dst[m] = arr[m]; ok[0] += 1
+        one(jobs[0])   # one tile first: a service that does not answer is left at once
+        if not ok[0]:
+            log('image probe fail', name, bad[-1:] if bad else ''); continue
+        with ThreadPoolExecutor(2) as ex: list(ex.map(one, jobs[1:]))
+        for ps in range(3):
+            if not failed or time.time() > t_end: break
+            todo = failed[:]; failed.clear(); log('image retry pass', ps + 1, len(todo), 'tiles', ' | '.join(sorted(set(b[:90] for b in bad))[:3])); time.sleep(20)
+            for j in todo: one(j); time.sleep(2)
+        cover = float(np.mean(~np.isnan(G)))
+        log('image grid', name, f'{ok[0]} tiles ok of {len(jobs)}, cover {cover:.4f}, still failed {len(failed)}', ('errors: ' + ' | '.join(sorted(set(b[:120] for b in bad))[:3])) if bad else '')
+        if cover > 0.5: return G, {'source': 'image service', 'service': name, 'cover': cover}
     return None, None
 
 # ------------------------------------------------------------------ Environment Agency survey tile download (fallback)
@@ -402,13 +476,19 @@ def main():
     # S8: LIDAR_SRC=survey tries the 5 km survey tiles first (the WCS did not answer on 16-dec), then the WCS
     DSM_SLUGS = ['lidar-composite-digital-surface-model-first-return-dsm-1m', 'lidar-composite-first-return-digital-surface-model-fz-dsm-1m',
                  'lidar-composite-digital-surface-model-dsm-1m', 'lidar-composite-digital-surface-model-last-return-dsm-1m']
-    survey_first = os.environ.get('LIDAR_SRC', 'wcs') == 'survey'
-    if 'lidar' in STEPS and survey_first:
+    src = os.environ.get('LIDAR_SRC', 'wcs'); survey_first = src in ('survey', 'image')
+    global WCS_END
+    if os.environ.get('WCS_BUDGET_MIN'): WCS_END = time.time() + 60 * float(os.environ['WCS_BUDGET_MIN'])
+    if 'lidar' in STEPS and src == 'image':   # 17-dec: the ArcGIS image services first, then the survey tiles and the WCS
+        dtm, dinfo = img_grid('dtm', cx0, cy0, cx1, cy1)
+        if dtm is not None:
+            dsm, sinfo = img_grid('dsm', cx0, cy0, cx1, cy1)
+    if 'lidar' in STEPS and survey_first and dtm is None:
         dtm = survey_tiles('dtm', cx0, cy0, cx1, cy1); dinfo = {'source': 'survey tiles'} if dtm is not None else None
     if 'lidar' in STEPS and dtm is None: dtm, dinfo = wcs_grid(['lidar-composite-digital-terrain-model-dtm-1m'], ['elevation', 'dtm'], cx0, cy0, cx1, cy1, 1.0, 1100)
     if dtm is None and 'lidar' in STEPS and not survey_first:
         dtm = survey_tiles('dtm', cx0, cy0, cx1, cy1); dinfo = {'source': 'survey tiles'} if dtm is not None else None
-    if 'lidar' in STEPS and survey_first:
+    if 'lidar' in STEPS and survey_first and dsm is None:
         dsm = survey_tiles('dsm', cx0, cy0, cx1, cy1); sinfo = {'source': 'survey tiles'} if dsm is not None else None
     if 'lidar' in STEPS and dsm is None: dsm, sinfo = wcs_grid(DSM_SLUGS, ['elevation'], cx0, cy0, cx1, cy1, 1.0, 1100)
     if dsm is None and 'lidar' in STEPS and not survey_first:
