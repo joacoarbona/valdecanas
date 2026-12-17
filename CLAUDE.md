@@ -815,6 +815,25 @@ Tercer mundo con el mismo motor: el colegio de Casterton (Sedbergh Prep), el Cas
 6. **D6 · Rosco hinchable detrás de la lancha** (1 · 2): uno conduce y hasta tres van en el rosco, que salta y les hace caer en la estela; aprovecha la lancha y los pasajeros (`g3v.js`).
 7. **D7 · Evento sorpresa del día** (2 · 3): al entrar pasa algo distinto cada día: globo aerostático en el que se puede subir, lluvia de bolas doradas, tiburón hinchable gigante en el embalse o fuegos artificiales sobre el hotel. Aviso al entrar y línea en la guía.
 
+### Línea SH · Superhéroes de Valdecañas (pedida por Joaquín el 17-dic-2026; solo Valdecañas; 7 · 11 en dos conversaciones)
+
+Una partida especial con cuatro héroes que vuelan, cada uno con su forma de volar y dos poderes. Decisiones de Joaquín (17-dic): nombres **en abierto** (solo el nombre de pila; sin apellidos ni fotos), el reparto de abajo tal cual y hacerlo en conversaciones nuevas (esta se quedó muy larga). Mandó una foto de cada niño, en este orden: Ignacio, Joaquín, Carlos y Miguel. **Las fotos no se guardan en ningún sitio** (ni en el repo, que es público, ni en `ref/`); de ellas solo salen los rasgos de abajo. Todo de diseño propio: sin nombres, escudos, colores ni gestos de superhéroes de cómics o películas.
+
+- **Rasgos** (para el avatar, con el sistema de `g3i.js` y tamaño de niño; los cuatro con piel clara y ojos castaños):
+  - Ignacio: pelo rizado castaño cálido, abundante y algo largo; sonrisa grande.
+  - Joaquín: castaño liso con flequillo largo hacia un lado.
+  - Carlos: moreno (castaño muy oscuro), corto y liso con flequillo; mejillas sonrosadas.
+  - Miguel: el más pequeño; castaño oscuro, corto, con raya al lado.
+- **Héroes**:
+  - **Ignacio · «Llamarada»**: traje rojo y naranja con una llama en el pecho y capa roja; vuela con la capa (vuelo clásico, puño delante). Poderes: **súper velocidad** (corre a unos 100 km/h dejando una estela de fuego) y **bola de fuego** (lanza bolas que rompen cajas y dianas).
+  - **Joaquín · «Turbo»**: traje azul y plata, botas y mochila cohete con llamas azules; el más rápido en el aire. Poderes: **súper coche** (se convierte en un bólido azul con turbo) y **bomba cohete** (sube 300 m y cae en picado con onda expansiva).
+  - **Carlos · «Escarcha»**: traje blanco y celeste con alas de hielo. Poderes: **camino de hielo** (congela el embalse a su paso y patina sobre el agua) y **ventisca** (tormenta de nieve y bolas de hielo).
+  - **Miguel · «Gigantón»**: traje verde y amarillo; vuela en una nube mágica. Poderes: **gigante** (crece hasta unos 25 m y levanta coches y barcos) y **mini** (se hace tan pequeño como un ratón y puede montar en el perro).
+- **La partida**: botón «Superhéroes» del inicio y del menú con una hoja para elegir héroe (retrato, vuelo y poderes); en la sala cada amigo elige uno distinto y se ven con su traje, su vuelo y sus poderes; misiones para hacer con los poderes (por ejemplo, aros en el cielo, rescates en los tejados, estrellas repartidas por la isla, dianas y cajas), con récords, monedas y trofeos.
+- **Cómo hacerlo**: módulo nuevo `g3sh.js` antes de `g3c.js`, encendido con `WP.heroes` en `world_valdecanas.js` (Madrid y Casterton no cambian), y en la lista de módulos sin traducir. Aprovechar lo que ya hay: el vuelo de la escoba (`pwFlyPhys` de `g3pw.js`), los rigs y disfraces (`buildRig`, `hlDress`), el coche (`g3h.js`), las bolas de nieve (`g3sn.js`) para la bola de fuego y la ventisca, el agua y el suelo (`groundAt`), el perro (`g3dg.js`) y la sala (estado nuevo en la lista blanca de `g3e.js` y en `take`). Hoja, botón con anillo de recarga (como `#bPow`), mando, mapa, leyenda, guía y glosario.
+- **SH1** (3,5 · 5,5): los cuatro avatares con su traje, elegir héroe, los cuatro vuelos, el primer poder de cada uno, la sala (ver el traje, el vuelo y el poder del amigo), hoja, guía, glosario y pruebas (`steps/heroes.txt` y `steps/mp_heroes.txt`).
+- **SH2** (3,5 · 5,5): el segundo poder de cada uno, las misiones con récords, monedas y trofeos, la sala en las misiones, y las pruebas.
+
 ### Línea G · Golf real con amigos (tarjeta en directo y juego)
 
 1. **G1 · Juegos entre amigos en la tarjeta** (2,5 · 4)
