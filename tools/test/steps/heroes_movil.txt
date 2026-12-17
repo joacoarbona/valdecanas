@@ -1,0 +1,15 @@
+# SH1 en el móvil (390x844 y 844x390): botón del inicio y hoja sin nada que se salga, botones táctiles de volar y poder, y nada tapado
+js: __vg.setPaused(true)
+js: __vg.setTOD('mediodia')
+js: (()=>{ document.getElementById('mHero').scrollIntoView({block:'center'}); const b=document.querySelector('#mHero b'), c=document.getElementById('mHero'); return {cabe:c.scrollWidth<=c.clientWidth+1}; })()
+js: document.getElementById('mHero').click()
+js: (()=>{ const s=document.getElementById('shSheet'); return {ancho:s.scrollWidth<=s.clientWidth+1}; })()
+shot: heroes_movil_hoja
+js: __vg.shPlay('turbo')
+js: new Promise(r=>setTimeout(()=>r(1),1000))
+tick: 20
+js: (()=>{ const v=__vg; document.getElementById('bFly').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); v.tick(10,1/30); const j=document.getElementById('bJump'), R=id=>{ const r=document.getElementById(id).getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom].map(Math.round); }; j.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:5,pointerType:'touch'})); const y=v.P.y; v.tick(30,1/30); const sube=v.P.y-y; j.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:5,pointerType:'touch'})); v.tick(30,1/30); const s=document.getElementById('bSprint'); const y2=v.P.y; s.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:6,pointerType:'touch'})); v.tick(12,1/30); s.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:6,pointerType:'touch'})); const baja=v.P.y-y2; const ids=['bFly','bPow','bSprint','bJump','bAct','altBox','mapBox'], B=ids.map(i=>[i,R(i)]), tapa=[]; for(let i=0;i<B.length;i++) for(let k=i+1;k<B.length;k++){ const a=B[i][1], b=B[k][1]; if(a[2]>a[0]&&b[2]>b[0]&&Math.min(a[2],b[2])-Math.max(a[0],b[0])>6&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>6) tapa.push(B[i][0]+'/'+B[k][0]); } return {k:v.PW.k,sube:Math.round(sube),baja:Math.round(baja),tapa,etq:[j.textContent,s.textContent]}; })()
+js: (()=>{ const v=__vg; document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; v.inp.my=1; v.tick(30,1/30); return 1; })()
+shot: heroes_movil_vuela
+js: (()=>{ const v=__vg; v.inp.my=0; v.shOff(true); const q=v.shSpot(0); v.setMode('walk'); v.P.x=q[0]; v.P.z=q[1]; v.P.y=v.groundAt(q[0],q[1],20); v.P.vx=v.P.vz=v.P.vy=0; v.P.swim=false; v.tick(4,1/30); v.shSet('giga',true); v.PW.cd=0; document.getElementById('bPow').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); v.tick(60,1/30); document.getElementById('tip').hidden=true; return v.PW.k; })()
+shot: heroes_movil_giga

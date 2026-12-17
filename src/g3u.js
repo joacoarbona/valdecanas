@@ -93,7 +93,7 @@ function gpApply(g){
   if(m==='team'){ tqGamepad(g); return; }
   if(m==='sx'){ sxGamepad(g); return; }
   if(m==='walk'&&g.down(GPB.RB)) dgPress();
-  if(m==='walk'&&g.down(GPB.LB)&&NV.on) snThrow();
+  if(shOn()&&g.down(GPB.LB)&&(m==='walk'||m==='pow'||m==='glide')) shFlyPress(); else if(m==='walk'&&g.down(GPB.LB)&&NV.on) snThrow();
   if(m==='racket'){ if(g.down(GPB.RT)||g.down(GPB.A)) rkPress(); if(g.up(GPB.RT)||g.up(GPB.A)) rkRelease(); if(g.down(GPB.B)) exitRacket(); return; }
   if(m==='fish'){ if(g.down(GPB.A)||g.down(GPB.RT)||g.down(GPB.X)) fishPress(); if(g.down(GPB.B)) exitFish(); return; }
   if(m==='photo'){ if(g.down(GPB.A)||g.down(GPB.RT)) takePhoto(); if(g.down(GPB.B)) exitPhoto(); return; }
@@ -133,6 +133,7 @@ function gpLegendHTML(){ const r=(k,a,ps,xb)=>'<tr><td>'+(ps||gpChip(k,'ps'))+'<
     (WP.kick?r('','<b>Footgolf y rugbygolf:</b> stick izquierdo o cruceta ◀ ▶ apuntan, ▲ ▼ cambian el tipo de golpe, R2 / RT (o ✕ / A) carga la fuerza y chuta al soltar, △ / Y ve el hoyo desde arriba, □ / X abre la tarjeta y ○ / B sale',t('Footgolf'),t('Footgolf')):'')+
     (WP.kids?r('','<b>Minigolf:</b> stick izquierdo o cruceta apuntan, R2 / RT (o ✕ / A) carga la fuerza y golpea al soltar, △ / Y ve el hoyo desde arriba, □ / X abre la tarjeta y ○ / B sale',t('Minigolf'),t('Minigolf'))+r('RB','Con tu perro cerca: tirarle la pelota, acariciarlo o llamarlo (el botón 🎾 de la pantalla)'):'')+
     (WP.navidad?r('LB','Con la Navidad encendida y a pie: lanzar una bola de nieve (el botón ❄ de la pantalla). En el trineo, el stick izquierdo gira y frena, y ✕ / A bota'):'')+
+    (WP.heroes?r('','<b>Superhéroes:</b> L1 / LB (o ✕ / A dos veces) echa a volar o aterriza; △ / Y usa el poder; volando, ✕ / A sube y L2 / LT baja; de gigante, □ / X levanta y deja coches y lanchas; ○ / B lo termina',t('Héroes'),t('Héroes')):'')+
     (WP.cuentas?r('','<b>Cuentas:</b> con un disfraz puesto y a pie, pulsar el stick derecho pone una cuenta que <b>supercarga</b> el poder (botón ⚡). En la tarjeta de cuentas, la cruceta mueve el foco por el teclado de números, ✕ / A pulsa la tecla y ○ / B la cierra (en modo deberes no se puede cerrar)',t('R3'),t('RS')):'')+
     r('BACK','<b>Desatascar</b>: saca el coche, el kart, el caballo o la bici (o a ti) al sitio libre más cercano, mirando hacia fuera')+
     r('START','Abrir el menú')+

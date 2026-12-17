@@ -70,10 +70,10 @@ function pwMesh(k){ const M=PW.M; if(M[k]) return M[k]; const g=pwGrp(); let m=n
   g.add(m); return M[k]=m; }
 
 /* ---- the costume you are wearing and whether its power can start now ---- */
-function pwCos(){ const c=hlMyCos(); return c==='calabazo'?'calabaza':c; }
-function pwDef(){ return PW_DEF[pwCos()]||null; }
+function pwCos(){ if(shOn()) return 'sh'; const c=hlMyCos(); return c==='calabazo'?'calabaza':c; }
+function pwDef(){ if(shOn()){ const D=SH_DEF[SH.h]; return {n:D.pn,ic:D.pic,cd:D.cd}; } return PW_DEF[pwCos()]||null; }
 function pwShown(){ return !!pwDef()&&(S.mode==='pow'||(['walk','glide'].includes(S.mode)&&!S.interior&&!HX.sit)); }
-function pwWhyNot(c){ if(S.interior) return 'Dentro de una casa no hay poderes: sal al jardín'; if(HX.sit) return 'Levántate primero';
+function pwWhyNot(c){ if(c==='sh') return shWhy(); if(S.interior) return 'Dentro de una casa no hay poderes: sal al jardín'; if(HX.sit) return 'Levántate primero';
   if(typeof tgPlaying==='function'&&tgPlaying()) return 'En el pilla-pilla y el escondite no hay poderes'; if(raceNow()) return 'En plena carrera no hay poderes'; if(!['walk','glide'].includes(S.mode)) return 'Los poderes se usan a pie (o planeando)';
   if(P.swim&&!['bruja','dracula','lobo'].includes(c)) return 'Nadando no: sal del agua (la bruja, Drácula y el hombre lobo sí pueden)';
   if(['esqueleto','calabaza','pirata'].includes(c)&&(S.mode!=='walk'||!P.onGround)) return 'Hace falta estar con los pies en el suelo';
@@ -83,7 +83,7 @@ function pwWhyNot(c){ if(S.interior) return 'Dentro de una casa no hay poderes: 
 function pwTip(t,ms){ const now=performance.now(); if(t===PW.tipK&&now<PW.tipT) return; PW.tipK=t; PW.tipT=now+3500; tip(t,ms||2600); }
 function pwFirst(k,t,ms){ if(PW.seen[k]) return; PW.seen[k]=1; tip(t,ms||5500); }
 // the Poder button, △ / Y and Q
-function pwPress(){ ensureAudio(); const c=pwCos(), D=PW_DEF[c];
+function pwPress(){ if(shOn()){ shPress(); return; } ensureAudio(); const c=pwCos(), D=PW_DEF[c];
   if(S.mode==='pow'&&PW.k){ pwAgain(); return; }
   if(!D){ toast('Sin poder','Ponte un disfraz de Halloween: cada uno tiene su poder (menú → Halloween → Disfraces, o la tienda)'); return; }
   const w=pwWhyNot(c); if(w){ pwTip(w); return; }
@@ -93,7 +93,7 @@ function pwPress(){ ensureAudio(); const c=pwCos(), D=PW_DEF[c];
   else if(c==='esqueleto') pwBonesStart(); else if(c==='calabaza') pwRollStart(); else if(c==='pirata') pwCannonStart(); else if(c==='lobo') pwWolfStart(); else if(c==='arana') pwSpiderStart();
   if(typeof mtSupOn==='function') mtSupOn(); }
 // the same button while the power is on
-function pwAgain(){ const k=PW.k;
+function pwAgain(){ const k=PW.k; if(k&&k.startsWith('sh')){ if(k==='shfly') shFlyPress(); else shPowEnd(); return; }
   if(k==='venda') pwVendaRelease(); else if(k==='vuelo'){ if(PW.cos==='momia'&&PW.from==='venda') pwVendaThrow(); else if(PW.from==='arana'){ const w=pwSpWall(2.3); if(w) pwClimbStart(w); else pwGlideNow(); } else pwGlideNow(); }
   else if(k==='escoba') pwBroomOff(true); else if(k==='bat') pwBatEnd(); else if(k==='cape'){ if(PW.cd>0) pwTip('El murciélago se recarga… '+Math.ceil(PW.cd)+' s'); else pwBatStart(); }
   else if(k==='ghost') pwGhostEnd(); else if(k==='roll') pwRollEnd(); else if(k==='cannon') pwFire(); else if(k==='wolf') pwWolfEnd(); else if(k==='climb'||k==='hilo') pwSpOff(); }
@@ -103,7 +103,7 @@ function pwEnter(k){ PW.k=k; if(S.mode!=='pow') setMode('pow'); S.snap=false; }
 // leave the power: back to walking (or swimming, or the glider), with the recharge time
 function pwExit(mode,cd){ const D=PW_DEF[PW.cos]; pwClear(); const c=cd===undefined?(D?D.cd:1):cd; if(c>0){ PW.cd=c; PW.cdM=c; } setMode(mode||'walk'); }
 // everything back as it was: the rig, the buttons and the meshes
-function pwClear(){ PW.k=null; PW.a=null; PW.br=null; PW.bt=null; PW.bn=null; PW.rl=null; PW.wf=null; PW.ar=null; PW.dur=0; PW.inB=null; FL.dn=false;
+function pwClear(){ shClear(); PW.k=null; PW.a=null; PW.br=null; PW.bt=null; PW.bn=null; PW.rl=null; PW.wf=null; PW.ar=null; PW.dur=0; PW.inB=null; FL.dn=false;
   for(const k of ['rope','broom','bat','bones','ball','arc','wolf']) if(PW.M[k]) PW.M[k].visible=false; if(PW.M.thread&&!PW.thOld) PW.M.thread.visible=false;
   if(PW.cn&&PW.cn.ph!=='fired'){ pwPoof(PW.cn.x,PW.cn.y+0.8,PW.cn.z,'#9aa0a6'); if(PW.M.cannon) PW.M.cannon.visible=false; PW.cn=null; }
   if(rig){ rig.root.rotation.order='XYZ'; if(PW.hid){ PW.hid=false; rig.root.visible=!['menu','loading','plane'].includes(S.mode); } if(PW.gh) pwGhostLook(rig,false); PW.gh=false; PW.ghR=rig; const bb=rig.torso.getObjectByName('hlBroom'); if(bb) bb.visible=true; }
@@ -212,7 +212,7 @@ function pwFlyPhys(A,dt,th,st,up,T){
   const yr=st*T.yaw*(1-0.35*Math.min(1,Math.abs(A.vf)/T.vmax)); A.yr+=(yr-A.yr)*(1-Math.exp(-dt*6)); A.yaw+=A.yr*dt;
   const ty=up>0?T.up:up<0?-T.dn:0; A.vy+=clamp(ty-A.vy,-24*dt,24*dt);
   const wl0=W.waterLevel(A.x,A.z), base=Math.max(terrainAt(A.x,A.z),wl0), ceil=T.alt?base+T.alt:Math.max(wl0+FL.ceil,base+150), band=T.alt?4:25;
-  if(A.vy>0&&A.y>ceil-band){ A.vy*=clamp((ceil-A.y)/band,0,1); if(A.y>ceil-1.5) pwTip(T.alt?'Los murciélagos vuelan bajo: no se sube más':'Techo de vuelo de la escoba'); }
+  if(A.vy>0&&A.y>ceil-band){ A.vy*=clamp((ceil-A.y)/band,0,1); if(A.y>ceil-1.5) pwTip(T.alt?'Los murciélagos vuelan bajo: no se sube más':shOn()?'Techo de vuelo: más arriba no se puede':'Techo de vuelo de la escoba'); }
   if(A.y>ceil) A.y-=(A.y-ceil)*Math.min(1,dt*2);
   const c=Math.cos(A.yaw), s=Math.sin(A.yaw), nx=A.x+c*A.vf*dt, nz=A.z+s*A.vf*dt;
   if(!flInWorld(nx,nz)){ A.vf*=-0.3; pwTip('Límite del mapa: da la vuelta'); }
@@ -518,13 +518,13 @@ function pwH3Tick(dt,on){ const M=PW.M; pwMoonTick(dt);
   else if(M.thread) M.thread.visible=false; }
 
 /* ================= every frame ================= */
-function pwStep(dt){ const k=PW.k; if(!k){ setMode('walk'); return; }
+function pwStep(dt){ const k=PW.k; if(!k){ setMode('walk'); return; } if(k.startsWith('sh')){ shStep(dt); return; }
   if(k==='venda') pwVendaStep(dt); else if(k==='vuelo') pwVueloStep(dt); else if(k==='escoba') pwBroomStep(dt); else if(k==='bat') pwBatStep(dt); else if(k==='cape') pwCapeStep(dt);
   else if(k==='ghost') pwGhostStep(dt); else if(k==='bones') pwBonesStep(dt); else if(k==='roll') pwRollStep(dt); else if(k==='cannon') pwCannonStep(dt); else if(k==='wolf') pwWolfStep(dt); else if(k==='climb') pwClimbStep(dt); else if(k==='hilo') pwHiloStep(dt); }
 // the camera for each power
 function pwCamFree(dist,pitch,height){ const f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], cp=Math.cos(pitch), sp=Math.sin(pitch), tx=P.x, ty=P.y+height, tz=P.z;
   camT.pos.set(tx-f[0]*dist*cp,ty+dist*sp,tz-f[1]*dist*cp); camT.look.set(tx+f[0]*2.5,ty+0.1,tz+f[1]*2.5); }
-function pwCam(){ const k=PW.k, pt=camS.pitch;
+function pwCam(){ const k=PW.k, pt=camS.pitch; if(k&&k.startsWith('sh')) return shCam();
   if(k==='venda'){ thirdPerson(8,Math.max(0.12,pt),1.6,0); return 8; } if(k==='vuelo'){ thirdPerson(PW.from==='cannon'?10:8,Math.max(0.1,pt),1.2,0); return 7; }
   if(k==='escoba'){ thirdPerson(7,Math.max(0.12,pt),1.7,0); return 7; } if(k==='bat'){ thirdPerson(7.5,Math.max(0.36,pt),1.0,0); return 8; } if(k==='cape'){ thirdPerson(7.5,pt,1.4,0); return 7; }
   if(k==='ghost'){ const p=Math.max(0.05,pt), c=Math.cos(p), f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], B=PW.inB; let d=Math.max(4,camS.dist); if(B){ while(d>0.7&&!inBld(B,P.x-f[0]*d*c,P.z-f[1]*d*c)) d-=0.3; } pwCamFree(d,p,B?1.4:1.55); return B?16:10; } if(k==='bones'){ thirdPerson(10,Math.max(0.3,pt),1.0,0); return 7; } if(k==='roll'){ thirdPerson(6.5,Math.max(0.18,pt),0.9,0); return 8; }
@@ -532,7 +532,7 @@ function pwCam(){ const k=PW.k, pt=camS.pitch;
   if(k==='cannon'&&PW.cn){ const C=PW.cn, f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], cy=camS.yaw+0.5, g=[Math.cos(cy),Math.sin(cy)], p=Math.max(0.42,pt); camT.pos.set(C.x-g[0]*15*Math.cos(p),C.y+2+15*Math.sin(p),C.z-g[1]*15*Math.cos(p)); camT.look.set(C.x+f[0]*34,C.y+6,C.z+f[1]*34); return 6; }
   thirdPerson(camS.dist,pt,1.55,0.45); return 10; }
 // the rig on top of the normal pose (called from step in g3c.js)
-function pwRider(R){ const k=PW.k; if(!k) return;
+function pwRider(R){ const k=PW.k; if(!k) return; if(k.startsWith('sh')){ shRider(R); return; }
   if(k==='venda'){ poseRig(R,'glide',T,0); P.anim='glide'; }
   else if(k==='vuelo'){ if(PW.from==='cannon'){ const vh=Math.hypot(P.vx,P.vz), e=Math.atan2(P.vy,Math.max(0.1,vh)); poseRig(R,'glide',T,0); R.root.rotation.order='YXZ'; R.root.rotation.set(0,-P.yaw,-(Math.PI/2-e)); P.anim='glide'; } else { poseRig(R,'air',T,0); P.anim='air'; } }
   else if(k==='escoba'&&PW.br){ const A=PW.br; pwBroomPose(R,A.bank,A.pitch,A.yaw); R.root.position.set(A.x,A.y,A.z); P.anim='drive'; }
@@ -549,11 +549,11 @@ function pwCapePose(R){ pwCapeWing(R,true); poseRig(R,'air',T,0); R.body.rotatio
 function pwTick(dt){ if(PW.sup&&S.mode!=='pow'&&!PW.k){ PW.sup=false; PW.cd=0; } if(PW.cd>0) PW.cd=Math.max(0,PW.cd-dt); const m=S.mode, on=!!PW.k&&(m==='pow'||m==='photo');
   if(PW.k&&!on) pwClear();
   // the costume changed under the power (the pumpkin joke ran out, a change in the shop): the power stops
-  if(on&&m==='pow'&&PW.cos&&pwCos()!==PW.cos&&!(PW.k==='vuelo'&&PW.from==='cannon')){ if(PW.k==='escoba') pwBroomOff(false); else if(PW.k==='bat') pwBatEnd(); else if(PW.k==='ghost') pwGhostEnd(); else if(PW.k==='roll') pwRollEnd(); else if(PW.k==='cannon') pwCannonCancel(); else if(PW.k==='venda') pwVendaRelease(); else if(PW.k==='wolf') pwWolfEnd(); else if(PW.k==='climb'||PW.k==='hilo') pwSpOff(); }
+  if(on&&m==='pow'&&PW.cos&&pwCos()!==PW.cos&&!(PW.k==='vuelo'&&PW.from==='cannon')){ if(PW.k==='escoba') pwBroomOff(false); else if(PW.k==='bat') pwBatEnd(); else if(PW.k==='ghost') pwGhostEnd(); else if(PW.k==='roll') pwRollEnd(); else if(PW.k==='cannon') pwCannonCancel(); else if(PW.k==='venda') pwVendaRelease(); else if(PW.k==='wolf') pwWolfEnd(); else if(PW.k==='climb'||PW.k==='hilo') pwSpOff(); else if(PW.k.startsWith('sh')) shAbort(); }
   // Drácula's cape opens by itself if you hold Saltar while falling from high up
   if(m==='walk'&&pwCos()==='dracula'&&!S.interior&&!P.onGround&&!P.swim&&P.vy<-3.5&&flUpHeld()){ const g=groundAt(P.x,P.z,P.y), wl=W.waterLevel(P.x,P.z); if(P.y-Math.max(g,wl)>3) pwCapeStart(); }
   pwFx(dt);
-  if(rig){ const hide=on&&['bat','bones','roll','wolf'].includes(PW.k); if(hide&&rig.root.visible){ rig.root.visible=false; PW.hid=true; } else if(!hide&&PW.hid){ PW.hid=false; rig.root.visible=!['menu','loading','plane'].includes(m); }
+  if(rig){ const hide=on&&['bat','bones','roll','wolf','shcar'].includes(PW.k); if(hide&&rig.root.visible){ rig.root.visible=false; PW.hid=true; } else if(!hide&&PW.hid){ PW.hid=false; rig.root.visible=!['menu','loading','plane'].includes(m); }
     const gh=on&&PW.k==='ghost'; if(PW.ghR!==rig||PW.gh!==gh){ if(PW.ghR&&PW.ghR!==rig&&PW.gh) pwGhostLook(PW.ghR,false); pwGhostLook(rig,gh); PW.ghR=rig; PW.gh=gh; }
     const bb=rig.torso.getObjectByName('hlBroom'), bv=!(on&&PW.k==='escoba'); if(bb&&bb.visible!==bv) bb.visible=bv; if(rig.root.userData.pwCape&&!(on&&PW.k==='cape')) pwCapeWing(rig,false); }
   // the meshes of the power
@@ -566,20 +566,20 @@ function pwTick(dt){ if(PW.sup&&S.mode!=='pow'&&!PW.k){ PW.sup=false; PW.cd=0; }
 // the button (icon, label and the ring: recharge, or the time left), the labels of Saltar and Esprint and the altitude box
 const PW_LAB={venda:'Soltar',vuelo:'Otra venda',escoba:'Bajarme',bat:'Drácula',cape:'Murciélago',ghost:'Volver',bones:'…',roll:'Parar',cannon:'¡Fuego!',wolf:'Volver',climb:'Soltarte',hilo:'Soltarte'};
 function pwUI(){ const b=$('bPow'); if(!b) return; const D=pwDef(), show=pwShown(); if(b.hidden===show) b.hidden=!show; if(document.body.classList.contains('pwon')!==show) document.body.classList.toggle('pwon',show);
-  if(!show) return; const act=S.mode==='pow'&&PW.k, lab=act?(PW.k==='vuelo'&&PW.from!=='venda'?(PW.from==='arana'?'Agarrarte':'Planeador'):PW_LAB[PW.k]||'Poder'):'Poder';
-  if(PW.uiK!==D.ic+lab){ PW.uiK=D.ic+lab; $('bPowI').textContent=D.ic; $('bPowT').textContent=lab; b.setAttribute('aria-label','Poder del disfraz: '+D.n+' · '+lab); b.title=D.n+' (Q, o △ / Y en el mando)'; }
+  if(!show) return; const act=S.mode==='pow'&&PW.k&&PW.k!=='shfly', lab=act?SH_LAB[PW.k]||(PW.k==='vuelo'&&PW.from!=='venda'?(PW.from==='arana'?'Agarrarte':'Planeador'):PW_LAB[PW.k]||'Poder'):'Poder';
+  if(PW.uiK!==D.ic+lab){ PW.uiK=D.ic+lab; $('bPowI').textContent=D.ic; $('bPowT').textContent=lab; b.setAttribute('aria-label',(shOn()?'Poder: ':'Poder del disfraz: ')+D.n+' · '+lab); b.title=D.n+' (Q, o △ / Y en el mando)'; }
   let r=1, run=false; if(act&&PW.dur){ r=clamp(1-PW.t/PW.dur,0,1); run=true; } else if(PW.cd>0) r=1-PW.cd/PW.cdM; const rv=Math.round(r*50)/50; if(PW.uiR!==rv){ PW.uiR=rv; b.style.setProperty('--pwr',rv); }
   const cd=PW.cd>0&&!act; if(b.classList.contains('cd')!==cd) b.classList.toggle('cd',cd); if(b.classList.contains('run')!==run) b.classList.toggle('run',run);
-  if(S.mode!=='pow') return; const k=PW.k, bj=$('bJump'), bs=$('bSprint'), J={venda:'Recoger',vuelo:'Planear',escoba:'Subir',bat:'Subir',cape:'Saltar',ghost:'Flotar',bones:'Saltar',roll:'Bote',cannon:'Disparar',wolf:'Saltar',climb:'Soltarte',hilo:'Parar'}[k]||'Saltar', Sp={escoba:'Bajar',bat:'Bajar',cannon:'Guardar',ghost:'Esprint',wolf:'Esprint',climb:'Esprint'}[k]||'';
+  if(S.mode!=='pow') return; const k=PW.k, bj=$('bJump'), bs=$('bSprint'), J={venda:'Recoger',vuelo:'Planear',escoba:'Subir',bat:'Subir',cape:'Saltar',ghost:'Flotar',bones:'Saltar',roll:'Bote',cannon:'Disparar',wolf:'Saltar',climb:'Soltarte',hilo:'Parar'}[k]||SH_J[k]||'Saltar', Sp={escoba:'Bajar',bat:'Bajar',cannon:'Guardar',ghost:'Esprint',wolf:'Esprint',climb:'Esprint'}[k]||SH_S[k]||'';
   if(bj.textContent!==J) bj.textContent=J; if(bj.hidden) bj.hidden=false; if(bs.hidden!==!Sp) bs.hidden=!Sp; if(Sp&&bs.textContent!==Sp) bs.textContent=Sp;
-  const ab=$('altBox'), fl=k==='escoba'||k==='bat'||k==='vuelo'||k==='cape'||k==='climb'||k==='hilo'; if(ab.hidden===fl) ab.hidden=!fl; if(fl){ const gnd=Math.max(W.waterLevel(P.x,P.z),groundAt(P.x,P.z,9999)), v=fmt(Math.max(0,P.y-gnd)); if($('altV').textContent!==v) $('altV').textContent=v; } }
+  const ab=$('altBox'), fl=k==='escoba'||k==='bat'||k==='vuelo'||k==='cape'||k==='climb'||k==='hilo'||k==='shfly'; if(ab.hidden===fl) ab.hidden=!fl; if(fl){ const gnd=Math.max(W.waterLevel(P.x,P.z),groundAt(P.x,P.z,9999)), v=fmt(Math.max(0,P.y-gnd)); if($('altV').textContent!==v) $('altV').textContent=v; } }
 // Acción while the power is on
-function pwAct(){ const k=PW.k; if(k==='escoba'&&PW.br){ const A=PW.br; return A.gnd?{k:'pwOff',label:'Bajar de la escoba'}:{k:'pwLand',label:A.auto?'Seguir volando':'Aterrizar'}; }
+function pwAct(){ const k=PW.k; if(k&&k.startsWith('sh')) return shAct(); if(k==='escoba'&&PW.br){ const A=PW.br; return A.gnd?{k:'pwOff',label:'Bajar de la escoba'}:{k:'pwLand',label:A.auto?'Seguir volando':'Aterrizar'}; }
   if(k==='cannon') return {k:'pwFire',label:'Disparar'}; if(k==='venda') return {k:'pwRel',label:'Soltarte'}; if(k==='bat') return {k:'pwBack',label:'Volver a ser Drácula'}; if(k==='ghost') return {k:'pwBack',label:'Volver'}; if(k==='roll') return {k:'pwBack',label:'Parar'};
   if(k==='wolf'&&PW.wf) return {k:'pwHowl',label:PW.wf.howlT>0?'Aullando…':'Aullar'}; if(k==='climb') return {k:'pwSpOff',label:'Soltarte de la pared'}; if(k==='hilo') return {k:'pwSpOff',label:'Soltarte del hilo'}; return null; }
-function pwDo(k){ if(k==='pwOff') pwBroomOff(false); else if(k==='pwLand'){ const A=PW.br; if(!A) return; A.auto=!A.auto; A.off=false; if(A.auto) tip('Aterrizaje automático: frena y baja en vertical. Mueve el joystick para cancelarlo',3000); }
+function pwDo(k){ if(k.startsWith('pwSh')){ shDo(k); return; } if(k==='pwOff') pwBroomOff(false); else if(k==='pwLand'){ const A=PW.br; if(!A) return; A.auto=!A.auto; A.off=false; if(A.auto) tip('Aterrizaje automático: frena y baja en vertical. Mueve el joystick para cancelarlo',3000); }
   else if(k==='pwFire') pwFire(); else if(k==='pwRel') pwVendaRelease(); else if(k==='pwBack') pwAgain(); else if(k==='pwHowl') pwHowl(); else if(k==='pwSpOff') pwSpOff(); }
-function pwStatus(){ const k=PW.k, kmh=fmt(Math.hypot(P.vx,P.vz)*3.6)+' km/h', left=PW.dur?' · quedan '+Math.max(0,Math.ceil(PW.dur-PW.t))+' s':'';
+function pwStatus(){ if(PW.k&&PW.k.startsWith('sh')) return shStatus(); const k=PW.k, kmh=fmt(Math.hypot(P.vx,P.vz)*3.6)+' km/h', left=PW.dur?' · quedan '+Math.max(0,Math.ceil(PW.dur-PW.t))+' s':'';
   if(k==='venda') return ['Momia · colgada de la venda','Joystick: columpiarte · mantén Saltar: recoger la venda y subir · Poder: soltarte con impulso'];
   if(k==='vuelo'&&PW.from==='arana') return ['Araña · por el aire','Poder cerca de una pared: agarrarte otra vez · Saltar: abrir el planeador'];
   if(k==='wolf'&&PW.wf){ const A=PW.wf; return ['Hombre lobo · lobo',kmh+left+(A.swim?' · nadando':'')+' · Saltar: salto largo · Acción: aullar · Poder: volver']; }
@@ -598,7 +598,7 @@ function pwStatus(){ const k=PW.k, kmh=fmt(Math.hypot(P.vx,P.vz)*3.6)+' km/h', l
 
 /* ================= with the room: the state (pw), what friends see and riding behind a friend's broom ================= */
 const PW_CODE={venda:1,escoba:2,bat:3,ghost:4,bones:5,roll:6,cannon:7,cape:8,wolf:11,climb:12,hilo:13};
-function pwNetState(o){ if(S.mode!=='pow'||!PW.k) return; const r2=x=>Math.round(x*100)/100, k=PW.k;
+function pwNetState(o){ shNetState(o); if(S.mode!=='pow'||!PW.k) return; if(PW.k.startsWith('sh')){ shPwNet(o); return; } const r2=x=>Math.round(x*100)/100, k=PW.k;
   if(k==='venda'&&PW.a) o.pw=[1,r2(PW.a.x),r2(PW.a.y),r2(PW.a.z)]; else if(k==='vuelo') o.pw=[PW.from==='cannon'?10:9,r2(Math.atan2(P.vy,Math.max(0.1,Math.hypot(P.vx,P.vz)))),0,0];
   else if(k==='escoba'&&PW.br) o.pw=[2,r2(PW.br.bank),r2(PW.br.pitch),PW.br.gnd?1:0]; else if(k==='bat'&&PW.bt) o.pw=[3,r2(PW.bt.bank),r2(PW.bt.pitch),0];
   else if(k==='bones'&&PW.bn) o.pw=[5,r2(PW.bn.t),r2(PW.bn.yaw),0]; else if(k==='roll'&&PW.rl) o.pw=[6,r2(PW.rl.vx),r2(PW.rl.vz),0];
@@ -609,7 +609,7 @@ function pwPeerV(p){ if(p.pwV) return p.pwV; const g=pwGrp(), V=p.pwV={q:new THR
 function pwPeerMesh(V,k){ if(V[k]) return V[k]; const mk={rope:pwRopeMesh,broom:pwBroomMesh,bat:pwBatMesh,bones:pwBonesMesh,cannon:pwCannonMesh,wolf:pwWolfMesh,thread:pwThreadMesh}[k]; let m;
   if(mk) m=mk(); else if(k==='ball'){ m=new THREE.Group(); const pk=hlPumpkin(PW_RB/0.74,0.3); m.add(pk); m.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); }
   pwGrp().add(m); return V[k]=m; }
-function pwPeer(p,s,R,inWorld,showRig,dt){ const c=inWorld&&s.m==='pow'&&Array.isArray(s.pw)?s.pw[0]|0:0; if(!c&&!p.pwV) return; const V=pwPeerV(p), q=s.pw||[0,0,0,0];
+function pwPeer(p,s,R,inWorld,showRig,dt){ shPeer(p,s,R,inWorld,showRig,dt); if(s.sh&&!p.pwV) return; const c=inWorld&&s.m==='pow'&&Array.isArray(s.pw)?s.pw[0]|0:0; if(!c&&!p.pwV) return; const V=pwPeerV(p), q=s.pw||[0,0,0,0];
   const gh=c===4; if(R&&(V.ghR!==R||V.gh!==gh)){ if(V.gh&&V.ghR&&V.ghR!==R) pwGhostLook(V.ghR,false); pwGhostLook(R,gh); V.gh=gh; V.ghR=R; }
   for(const k of ['rope','broom','bat','bones','ball','cannon','wolf','thread']) if(V[k]) V[k].visible=false;
   if(R){ const bb=R.torso.getObjectByName('hlBroom'); if(bb) bb.visible=c!==2; if(![2,3,7,10].includes(c)&&V.c&&[2,3,7,10].includes(V.c)&&R.root.rotation.order!=='XYZ') R.root.rotation.order='XYZ'; }

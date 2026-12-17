@@ -35,6 +35,8 @@ const WP={
   // D1: Navidad y Reyes (nieve, luces, árbol del hotel, trineos, bolas de nieve y regalos de Reyes en las mismas 20 casas de Halloween)
   navidad:{houses:20},
   pilla:{zones:3},
+  // SH: superhéroes (Llamarada, Turbo, Escarcha y Gigantón; g3sh.js)
+  heroes:{},
   // E1a: cuentas para los peques (perfiles, retos con monedas ×2, supercarga de los poderes, modo deberes y panel para padres)
   cuentas:{},
   fly:{zones:(W,WP)=>{ const pd=(W.COURTS||[]).filter(c=>c.k==='padel'), pc=pd.length?[pd.reduce((a,c)=>a+c.c[0],0)/pd.length,pd.reduce((a,c)=>a+c.c[1],0)/pd.length]:[W.HOT[0]+120,W.HOT[1]];

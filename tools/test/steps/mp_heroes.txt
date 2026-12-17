@@ -1,0 +1,51 @@
+# SH1 con la sala: A invita a superhéroes, B elige otro héroe (el de A sale cogido), se ven el traje, el vuelo y el primer poder; B levanta una lancha siendo gigante y A la ve en sus manos y luego donde la deja; si los dos eligen el mismo, el segundo cambia
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('HEROES1'); return __vg.MP.code; })()
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('HEROES1'); return __vg.MP.code; })()
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('fuego'); return 1; })()
+B: (()=>{ __vg.setTOD('mediodia'); return 1; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.tick(20,1/30); v.shInvite(); window.__pb=()=>[...v.MP.peers.values()][0]; return [v.S.mode,v.SH.h]; })()
+wait: 1500
+B: (()=>{ const v=__vg; window.__pa=()=>[...v.MP.peers.values()][0]; const q=document.getElementById('mpPrompt'), t=document.getElementById('mpPromptTxt').textContent, vis=!q.hidden; document.getElementById('mpPromptYes').click(); const c=[...document.querySelectorAll('.shc')].map(e=>e.querySelector('button').textContent); return {invitacion:vis&&t.slice(0,60), botones:c, hoja:!document.getElementById('shSheet').hidden}; })()
+shot: B mpsh_hoja
+B: (()=>{ const v=__vg; const r=v.shSet('fuego'); document.querySelector('[data-shh=giga]').click(); return {elDeAna:r}; })()
+wait: 2500
+B: (()=>{ const v=__vg, p=__pa(), s=p.out; v.setPaused(true); const x=s.x-4, z=s.z+3; v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,s.y+2); v.P.vx=v.P.vy=v.P.vz=0; v.camS.yaw=Math.atan2(s.z-z,s.x-x); v.camS.lastLook=performance.now()+1e7; v.tick(6,1/30); return {yo:v.SH.h, modo:v.S.mode, ana:[s.sh,p.rig.sh&&p.rig.sh.h,s.m], etiqueta:p.tag.textContent.slice(0,14)}; })()
+shot: B mpsh_trajes
+# Ana vuela
+A: (()=>{ const v=__vg, o={}; const b=__pb(); o.berto=[b.out.sh,b.rig.sh&&b.rig.sh.h]; v.shFlyPress(); v.inp.jh=true; v.tick(12,1/30); v.inp.jh=false; v.tick(20,1/30); v.SH.A.vf=40; v.inp.my=1; v.tick(1,1/30); return o; })()
+wait: 900
+B: (()=>{ const v=__vg; v.tick(8,1/30); const p=__pa(), s=p.out; v.camS.yaw=Math.atan2(s.z-v.P.z,s.x-v.P.x); v.camS.pitch=-0.2; v.S.snap=true; v.tick(2,1/30); return {codigo:s.pw, tumbado:+p.rig.body.rotation.z.toFixed(2), punoDelante:+p.rig.aR.sg.rotation.z.toFixed(2)}; })()
+shot: B mpsh_vuela
+# Ana corre, es Escarcha y es Turbo
+A: (()=>{ const v=__vg; v.inp.my=0; v.shOff(true); v.setMode('walk'); const q=v.shSpot(0); v.P.x=q[0]; v.P.z=q[1]; v.P.y=v.groundAt(q[0],q[1],v.W.terrain(q[0],q[1])+1.5); v.P.vx=v.P.vz=v.P.vy=0; v.tick(3,1/30); v.shSet('fuego',true); v.PW.cd=0; v.shPress(); v.SH.A.v=27; return v.PW.k; })()
+wait: 900
+B: (()=>{ const v=__vg; v.tick(10,1/30); const p=__pa(); return {correr:p.out.pw, fuego:!!(v.SH.pa&&v.SH.pa.o.visible)}; })()
+A: (()=>{ const v=__vg; v.shOff(true); v.shSet('hielo',true); v.PW.cd=0; v.shPress(); const A=v.WP.pier.A; v.P.x=A[0]+50; v.P.z=A[1]+45; v.P.y=0.06; v.P.onGround=true; v.tick(2,1/30); v.camS.yaw=0; v.camS.lastLook=performance.now()+1e7; v.inp.my=1; v.tick(30,1/30); return [v.PW.k,v.SH.A.wet]; })()
+wait: 700
+B: (()=>{ const v=__vg; const n=v.SH.iceN; v.tick(10,1/30); return {hielo:__pa().out.pw, rig:__pa().rig.sh.h, placas:v.SH.iceN-n}; })()
+A: (()=>{ const v=__vg; v.inp.my=0; v.shOff(true); const q=v.shSpot(0); v.P.x=q[0]; v.P.z=q[1]; v.P.swim=false; v.P.y=v.groundAt(q[0],q[1],v.W.terrain(q[0],q[1])+1.5); v.shSet('turbo',true); v.PW.cd=0; v.shPress(); v.tick(20,1/30); return v.PW.k; })()
+wait: 900
+B: (()=>{ const v=__vg; v.tick(10,1/30); const p=__pa(), s=p.out; v.camS.yaw=Math.atan2(s.z-v.P.z,s.x-v.P.x); v.camS.pitch=0.2; v.S.snap=true; v.tick(2,1/30); return {coche:s.pw, malla:!!(p.shV.car&&p.shV.car.visible), avatarOculto:!p.rig.root.visible}; })()
+shot: B mpsh_coche
+# Berto, gigante, levanta una lancha
+B: (()=>{ const v=__vg, J=v.JET.list.find(j=>j.type==='boat'); window.__J=J; v.P.x=J.x-9; v.P.z=J.z-3; v.P.y=-1.25; v.P.swim=true; v.camS.yaw=Math.atan2(3,9); v.camS.lastLook=performance.now()+1e7; v.P.yaw=v.camS.yaw; v.tick(3,1/30); v.PW.cd=0; v.shPress(); v.tick(60,1/30); v.shLift(); v.tick(60,1/30); return [v.PW.k,!!v.SH.held,v.JET.list.indexOf(J)]; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.shPowEnd(); v.tick(10,1/30); const p=__pb(), s=p.out, J=v.JET.list[3]; window.__J=J; const x=s.x-55, z=s.z-30; v.shFlyStart(); v.SH.A.x=x; v.SH.A.z=z; v.SH.A.y=14; v.SH.A.vf=0; v.camS.yaw=Math.atan2(s.z-z,s.x-x); v.camS.pitch=0.02; v.camS.lastLook=performance.now()+1e7; v.tick(6,1/30); v.S.snap=true; v.tick(2,1/30); return {gigante:s.pw, escala:+p.rig.root.scale.y.toFixed(1), lanchaEnAlto:Math.round(J.g.position.y), ocupada:!!J.remoteBy}; })()
+shot: A mpsh_gigante
+B: (()=>{ const v=__vg; v.P.yaw+=1.2; v.camS.yaw=v.P.yaw; v.tick(5,1/30); v.shLower(); v.tick(70,1/30); return [!v.SH.held,+__J.x.toFixed(1),+__J.z.toFixed(1)]; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.tick(10,1/30); return {libre:!__J.remoteBy, sitio:[+__J.x.toFixed(1),+__J.z.toFixed(1)], flota:Math.abs(__J.g.position.y)<0.5}; })()
+# los dos con el mismo héroe: se queda con él el de id más bajo
+A: (()=>{ const v=__vg; v.shAbort&&0; v.shOff(true); v.SH.h='hielo'; v.shSet('',true); v.SH.h=''; const r=v.shSet('hielo',true); return [v.MP.id<__pb().id,r]; })()
+B: (()=>{ const v=__vg; v.shPowEnd(); v.shOff(true); const t=v.shTaken; __pa().cur.sh=0; return v.shSet('hielo',true); })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(70,1/30); return v.SH.h; })()
+B: (()=>{ const v=__vg; v.tick(70,1/30); return v.SH.h; })()
+# Berto se va
+A: (()=>{ __vg.shOff(true); return 1; })()
+B: (()=>{ __vg.mpLeave&&__vg.mpLeave(false); return 1; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(5,1/30); return {quedan:v.MP.peers.size}; })()
+

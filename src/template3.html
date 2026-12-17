@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-
 .gpk.xbox.kA{background:#2e9a3e}.gpk.xbox.kB{background:#d33c38}.gpk.xbox.kX{background:#2c64c9}.gpk.xbox.kY{background:#c99a0f}
 .gpleg td .gpk{margin:1px 2px 1px 0}
 body.gpbar #modal{padding-bottom:var(--gpbh,50px)}
-body.gpbar #tqSheet,body.gpbar #sxSheet,body.gpbar #lkSheet,body.gpbar #kartSheet,body.gpbar #hotelSheet,body.gpbar #cirSheet,body.gpbar #bkSheet,body.gpbar #flSheet,body.gpbar #fgSheet,body.gpbar #hrSheet,body.gpbar #tdSheet,body.gpbar #hlSheet,body.gpbar #kdSheet,body.gpbar #nvSheet,body.gpbar #tgSheet{bottom:var(--gpbh,50px);max-height:calc(82vh - var(--gpbh,50px))}
+body.gpbar #tqSheet,body.gpbar #sxSheet,body.gpbar #lkSheet,body.gpbar #kartSheet,body.gpbar #hotelSheet,body.gpbar #cirSheet,body.gpbar #bkSheet,body.gpbar #flSheet,body.gpbar #fgSheet,body.gpbar #hrSheet,body.gpbar #tdSheet,body.gpbar #hlSheet,body.gpbar #kdSheet,body.gpbar #nvSheet,body.gpbar #tgSheet,body.gpbar #shSheet{bottom:var(--gpbh,50px);max-height:calc(82vh - var(--gpbh,50px))}
 body.gpbar #intro{padding-bottom:calc(var(--gpbh,50px) + 4px)}
 .mode.main.gp{box-shadow:0 0 0 3px #f2c230}
 @media (max-width:380px){ .mode{padding:10px;min-height:66px} .mode span{font-size:12px} }
@@ -366,16 +366,26 @@ body.race #mpFeed{opacity:.55}
 #bkT1{font-family:var(--f-display);font-weight:800;font-size:18px} #bkT2{font-weight:800;font-size:15px;color:var(--flag)} #bkT3,#bkT4{font-size:12.5px;font-weight:700;color:var(--muted)} #bkT4:empty{display:none} #bkOpt{pointer-events:auto;justify-self:center;margin-top:4px}
 #bkTrick{position:fixed;z-index:30;left:50%;top:22%;transform:translate(-50%,-6px);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.8);max-width:90vw}
 #bkTrick.show{opacity:1;transform:translate(-50%,0)} #bkTrick b{display:block;font-family:var(--f-display);font-weight:800;font-size:26px} #bkTrick span{display:block;font-weight:800;font-size:17px;color:#ffd84a}
-body.bkon #status{display:none} #tqSheet ul,#sxSheet ul,#lkSheet ul,#bkSheet ul,#flSheet ul,#fgSheet ul,#hrSheet ul,#tdSheet ul,#hlSheet ul,#kdSheet ul,#nvSheet ul,#tgSheet ul{margin:6px 0 10px;padding-left:18px} #tqSheet h3,#sxSheet h3,#lkSheet h3,#bkSheet h3,#flSheet h3,#fgSheet h3,#hrSheet h3,#tdSheet h3,#hlSheet h3,#kdSheet h3,#nvSheet h3,#tgSheet h3{margin:12px 0 4px}
+body.bkon #status{display:none} #tqSheet ul,#sxSheet ul,#lkSheet ul,#bkSheet ul,#flSheet ul,#fgSheet ul,#hrSheet ul,#tdSheet ul,#hlSheet ul,#kdSheet ul,#nvSheet ul,#tgSheet ul,#shSheet ul,#shSheet ol{margin:6px 0 10px;padding-left:18px} #tqSheet h3,#sxSheet h3,#lkSheet h3,#bkSheet h3,#flSheet h3,#fgSheet h3,#hrSheet h3,#tdSheet h3,#hlSheet h3,#kdSheet h3,#nvSheet h3,#tgSheet h3,#shSheet h3{margin:12px 0 4px}
 @media (max-width:640px){ #bkHud{left:calc(8px + var(--sl));transform:none;top:calc(8px + var(--st));max-width:calc(100vw - 176px);min-width:0;padding:5px 10px;text-align:left} #bkT1{font-size:15px} #bkT2{font-size:13.5px} #bkT3,#bkT4{font-size:11.5px} #bkOpt{justify-self:start;padding:3px 10px;min-height:0;font-size:12px} #bkTrick b{font-size:21px} }
 body.race #bkHud{top:calc(8px + var(--st));padding:4px 10px;min-width:0;gap:0;border-radius:10px} body.race #bkT1,body.race #bkT2{font-size:14px} body.race #bkT3,body.race #bkT4{font-size:11.5px} body.race #bkOpt{margin-top:2px;padding:3px 10px;min-height:0;font-size:12px}
 @media (max-width:640px){ body.race #bkHud{left:calc(8px + var(--sl));transform:none;max-width:calc(100vw - 172px);text-align:left} body.race #bkOpt{justify-self:start} }
 #kartLights{position:fixed;z-index:31;left:50%;top:32%;transform:translate(-50%,-50%);display:flex;gap:12px;padding:12px 18px;align-items:center;pointer-events:none}
 #kartLights i{width:34px;height:34px;border-radius:50%;background:#59605a;border:3px solid #16231b} #kartLights i.r{background:#e23b2e;box-shadow:0 0 16px #e23b2e} #kartLights i.g{background:#2fbf5a;box-shadow:0 0 16px #2fbf5a} #kartGo{font-family:var(--f-display);font-weight:800;font-size:22px;min-width:64px}
-#tqSheet,#sxSheet,#lkSheet,#kartSheet,#hotelSheet,#cirSheet,#bkSheet,#flSheet,#fgSheet,#hrSheet,#tdSheet,#hlSheet,#kdSheet,#nvSheet,#tgSheet{position:fixed;z-index:34;left:0;right:0;bottom:0;margin:0 auto;width:min(560px,100%);max-height:82vh;overflow-y:auto;padding:14px 16px calc(16px + var(--sb));border-radius:18px 18px 0 0;box-sizing:border-box}
-#hotelSheet h2,#kartSheet h2,#cirSheet h2,#bkSheet h2,#flSheet h2,#hlSheet h2,#kdSheet h2,#nvSheet h2,#tgSheet h2{font-family:var(--f-display);margin:0 0 6px;font-size:21px} #hotelSheet p,#kartSheet p,#cirSheet p,#bkSheet p,#flSheet p,#hlSheet p,#kdSheet p,#tgSheet p{margin:0 0 8px;font-size:14px;line-height:1.45} #kartSheet .qual{margin:7px 0;font-size:13px} #kartSheet ul{margin:6px 0 10px;padding-left:18px}
+#tqSheet,#sxSheet,#lkSheet,#kartSheet,#hotelSheet,#cirSheet,#bkSheet,#flSheet,#fgSheet,#hrSheet,#tdSheet,#hlSheet,#kdSheet,#nvSheet,#tgSheet,#shSheet{position:fixed;z-index:34;left:0;right:0;bottom:0;margin:0 auto;width:min(560px,100%);max-height:82vh;overflow-y:auto;padding:14px 16px calc(16px + var(--sb));border-radius:18px 18px 0 0;box-sizing:border-box}
+#hotelSheet h2,#kartSheet h2,#cirSheet h2,#bkSheet h2,#flSheet h2,#hlSheet h2,#kdSheet h2,#nvSheet h2,#tgSheet h2,#shSheet h2{font-family:var(--f-display);margin:0 0 6px;font-size:21px} #hotelSheet p,#kartSheet p,#cirSheet p,#bkSheet p,#flSheet p,#hlSheet p,#kdSheet p,#tgSheet p,#shSheet p{margin:0 0 8px;font-size:14px;line-height:1.45} #kartSheet .qual{margin:7px 0;font-size:13px} #kartSheet ul{margin:6px 0 10px;padding-left:18px}
 .musvol{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)} .musvol input{width:110px;accent-color:var(--accent)}
 #hotelSheet .drinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px} #hotelSheet .drink{display:grid;gap:3px;text-align:left;padding:10px 12px;height:auto;white-space:normal;line-height:1.3} #hotelSheet .drink span{font-size:12.5px;font-weight:600;color:var(--muted)}
+/* superhéroes (SH) */
+#bFly{position:absolute;right:-3px;bottom:calc(100% + 84px);width:60px;height:60px;padding:0;background:rgba(31,95,208,.9);font-size:23px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px} #bFly.run{background:rgba(22,35,27,.78)}
+#bFly small{display:block;font-size:10px;font-weight:800;max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:460px){ #bFly{right:auto;left:-62px;bottom:66px;width:52px;height:52px;font-size:20px} }
+@media (max-height:760px){ body.shon #altBox{right:calc(88px + var(--sr))} } @media (max-height:460px){ body.shon #altBox{right:calc(156px + var(--sr))} } #shSheet{font-size:14.5px;line-height:1.4} @media (max-width:420px){ #mHero b{font-size:15px;letter-spacing:-.01em} }
+.shgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media (max-width:520px){ .shgrid{grid-template-columns:1fr} }
+.shc{display:grid;grid-template-columns:112px 1fr;gap:10px;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden} .shc.on{border-color:var(--hc);box-shadow:0 0 0 2px var(--hc)} .shc.off .shp{filter:grayscale(.8);opacity:.6}
+.shp{background:radial-gradient(circle at 50% 38%,#fff 0,var(--hc2) 46%,var(--hc) 130%);display:flex;align-items:center;justify-content:center;min-height:150px} .shp img{width:112px;height:auto;display:block} .shp i{font-size:44px;font-style:normal}
+.sht{padding:9px 10px 10px 0;display:flex;flex-direction:column;gap:2px;align-items:flex-start;font-size:13px;line-height:1.35;min-width:0} .sht>b{font-family:var(--f-display);font-size:18px;line-height:1.1} .sht>span{font-size:12.5px;font-weight:700;color:var(--muted)} #shSheet .sht ul{margin:4px 0 7px;padding-left:15px} .sht .note{font-size:12px} .sht .btn{margin-top:auto}
+@media (min-width:700px){ #shSheet{width:min(820px,100%)} }
 /* Halloween (H1) */
 #hlHud{position:fixed;z-index:12;left:calc(8px + var(--sl));top:calc(80px + var(--st));padding:6px 11px;display:grid;gap:1px;font-size:13px;line-height:1.3;cursor:pointer;border-left:4px solid #f07f1e;max-width:min(300px,60vw);transition:transform .18s}
 #hlHud #hlT1{font-size:13.5px} #hlHud #hlT3{font-size:12px;color:var(--muted)} #hlHud.bump{animation:hlBump .35s} @keyframes hlBump{50%{transform:scale(1.08)}}
@@ -648,6 +658,7 @@ body.zntrip #lkHud{display:none}
     <button class="mode" id="mHallo" hidden><i aria-hidden="true">🎃</i><b>Halloween</b><span>Noche de miedo suave: calabazas encendidas, fantasmas y brujas, truco o trato por las villas y disfraces</span></button>
       <button class="mode" id="mTag" hidden><i aria-hidden="true">🔦</i><b>Pilla-pilla</b><span>Escondite y pilla-pilla de noche con linterna por las villas, con la sala o con jugadores de la máquina</span></button>
       <button class="mode" id="mXmas" hidden><i aria-hidden="true">🎄</i><b>Navidad</b><span>Nieve en la isla: trineos, bolas de nieve, muñecos, luces en las villas y regalos de Reyes</span></button>
+    <button class="mode" id="mHero" hidden><i aria-hidden="true">🦸</i><b>Superhéroes</b><span>Llamarada, Turbo, Escarcha y Gigantón: cuatro héroes que vuelan, cada uno con su traje y su poder, solo o con la sala</span></button>
     <button class="mode" id="mKids" hidden><i aria-hidden="true">🐶</i><b>Para los peques</b><span>Perro, minigolf loco, búsqueda del tesoro con cromos, caballos y patos, tirolina, tobogán, fuegos artificiales y modo fácil</span></button>
     <button class="mode" id="mMath" hidden><i aria-hidden="true">🔢</i><b>Cuentas</b><span>Sumas y restas para los peques: retos con monedas ×2, supercarga de los poderes y modo deberes</span></button>
     <button class="mode" id="mSchool" hidden><i aria-hidden="true">🏫</i><b>El colegio por dentro</b><span>Entra en el edificio principal: recepción, biblioteca, aulas, laboratorio, salón de actos y comedor, con recorrido guiado y plano</span></button>
@@ -699,6 +710,7 @@ body.zntrip #lkHud{display:none}
     <button class="rb pe" id="bView" hidden aria-label="Ver en tercera persona">3ª</button>
     <button class="rb pe" id="bJump" aria-label="Saltar">Saltar</button>
     <button class="rb pe" id="bPow" hidden aria-label="Poder del disfraz"><span id="bPowI">🎃</span><small id="bPowT">Poder</small></button>
+    <button class="rb pe" id="bFly" hidden aria-label="Volar" title="Volar (V, o L1 / LB en el mando)"><span id="bFlyI">🦸</span><small id="bFlyT">Volar</small></button>
     <button class="rb pe" id="bSup" hidden aria-label="Supercarga del poder con una cuenta" title="Supercarga: una cuenta (K, o R3 en el mando)"><span>⚡</span><small>Cuenta</small></button>
     <button class="rb pe" id="bDog" hidden aria-label="Tirarle la pelota al perro"><span id="bDogI">🎾</span><small id="bDogT">Pelota</small></button>
     <button class="rb pe" id="bSnow" hidden aria-label="Lanzar una bola de nieve"><span>❄</span><small>Bola</small></button>
@@ -848,6 +860,7 @@ body.zntrip #lkHud{display:none}
 <div id="mtCard" class="panel" hidden role="dialog" aria-modal="true" aria-label="Cuentas"><div id="mtCardB"></div></div>
 <div id="meHud" class="panel" hidden aria-live="polite"><div id="meT1"></div><div id="meQ" class="num"></div><div id="meT2" class="num"></div><button class="btn small" id="meX">Dejarlo</button></div>
 <div id="hlSheet" class="panel" hidden role="dialog" aria-label="Halloween"><div id="hlBody"></div></div>
+<div id="shSheet" class="panel" hidden role="dialog" aria-label="Superhéroes de Valdecañas"><div id="shBody"></div></div>
 <div id="nvSheet" class="panel" hidden role="dialog" aria-label="Navidad y Reyes"><div id="nvBody"></div></div>
 <div id="tgSheet" class="panel" hidden role="dialog" aria-label="Pilla-pilla y escondite de noche"><div id="tgBody"></div></div>
 <div id="tgHud" class="panel" hidden role="button" title="Pilla-pilla: toca para ver la clasificación"></div>

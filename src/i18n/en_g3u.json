@@ -71,5 +71,7 @@
 "En un número (hándicap) o el volumen: izquierda y derecha lo cambian": "On a number (handicap) or the volume: left and right change it",
 "Abrir y cerrar el menú; en el inicio, la guía": "Open and close the menu; on the start screen, the guide",
 "</tbody></table><p class=\"note\">Cada stick tiene una zona muerta del 15 %: un toque muy leve no mueve nada. Con el mando conectado sale abajo una <b>barra de ayuda</b> con los botones que valen en esa pantalla y los símbolos de tu mando; desaparece al tocar la pantalla o usar el ratón y vuelve al pulsar el mando. Los avisos (una invitación, la pregunta del copiloto) se contestan con la cruceta, ": "</tbody></table><p class=\"note\">Each stick has a 15 % dead zone: a very light touch doesn't move anything. With the controller connected, a <b>help bar</b> appears at the bottom with the buttons that work on that screen and your controller's symbols; it disappears when you touch the screen or use the mouse and comes back when you press the controller. Messages (an invitation, the co-pilot question) are answered with the d-pad, ",
-" sin dejar de moverte con el stick.</p>": " without stopping moving with the stick.</p>"
+" sin dejar de moverte con el stick.</p>": " without stopping moving with the stick.</p>",
+"<b>Superhéroes:</b> L1 / LB (o ✕ / A dos veces) echa a volar o aterriza; △ / Y usa el poder; volando, ✕ / A sube y L2 / LT baja; de gigante, □ / X levanta y deja coches y lanchas; ○ / B lo termina":"<b>Superheroes:</b> L1 / LB (or ✕ / A twice) takes off or lands; △ / Y uses the power; in flight, ✕ / A goes up and L2 / LT goes down; as a giant, □ / X lifts and puts down cars and boats; ○ / B ends it",
+"Héroes":"Heroes"
 }

@@ -58,7 +58,7 @@ function buildRig(sk){
   if(sk.H||sk.W) root.scale.set(sk.W||1,sk.H||1,sk.W||1);
   root.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
   if(sk.hs2||sk.gt) tdHair(R,sk); if(sk.uni) unDress(R,sk);
-  if(sk.cos) hlDress(R,sk.cos);
+  if(sk.cos) hlDress(R,sk.cos); if(sk.hero) shDress(R,sk);
   return R;
 }
 function poseRig(R,st,t,k){
@@ -251,7 +251,7 @@ const P={x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,onGround:false,swim:false,sprint:false
 const camS={yaw:0,pitch:0.3,dist:5.4,lastLook:0,pos:new V3(),look:new V3()};
 const inp={mx:0,my:0,jumpQ:false,keys:{},lookDX:0,lookDY:0};
 let rig=null, glider=null, plane=null;
-function setSkin(i,av){ S.skin=i; store.set('vg_skin',String(i)); if(!av){ S.av=null; store.set(WP.key+'_av',''); } const vis=rig?rig.root.visible:false; if(rig){ scene.remove(rig.root); } rig=buildRig(unApply(prgSkin(tdMySkin()||(av?avSkin(av):SKINS[i])),unCode())); scene.add(rig.root); glider=makeGlider(); rig.root.add(glider); rig.root.visible=vis&&S.mode!=='menu'; if(camS.fp) rig.root.traverse(o=>o.layers.set(2)); mpHello(); }
+function setSkin(i,av){ S.skin=i; store.set('vg_skin',String(i)); if(!av){ S.av=null; store.set(WP.key+'_av',''); } const vis=rig?rig.root.visible:false; if(rig){ scene.remove(rig.root); } rig=buildRig(shOn()?shSkin(SH.h):unApply(prgSkin(tdMySkin()||(av?avSkin(av):SKINS[i])),unCode())); scene.add(rig.root); glider=makeGlider(); rig.root.add(glider); rig.root.visible=vis&&S.mode!=='menu'; if(camS.fp) rig.root.traverse(o=>o.layers.set(2)); mpHello(); }
 
 /* audio */
 let AC=null, windNode=null, windGain=null, master=null, waterGain=null, cricketGain=null, noiseBuf=null;
@@ -489,6 +489,7 @@ function updateDrive(dt){
 
 /* ================= on-foot movement ================= */
 function updateWalk(dt){
+  if(inp.jumpQ&&shOn()&&!P.onGround&&!P.swim&&!S.interior&&!shWhy()){ inp.jumpQ=false; shFlyStart(); return; }   // SH: jump again in the air = fly
   const f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], r=[-Math.sin(camS.yaw),Math.cos(camS.yaw)];
   let mx=inp.mx, my=inp.my; const mag=Math.min(1,Math.hypot(mx,my));
   const wx=f[0]*my+r[0]*mx, wz=f[1]*my+r[1]*mx; const wl=Math.hypot(wx,wz)||1;

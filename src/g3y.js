@@ -103,7 +103,7 @@ function prgBuy(id,redo){ const it=prgItem(id); if(!it) return 'no'; if(prgOwned
   const ds=typeof meShopDisc==='function'?meShopDisc(it,redo):0; if(ds<0) return 'ask'; const pr=it.p-ds;
   PRG.coins-=pr; PRG.own[id]=1; PRG.log.unshift([Date.now(),-pr,it.n+(ds?' (−10 % por la cuenta)':'')]); if(PRG.log.length>12) PRG.log.length=12; prgSave(); blip('gold'); prgEquip(id);
   if(SHOP.filter(s=>s.p>0&&PRG.own[s.id]).length>=5) prgTrophy('tienda'); return 'buy'; }
-function prgEquip(id){ const it=prgItem(id); if(!it||!prgOwned(it)) return false; PRG.eq[it.slot]=id; prgSave(); prgApply(); return true; }
+function prgEquip(id){ const it=prgItem(id); if(!it||!prgOwned(it)) return false; PRG.eq[it.slot]=id; if(it.slot==='disfraz') shOff(true); prgSave(); prgApply(); return true; }
 function prgBase(slot){ delete PRG.eq[slot]; prgSave(); prgApply(); }
 
 // ---- the cup drawn in SVG (vitrina, avisos) and in 3D (vitrina del hotel)
