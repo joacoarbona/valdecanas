@@ -1,0 +1,31 @@
+# SH1 · superhéroes (Valdecañas): hoja y retratos, los cuatro héroes (traje, volar, primer poder), botones, teclado, mando, agua, casas, disfraz, mapa, guía y glosario
+js: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); }; window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shPowEnd&&v.shOff(true); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.lastLook=0; v.PW.cd=0; v.tick(3,1/30); }; let b=null; for(let k=0;k<1500&&!b;k++){ const a=k*2.4, d=20+k*0.5, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d; let ok=true; for(let u=-4;u<120&&ok;u+=3){ const X=x+u, g=v.W.terrain(X,z); if(g<2||Math.abs(g-v.W.terrain(X+3,z))>1||v.bldAt(X,z,2)||!v.dsSpot({k:'walk',o:v.P},X,z)||!v.dsFits({k:'walk',o:v.P},X,z,0,2)) ok=false; } if(ok) b=[x,z]; } window.__run=b; return {boton:!document.getElementById('mHero').hidden, pista:b&&b.map(Math.round)}; })()
+js: (()=>{ document.getElementById('mHero').click(); const c=[...document.querySelectorAll('.shc')]; return {tarjetas:c.map(e=>e.querySelector('.sht b').textContent+' · '+e.querySelector('.sht span').textContent), retratos:c.filter(e=>e.querySelector('img')).length}; })()
+shot: heroes_hoja
+js: (()=>{ document.getElementById('mHero').click(); const c=[...document.querySelectorAll('.shc')]; return {tarjetas:c.map(e=>e.querySelector('.sht b').textContent+' · '+e.querySelector('.sht span').textContent), retratos:c.filter(e=>e.querySelector('img')).length}; })()
+shot: juan_hoja
+js: (()=>{ document.querySelector('[data-shh=rayo]').click(); return new Promise(r=>setTimeout(()=>r({modo:__vg.S.mode,heroe:__vg.SH.h,icono:document.getElementById('bPowI').textContent,icono2:document.getElementById('bPow2I').textContent,rotulo2:document.getElementById('bPow2T').textContent}),1000)); })()
+tick: 5
+js: __put(__run[0],__run[1],0)
+js: __side(2.7,0.12)
+shot: juan_pie
+# teletransporte a pie: hacia donde miras, y con el joystick hacia un lado
+js: (()=>{ const v=__vg, o={}; const x0=v.P.x, z0=v.P.z; v.camS.yaw=0; v.shPress(); o.salto=Math.round(Math.hypot(v.P.x-x0,v.P.z-z0)); o.modo=v.S.mode; o.cd=v.PW.cd; o.suelo=Math.abs(v.P.y-v.groundAt(v.P.x,v.P.z,v.P.y+1))<0.2; const x1=v.P.x; v.shPress(); o.recargando=Math.round(v.P.x-x1); v.tick(80,1/30); o.cd2=v.PW.cd; v.inp.mx=1; v.inp.my=0; const z1=v.P.z, x2=v.P.x; v.shPress(); v.inp.mx=0; o.lado=[Math.round(v.P.x-x2),Math.round(v.P.z-z1)]; return o; })()
+tick: 6
+js: __side(2.6,0.1)
+shot: juan_tele
+# contra un edificio: cae antes, nunca dentro
+js: (()=>{ const v=__vg; let b=null; for(const q of v.W.BLD||[]){ if(q.top-v.W.terrain(q.cx||0,q.cz||0)>4) { b=q; break; } } return !!b; })()
+# rayos
+js: (()=>{ const v=__vg, o={}; v.PW.cd=0; v.SV.cd=0; const n=v.SV.balls.length; v.svPress(); o.bola=[v.SV.balls.length-n,v.SV.balls[v.SV.balls.length-1].k]; o.cd=v.SV.cd; v.tick(4,1/30); return o; })()
+js: __side(2.2,0.15)
+shot: juan_rayo
+tick: 60
+# volar y teletransporte volando
+js: (()=>{ const v=__vg, o={}; v.camS.lastLook=0; v.inp.jumpQ=true; v.tick(4,1/30); v.inp.jumpQ=true; v.tick(3,1/30); o.vuela=[v.S.mode,v.PW.k]; v.inp.my=1; v.inp.jh=true; v.tick(40,1/30); v.inp.jh=false; v.inp.my=0; v.tick(20,1/30); o.kmh=Math.round(Math.hypot(v.SH.A.vf)*3.6); const x=v.SH.A.x, z=v.SH.A.z; v.PW.cd=0; v.shPress(); o.saltoAire=Math.round(Math.hypot(v.SH.A.x-x,v.SH.A.z-z)); o.sigue=[v.S.mode,v.PW.k]; v.tick(3,1/30); return o; })()
+js: __side(2.0,0.05)
+shot: juan_vuela
+# misiones: la propia, sus medallas, y textos
+js: (()=>{ const v=__vg, o={}; o.propia=v.svDef('propia','rayo').n; o.medallas=v.svMedals('propia','rayo'); o.cajas=v.svMedals('cajas','rayo'); v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; o.juan=/Juan/.test(t); o.cinco=/Chispazo/.test(t); return o; })()
+js: (()=>{ const v=__vg; v.shSheet('misiones'); const t=document.getElementById('shBody').textContent; return {chispazo:/Chispazo/.test(t), segundo:/Rayo/.test(t)}; })()
+
