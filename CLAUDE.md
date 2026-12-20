@@ -221,6 +221,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - **Stick** (`hockey`, Connie): pelo largo ondulado castaño claro con puntas más claras y raya en medio, cinta naranja, espinilleras y el stick en la mano (`out.stick`, gira al tirar con `SH.swing`). Primer poder **tiro de hockey** (`shHkGo`, instantáneo como el teletransporte: `svShoot('hockey')`, bola rasa que bota, recarga 0,9 s, `shvp` k=5). Segundo poder **¡six-seven!** (`sh67Start`: modo corto `sh67`, código 27, 1,7 s de baile `sh67Pose`, un 6 y un 7 que suben y bajan `sh67Over`, voz «six seven» con `speechSynthesis` si hay sonido, onda que rompe lo que está a menos de 12 m con `svHit`; mensaje `shv7` con `w` = ids de los amigos a menos de 16 m, que bailan y reciben aviso en `sh67Got`).
   - **Misiones propias**: «Canastas arcoíris» (8 canastas, `svHoopMesh`, tipo `canasta`, solo con el balón) y «Goles de hockey» (8 porterías, `svGoalMesh`, tipo `porteria`, solo con la bola de hockey), en los sitios de las antorchas, mirando al campo de entrenamiento. Medallas sin probar con niños (`svMedals`: oro 33 s y 28 s).
   - **Prueba**: `steps/chicas.txt` (ms.py, Valdecañas; `.src` con `mkst.py`). Sin probar con dos jugadores (mp2.py).
+  - **Publicado** (20-dic): repo, artefacto de Valdecañas de la tabla (versión 1797762635-0b1b, solo `index.html`) y joaco.org (PR #80, fusionado con el sí de Joaquín).
 
 ## Estado a 18 de diciembre de 2026 (Juan, quinto héroe)
 
