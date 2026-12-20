@@ -1,0 +1,46 @@
+# Arcoíris (Casilda) y Stick (Connie): desplegable «Más superhéroes», unicornio, canasta, tiro de hockey, six-seven, misiones propias, sala y textos
+js: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); }; window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shPowEnd(); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.lastLook=0; v.PW.cd=0; v.SV.cd=0; v.tick(3,1/30); }; let b=null; for(let k=0;k<1500&&!b;k++){ const a=k*2.4, d=20+k*0.5, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d; let ok=true; for(let u=-4;u<120&&ok;u+=3){ const X=x+u, g=v.W.terrain(X,z); if(g<2||Math.abs(g-v.W.terrain(X+3,z))>1||v.bldAt(X,z,2)||!v.dsSpot({k:'walk',o:v.P},X,z)||!v.dsFits({k:'walk',o:v.P},X,z,0,2)) ok=false; } if(ok) b=[x,z]; } window.__run=b; return {pista:b&&b.map(Math.round)}; })()
+js: (()=>{ document.getElementById('mHero').click(); const c=[...document.querySelectorAll('.shc')], d=document.getElementById('shMore'); return {fuera:[...document.querySelectorAll('#shBody > .shgrid .shc .sht b')].map(e=>e.textContent), desplegable:d&&d.querySelector('summary').textContent, abierto:d&&d.open, dentro:[...d.querySelectorAll('.sht b')].map(e=>e.textContent), retratos:c.filter(e=>e.querySelector('img')).length}; })()
+js: (()=>{ const d=document.getElementById('shMore'); d.open=true; return d.open; })()
+shot: chicas_hoja
+js: (()=>{ document.querySelector('[data-shh=uni]').click(); return new Promise(r=>setTimeout(()=>r({heroe:__vg.SH.h,i1:document.getElementById('bPowI').textContent,i2:document.getElementById('bPow2I').textContent,t2:document.getElementById('bPow2T').textContent}),1000)); })()
+tick: 5
+js: __put(__run[0],__run[1],0)
+js: __side(2.7,0.12)
+shot: casilda_pie
+# unicornio
+js: (()=>{ const v=__vg, o={}; v.camS.yaw=0; v.shPress(); o.modo=[v.S.mode,v.PW.k]; v.inp.my=1; v.tick(60,1/30); o.kmh=Math.round(v.SH.A.v*3.6); v.inp.keys={ShiftLeft:true}; v.tick(40,1/30); o.kmhEsprint=Math.round(v.SH.A.v*3.6); v.inp.keys={}; v.inp.jumpQ=true; v.tick(8,1/30); o.salta=!v.P.onGround; v.tick(30,1/30); o.unicornio=v.SH.uni&&v.SH.uni.visible; o.estado=v.shStatus().join(' | '); return o; })()
+js: __side(2.4,0.12)
+shot: casilda_unicornio
+# por el agua: busca una orilla con agua honda delante
+js: (()=>{ const v=__vg, o={}; let s=null; for(let k=0;k<4000&&!s;k++){ const a=k*0.37, d=100+k*0.4, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d, g=v.W.terrain(x,z); if(g<v.W.waterLevel(x,z)+0.5) continue; for(const yaw of [0,1.57,3.14,4.71]){ const X=x+Math.cos(yaw)*14, Z=z+Math.sin(yaw)*14; if(v.W.terrain(X,Z)<v.W.waterLevel(X,Z)-2&&!v.bldAt(x,z,2)) { s=[x,z,yaw]; break; } } } if(!s) return 'sin orilla'; v.shPowEnd(); __put(s[0],s[1],s[2]); v.PW.cd=0; v.camS.yaw=s[2]; v.shPress(); v.inp.my=1; v.tick(45,1/30); o.mojado=v.SH.A&&v.SH.A.wet; o.alto=Math.round((v.P.y-v.W.waterLevel(v.P.x,v.P.z))*100)/100; o.modo=v.PW.k; v.inp.my=0; v.tick(10,1/30); return o; })()
+js: __side(2.3,0.15)
+shot: casilda_agua
+js: (()=>{ const v=__vg, o={}; v.PW.t=99; v.tick(2,1/30); o.fin=[v.S.mode,v.P.swim]; return o; })()
+# canasta: botan
+js: (()=>{ const v=__vg, o={}; __put(__run[0],__run[1],0); v.SV.cd=0; const n=v.SV.balls.length; v.svPress(); const b=v.SV.balls[v.SV.balls.length-1]; o.bola=[v.SV.balls.length-n,b&&b.k]; let bot=0; for(let i=0;i<110;i++){ v.tick(1,1/30); if(b.bn>bot) bot=b.bn; } o.botes=bot; o.lejos=Math.round(Math.hypot(b.x-v.P.x,b.z-v.P.z)); return o; })()
+# Stick
+js: (()=>{ __vg.shPlay('hockey'); return new Promise(r=>setTimeout(()=>r({heroe:__vg.SH.h,i1:document.getElementById('bPowI').textContent,t2:document.getElementById('bPow2T').textContent}),1000)); })()
+js: __put(__run[0],__run[1],0)
+js: __side(2.7,0.12)
+shot: connie_pie
+js: (()=>{ const v=__vg, o={}; v.camS.yaw=0; const n=v.SV.balls.length; v.shPress(); const b=v.SV.balls[v.SV.balls.length-1]; o.tiro=[v.SV.balls.length-n,b&&b.k,Math.round(b.y-v.P.y)]; o.cd=v.PW.cd; o.modo=v.S.mode; let bot=0; let sueloMin=9; for(let i=0;i<90;i++){ v.tick(1,1/30); if(b.bn>bot) bot=b.bn; sueloMin=Math.min(sueloMin,b.y-v.groundAt(b.x,b.z,b.y+1)); } o.botes=bot; o.lejos=Math.round(Math.hypot(b.x-v.P.x,b.z-v.P.z)); o.rasa=Math.round(sueloMin*100)/100; return o; })()
+# six-seven: rompe las cajas cerca, baila, y a un amigo le llega
+js: (()=>{ const v=__vg, o={}; v.svField&&v.svField(); const it=v.svHittable()[0]; if(it){ __put(it.x-6,it.z,0); } v.SV.cd=0; v.svPress(); o.modo=[v.S.mode,v.PW.k]; o.rotas=it?it.st:'sin cajas'; o.seis=(v.SH.six||[]).length; v.tick(15,1/30); return o; })()
+js: __side(2.6,0.1)
+shot: connie_67
+js: (()=>{ const v=__vg, o={}; v.tick(50,1/30); o.vuelve=v.S.mode; o.cd=Math.round(v.SV.cd*10)/10; v.MP.id=7; v.sh67Got({n:'Connie'},{t:'shv7',p:[v.P.x+3,v.P.y,v.P.z],w:[7]}); o.toast=document.getElementById('toast').textContent; v.MP.id=null; return o; })()
+# misiones propias
+js: (()=>{ const v=__vg, o={}; for(const h of ['uni','hockey']){ o[h]={n:v.svDef('propia',h).n,N:v.svPlan('propia',h).L.length,med:v.svMedals('propia',h),cajas:v.svMedals('cajas',h)}; } return o; })()
+js: (async()=>{ const v=__vg; v.svStart('propia'); await new Promise(r=>setTimeout(r,800)); v.tick(130,1/30); const M=v.SV.m, it=M.items[0]; __put(it.x-8,it.z,0); v.camS.yaw=0; v.shPress(); for(let i=0;i<40;i++) v.tick(1,1/30); return {st:M.st,N:M.N,kind:it.kind,gol:it.st,got:M.got}; })()
+js: __side(2.2,0.15)
+shot: connie_gol
+js: (()=>{ __vg.svQuit(true); __vg.shPlay('uni'); return 1; })()
+tick: 30
+js: (async()=>{ const v=__vg; v.svStart('propia'); await new Promise(r=>setTimeout(r,800)); v.tick(130,1/30); const M=v.SV.m, it=M.items[0]; __put(it.x-9,it.z,0); v.camS.yaw=0; v.SV.cd=0; v.svPress(); for(let i=0;i<60;i++) v.tick(1,1/30); return {st:M.st,N:M.N,kind:it.kind,canasta:it.st,got:M.got}; })()
+js: __side(2.2,0.2)
+shot: casilda_canasta
+js: (()=>{ __vg.svQuit(true); return 1; })()
+# textos
+js: (()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; return {arcoiris:/Arcoíris/.test(t),stick:/Stick/.test(t),six:/six-seven/i.test(t),guia:/Casilda/.test(v.shGuideHTML()),glos:/Six-seven/.test(v.shGlossHTML()),leyenda:/Arcoíris/.test(v.shLegend()),inicio:/Arcoíris/.test(document.getElementById('mHero').textContent)}; })()
+
