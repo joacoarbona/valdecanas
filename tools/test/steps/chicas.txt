@@ -1,4 +1,4 @@
-# Arcoíris (Casilda) y Stick (Connie): desplegable «Más superhéroes», unicornio, canasta, tiro de hockey, six-seven, misiones propias, sala y textos
+# Arcoíris (Casilda) y Stick (Connie): desplegable «Más superhéroes», delfín, canasta, tiro de hockey, six-seven, misiones propias, sala y textos
 js: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); }; window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shPowEnd(); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.lastLook=0; v.PW.cd=0; v.SV.cd=0; v.tick(3,1/30); }; let b=null; for(let k=0;k<1500&&!b;k++){ const a=k*2.4, d=20+k*0.5, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d; let ok=true; for(let u=-4;u<120&&ok;u+=3){ const X=x+u, g=v.W.terrain(X,z); if(g<2||Math.abs(g-v.W.terrain(X+3,z))>1||v.bldAt(X,z,2)||!v.dsSpot({k:'walk',o:v.P},X,z)||!v.dsFits({k:'walk',o:v.P},X,z,0,2)) ok=false; } if(ok) b=[x,z]; } window.__run=b; return {pista:b&&b.map(Math.round)}; })()
 js: (()=>{ document.getElementById('mHero').click(); const c=[...document.querySelectorAll('.shc')], d=document.getElementById('shMore'); return {fuera:[...document.querySelectorAll('#shBody > .shgrid .shc .sht b')].map(e=>e.textContent), desplegable:d&&d.querySelector('summary').textContent, abierto:d&&d.open, dentro:[...d.querySelectorAll('.sht b')].map(e=>e.textContent), retratos:c.filter(e=>e.querySelector('img')).length}; })()
 js: (()=>{ const d=document.getElementById('shMore'); d.open=true; return d.open; })()
@@ -8,10 +8,10 @@ tick: 5
 js: __put(__run[0],__run[1],0)
 js: __side(2.7,0.12)
 shot: casilda_pie
-# unicornio
-js: (()=>{ const v=__vg, o={}; v.camS.yaw=0; v.shPress(); o.modo=[v.S.mode,v.PW.k]; v.inp.my=1; v.tick(60,1/30); o.kmh=Math.round(v.SH.A.v*3.6); v.inp.keys={ShiftLeft:true}; v.tick(40,1/30); o.kmhEsprint=Math.round(v.SH.A.v*3.6); v.inp.keys={}; v.inp.jumpQ=true; v.tick(8,1/30); o.salta=!v.P.onGround; v.tick(30,1/30); o.unicornio=v.SH.uni&&v.SH.uni.visible; o.estado=v.shStatus().join(' | '); return o; })()
+# delfín (sustituye al unicornio en SH3a)
+js: (()=>{ const v=__vg, o={}; v.camS.yaw=0; v.shPress(); o.modo=[v.S.mode,v.PW.k]; v.inp.my=1; v.tick(60,1/30); o.kmh=Math.round(v.SH.A.v*3.6); v.inp.keys={ShiftLeft:true}; v.tick(40,1/30); o.kmhEsprint=Math.round(v.SH.A.v*3.6); v.inp.keys={}; v.inp.jumpQ=true; v.tick(8,1/30); o.salta=!v.P.onGround; v.tick(45,1/30); o.delfin=v.SH.del&&v.SH.del.visible; o.estado=v.shStatus().join(' | '); return o; })()
 js: __side(2.4,0.12)
-shot: casilda_unicornio
+shot: casilda_delfin
 # por el agua: busca una orilla con agua honda delante
 js: (()=>{ const v=__vg, o={}; let s=null; for(let k=0;k<4000&&!s;k++){ const a=k*0.37, d=100+k*0.4, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d, g=v.W.terrain(x,z); if(g<v.W.waterLevel(x,z)+0.5) continue; for(const yaw of [0,1.57,3.14,4.71]){ const X=x+Math.cos(yaw)*14, Z=z+Math.sin(yaw)*14; if(v.W.terrain(X,Z)<v.W.waterLevel(X,Z)-2&&!v.bldAt(x,z,2)) { s=[x,z,yaw]; break; } } } if(!s) return 'sin orilla'; v.shPowEnd(); __put(s[0],s[1],s[2]); v.PW.cd=0; v.camS.yaw=s[2]; v.shPress(); v.inp.my=1; v.tick(45,1/30); o.mojado=v.SH.A&&v.SH.A.wet; o.alto=Math.round((v.P.y-v.W.waterLevel(v.P.x,v.P.z))*100)/100; o.modo=v.PW.k; v.inp.my=0; v.tick(10,1/30); return o; })()
 js: __side(2.3,0.15)

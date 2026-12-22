@@ -1,0 +1,58 @@
+# SH3a con la sala: B ve el delfín, el coche que A levanta y lanza (acaba en el mismo sitio), el puñetazo, el balón gigante, el regate y el chut
+{{
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('HEROES3'); return __vg.MP.code; })()
+}}
+{{
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('HEROES3'); return __vg.MP.code; })()
+}}
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('uni'); return 1; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('hielo'); return 1; })()
+wait: 1500
+{{
+A: (()=>{ const v=__vg; v.nvSet&&v.nvSet(false); window.__at=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=y; v.camS.lastLook=performance.now()+1e7; v.tick(3,1/30); }; const G=v.svGround(), p=G.uv(-20,0); __at(p[0],p[1],G.yaw); v.PW.cd=0; v.shPress(); v.tick(8,1/30); return [v.SH.h,v.PW.k]; })()
+}}
+{{
+B: (()=>{ const v=__vg; v.nvSet&&v.nvSet(false); window.__pa=()=>[...v.MP.peers.values()][0]; window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; window.__at=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=y; v.camS.pitch=0.15; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(3,1/30); __q(); }; const G=v.svGround(), p=G.uv(-20,9); __at(p[0],p[1],G.yaw-1.2); return v.SH.h; })()
+}}
+wait: 1200
+A: (()=>{ __vg.tick(5,1/30); return __vg.PW.k; })()
+wait: 600
+B: (()=>{ const v=__vg; v.tick(12,1/30); __q(); const s=__pa().out; return {sh:s.sh,pw:s.pw,delfin:!!(__pa().shV&&__pa().shV.del&&__pa().shV.del.visible)}; })()
+shot: B mp3_delfin
+# Titán levanta un coche y lo lanza
+A: (()=>{ __vg.shPowEnd(); return __vg.shSet('papa',true); })()
+{{
+A: (()=>{ const v=__vg, b=v.buggies.find(q=>q.type&&!q.remoteBy); window.__i=v.buggies.indexOf(b); const a=b.yaw+Math.PI/2; __at(b.x+Math.cos(a)*3,b.z+Math.sin(a)*3,a+Math.PI); v.PW.cd=0; v.shPress(); v.shLift(); v.tick(30,1/30); return {i:__i,lleva:!!v.SH.held,pw:v.PW.k}; })()
+}}
+wait: 1000
+A: (()=>{ __vg.tick(6,1/30); return null; })()
+wait: 800
+{{
+B: (()=>{ const v=__vg; v.tick(4,1/30); const s=__pa().out; __at(s.x-7,s.z-5,Math.atan2(5,7)); v.tick(12,1/30); __q(); const h=__pa().shHold; return {pw:__pa().out.pw,lleva:h&&h.i,alto:h&&Math.round((h.o.g.position.y-s.y)*10)/10}; })()
+}}
+shot: B mp3_titan
+A: (()=>{ const v=__vg; v.shPress(); return v.SH.thr.length; })()
+wait: 500
+B: (()=>{ const v=__vg; v.tick(12,1/30); return {volando:(v.SH.thr||[]).length}; })()
+A: (()=>{ const v=__vg, b=v.buggies[__i]; v.tick(100,1/30); return [b.x,b.z].map(Math.round); })()
+wait: 800
+{{
+B: (()=>{ const v=__vg; v.tick(100,1/30); const i=__pa(); const L=v.buggies.map((b,k)=>[k,Math.round(b.x),Math.round(b.z),b.remoteBy]); return {vuelos:v.SH.thr.length,coches:L.filter(q=>q[3]).length,todos:L.filter(q=>q[0]>=0&&v.buggies[q[0]].type).slice(0,4)}; })()
+}}
+{{
+A: (()=>{ const v=__vg; return v.buggies.map((b,k)=>[k,Math.round(b.x),Math.round(b.z),b.remoteBy]).filter(q=>v.buggies[q[0]].type).slice(0,4); })()
+}}
+A: (()=>{ const v=__vg; v.PW.t=0; v.skPunch(); v.tick(14,1/30); return v.SH.A&&v.SH.A.job&&v.SH.A.job.k; })()
+wait: 600
+B: (()=>{ const v=__vg; const s=__pa().out; __at(s.x-4,s.z,0); v.tick(2,1/30); return {aviso:document.getElementById('toastB').textContent+' · '+document.getElementById('toastS').textContent}; })()
+# Golazo
+A: (()=>{ const v=__vg; v.tick(30,1/30); v.shPowEnd(); v.shSet('futbol',true); const G=v.svGround(), p=G.uv(-20,0); __at(p[0],p[1],G.yaw); v.shFlyStart(); v.tick(14,1/30); return v.PW.k; })()
+wait: 1200
+A: (()=>{ __vg.tick(3,1/30); return null; })()
+wait: 600
+B: (()=>{ const v=__vg; const G=v.svGround(), p=G.uv(-20,9); __at(p[0],p[1],G.yaw-1.2); v.tick(12,1/30); __q(); const V=__pa().shV; return {pw:__pa().out.pw,balon:!!(V&&V.gb&&V.gb.visible)}; })()
+shot: B mp3_golazo
+A: (()=>{ const v=__vg; v.SV.cd=0; v.svPress(); return v.SV.balls.length; })()
+wait: 500
+B: (()=>{ const v=__vg; v.tick(1,1/30); return {balones:v.SV.balls.map(b=>b.k)}; })()

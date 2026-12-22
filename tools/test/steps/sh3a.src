@@ -1,0 +1,131 @@
+# SH3a: delfín de Arcoíris, Titán (súper fuerza, súper drive, lanzamiento de coches), Golazo (modo peques, regate, chut) y el desplegable con grupos
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia');
+  window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; };
+  window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); };
+  window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shPowEnd(); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.lastLook=0; v.PW.cd=0; v.SV.cd=0; v.tick(3,1/30); };
+  let b=null; for(let k=0;k<1500&&!b;k++){ const a=k*2.4, d=20+k*0.5, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d; let ok=true; for(let u=-4;u<120&&ok;u+=3){ const X=x+u, g=v.W.terrain(X,z); if(g<2||Math.abs(g-v.W.terrain(X+3,z))>1||v.bldAt(X,z,2)||!v.dsSpot({k:'walk',o:v.P},X,z)||!v.dsFits({k:'walk',o:v.P},X,z,0,2)) ok=false; } if(ok) b=[x,z]; } window.__run=b;
+  return {pista:b&&b.map(Math.round)}; })()
+}}
+js: (()=>{ document.getElementById('mHero').click(); const d=document.getElementById('shMore'); d.open=true; return {grupos:[...d.querySelectorAll('.shgr')].map(e=>e.textContent), dentro:[...d.querySelectorAll('.sht > b')].map(e=>e.textContent), retratos:[...document.querySelectorAll('.shc')].filter(e=>e.querySelector('img')).length, resumen:d.querySelector('summary').textContent}; })()
+js: (()=>{ document.getElementById('shMore').scrollIntoView(); return null; })()
+shot: sh3a_hoja
+js: (()=>{ document.querySelectorAll('.shgr')[1].scrollIntoView(); return null; })()
+shot: sh3a_hoja2
+# delfín en tierra
+js: (()=>{ document.querySelector('[data-shh=uni]').click(); return new Promise(r=>setTimeout(()=>{ __vg.nvSet&&__vg.nvSet(false); r({heroe:__vg.SH.h}); },1000)); })()
+tick: 5
+js: __put(__run[0],__run[1],0)
+{{
+(()=>{ const v=__vg, o={}; v.camS.yaw=0; v.shPress(); o.modo=[v.S.mode,v.PW.k]; v.inp.my=1; v.tick(60,1/30); o.kmh=Math.round(v.SH.A.v*3.6); o.alto=Math.round((v.P.y+0.35-v.groundAt(v.P.x,v.P.z,v.P.y))*10)/10; v.inp.keys={ShiftLeft:true}; v.tick(40,1/30); o.kmhEsprint=Math.round(v.SH.A.v*3.6); v.inp.keys={}; o.estado=v.shStatus().join(' | '); o.i=document.getElementById('bPowI').textContent; return o; })()
+}}
+js: __side(2.2,0.2)
+shot: sh3a_delfin_tierra
+{{
+(()=>{ const v=__vg, o={}; v.inp.jumpQ=true; v.tick(12,1/30); o.aire=v.SH.A.air; o.giro=Math.round(v.SH.A.th*57.3); return o; })()
+}}
+js: __side(1.8,0.12)
+shot: sh3a_delfin_salto
+{{
+(()=>{ const v=__vg, o={}; v.tick(50,1/30); o.aterriza=!v.SH.A.air; o.giro=Math.round(v.SH.A.th*57.3); return o; })()
+}}
+# delfín en el agua
+{{
+(()=>{ const v=__vg, o={}; let s=null; for(let k=0;k<4000&&!s;k++){ const a=k*0.37, d=100+k*0.4, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d, g=v.W.terrain(x,z); if(g<v.W.waterLevel(x,z)+0.5) continue; for(const yaw of [0,1.57,3.14,4.71]){ const X=x+Math.cos(yaw)*14, Z=z+Math.sin(yaw)*14, X2=x+Math.cos(yaw)*60, Z2=z+Math.sin(yaw)*60; if(v.W.terrain(X,Z)<v.W.waterLevel(X,Z)-2&&v.W.terrain(X2,Z2)<v.W.waterLevel(X2,Z2)-2&&!v.bldAt(x,z,2)) { s=[x,z,yaw]; break; } } }
+  if(!s) return 'sin orilla'; v.shPowEnd(); __put(s[0],s[1],s[2]); v.PW.cd=0; v.camS.yaw=s[2]; v.shPress(); v.inp.my=1; v.tick(75,1/30); o.mojado=v.SH.A.wet; o.kmh=Math.round(v.SH.A.v*3.6); o.lomo=Math.round((v.P.y+0.35-v.W.waterLevel(v.P.x,v.P.z))*100)/100; return o; })()
+}}
+js: __side(2.2,0.15)
+shot: sh3a_delfin_agua
+js: (()=>{ const v=__vg; v.inp.jumpQ=true; v.tick(9,1/30); return v.SH.A.air; })()
+js: __side(1.7,0.1)
+shot: sh3a_delfin_agua_salto
+{{
+(()=>{ const v=__vg, o={}; v.tick(60,1/30); v.PW.t=99; v.inp.my=0; v.tick(3,1/30); o.fin=[v.S.mode,v.P.swim]; __put(__run[0],__run[1],0); v.SV.cd=0; const n=v.SV.balls.length; v.svPress(); const b=v.SV.balls[v.SV.balls.length-1]; o.canasta=[v.SV.balls.length-n,b&&b.k]; v.tick(150,1/30); return o; })()
+}}
+# Titán
+js: (()=>{ __vg.shPlay('papa'); return new Promise(r=>setTimeout(()=>{ __vg.tick(2,1/30); r({heroe:__vg.SH.h,i1:document.getElementById('bPowI').textContent,t2:document.getElementById('bPow2T').textContent}); },1000)); })()
+js: __put(__run[0],__run[1],0)
+js: __side(2.7,0.12)
+shot: sh3a_titan_pie
+{{
+(()=>{ const v=__vg, o={}; v.shFlyStart(); v.inp.my=1; v.tick(80,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6)]; return o; })()
+}}
+js: __side(2.3,0.12)
+shot: sh3a_titan_vuela
+{{
+(()=>{ const v=__vg, o={}; __put(__run[0],__run[1],0); const b=v.buggies.find(q=>q.type&&!q.remoteBy); window.__car=b; window.__from=[b.x,b.z]; const a=b.yaw+Math.PI/2; __put(b.x+Math.cos(a)*3,b.z+Math.sin(a)*3,a+Math.PI); v.shPress(); o.modo=v.PW.k; o.accion=v.shAct().label; v.shDo(v.shAct().k); v.tick(30,1/30); o.lleva=!!v.SH.held; o.boton=document.getElementById('bPowT').textContent; o.accion2=v.shAct().label; o.alto=Math.round((b.g.position.y-v.P.y)*10)/10; return o; })()
+}}
+js: __side(2.6,0.12)
+shot: sh3a_titan_coche
+{{
+(()=>{ const v=__vg, o={}, b=window.__car; v.inp.my=1; v.tick(30,1/30); o.andaKmh=Math.round(v.SH.A.v*3.6); v.inp.my=0; const x0=v.P.x,z0=v.P.z; v.shPress(); o.suelta=!v.SH.held; o.vuela=v.SH.thr.length; let m=0; for(let i=0;i<14;i++){ v.tick(1,1/30); m=Math.max(m,b.g.position.y-v.P.y); } o.altura=Math.round(m*10)/10; return o; })()
+}}
+js: __side(0.5,0.2)
+shot: sh3a_titan_lanza
+{{
+(()=>{ const v=__vg, o={}, b=window.__car; v.tick(90,1/30); o.cae=!v.SH.thr.length; o.lejos=Math.round(Math.hypot(b.x-v.P.x,b.z-v.P.z)); o.libre=b.remoteBy; o.suelo=Math.round((b.y-v.W.terrain(b.x,b.z))*10)/10; return o; })()
+}}
+{{
+(()=>{ const v=__vg, o={}; v.svField(); const it=v.svHittable()[0]; __put(it.x-6,it.z,0); v.PW.cd=0; v.shPress(); o.accion=v.shAct()&&v.shAct().label; v.skPunch(); v.tick(11,1/30); o.rotas=v.svField().items.filter(q=>q.st).length; return o; })()
+}}
+js: __side(2.4,0.2)
+shot: sh3a_titan_punetazo
+{{
+(()=>{ const v=__vg, o={}; v.tick(30,1/30); v.shPowEnd(); v.PW.cd=0; o.fin=v.S.mode; const G=v.svGround(); for(const q of v.svField().items){ q.st=0; q.g.visible=true; } __put(G.x-18*Math.cos(G.yaw),G.z-18*Math.sin(G.yaw),G.yaw); v.camS.yaw=G.yaw; v.SV.cd=0; v.svPress(); const b=v.SV.balls[v.SV.balls.length-1]; o.k=b.k; const x0=b.x,z0=b.z; let far=0; v.tick(4,1/30); window.__b=b; return o; })()
+}}
+js: __side(2.6,0.15)
+shot: sh3a_titan_drive
+{{
+(()=>{ const v=__vg, o={}, b=window.__b; const x0=b.x0,z0=b.z0; v.tick(190,1/30); o.rotas=v.svField().items.filter(q=>q.st).length; o.metros=Math.round(Math.hypot(b.x-x0,b.z-z0)); __put(__run[0],__run[1],0); v.shFlyStart(); v.tick(40,1/30); v.SV.cd=0; v.camS.yaw=1.2; v.camS.lastLook=performance.now()+1e7; v.svPress(); const c=v.SV.balls[v.SV.balls.length-1]; v.tick(200,1/30); o.volando=Math.round(Math.hypot(c.x-c.x0,c.z-c.z0)); return o; })()
+}}
+# misión de Titán: los cinco coches, lanzando
+{{
+(async()=>{ const v=__vg, o={}; v.svStart('propia'); await new Promise(r=>setTimeout(r,900)); v.tick(130,1/30); const M=v.SV.m; o.st=M.st; o.N=M.N; o.coches=M.cars.length; o.med=M.med; o.poder=v.PW.k; return o; })()
+}}
+js: __side(3.1,0.35)
+shot: sh3a_titan_mision
+{{
+(()=>{ const v=__vg, o={log:[]}; for(let i=0;i<7&&v.SV.m&&v.SV.m.st==='run';i++){ const M=v.SV.m, c=M.cars.find(q=>!q.done); if(!c) break; if(v.S.mode==='pow') v.shPowEnd(); v.PW.cd=0; __put(c.x+2.6,c.z,Math.PI); v.PW.cd=0; v.shPress(); v.shLift(); v.tick(30,1/30); const g=v.svGoal(M); if(!v.SH.held||!g){ o.log.push('no'); continue; } v.camS.yaw=Math.atan2(g.z-v.P.z,g.x-v.P.x); v.camS.lastLook=performance.now()+1e7; const d=Math.round(Math.hypot(g.x-v.P.x,g.z-v.P.z)); v.shPress(); v.tick(100,1/30); o.log.push([d,c.done,M.n]); } o.t=v.SV.m&&Math.round(v.SV.m.t); o.res=v.SV.res&&[v.SV.res.md,v.SV.res.ms]; return o; })()
+}}
+js: new Promise(r=>setTimeout(()=>{ document.getElementById('shSheet').hidden=true; r({fin:!__vg.SV.m, quedan:(__vg.SH.thr||[]).length, sostiene:__vg.SH.held}); },2000))
+# Golazo
+js: (()=>{ __vg.shPlay('futbol'); return new Promise(r=>setTimeout(()=>{ __vg.tick(2,1/30); r({heroe:__vg.SH.h,peque:__vg.skKid(),t2:document.getElementById('bPow2T').textContent}); },1000)); })()
+js: __put(__run[0],__run[1],0)
+js: __side(2.7,0.12)
+shot: sh3a_golazo_pie
+{{
+(()=>{ const v=__vg, o={}; v.camS.yaw=0; v.shPress(); v.inp.my=1; v.tick(60,1/30); o.modo=v.PW.k; o.kmh=Math.round(v.SH.A.v*3.6); return o; })()
+}}
+js: __side(2.4,0.12)
+shot: sh3a_golazo_regate
+{{
+(()=>{ const v=__vg, o={}; v.shPowEnd(); __put(__run[0],__run[1],0); v.shFlyStart(); v.inp.my=1; v.tick(60,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6)]; return o; })()
+}}
+js: __side(2.4,0.12)
+shot: sh3a_golazo_vuela
+{{
+(()=>{ const v=__vg, o={}; v.inp.my=0; let t=0; while(v.S.mode==='pow'&&t<900){ v.tick(1,1/30); t++; } o.aterrizaSolo=v.S.mode; o.seg=Math.round(t/3)/10; return o; })()
+}}
+# no choca: contra 14 casas, de frente y a tope, sin perder velocidad hacia atrás ni meterse dentro
+{{
+(()=>{ const v=__vg, o={n:0,pasa:0,dentro:0,atras:0}; const L=v.W.BUILDINGS.filter(b=>b.solid&&b.x1-b.x0>8&&b.top-v.W.terrain((b.x0+b.x1)/2,(b.z0+b.z1)/2)>3); for(let i=0;i<14;i++){ const b=L[(i*37)%L.length], cx=(b.x0+b.x1)/2, cz=(b.z0+b.z1)/2, a=i*0.9, x=cx-Math.cos(a)*45, z=cz-Math.sin(a)*45; if(v.bldAt(x,z,2)||v.W.terrain(x,z)<v.W.waterLevel(x,z)+0.3) continue; __put(x,z,a); v.shFlyStart(); const A=v.SH.A; A.yaw=a; o.n++; v.inp.my=1; let bad=0,back=0; for(let k=0;k<200;k++){ v.tick(1,1/30); if(v.S.mode!=='pow') break; if(v.bldAt(A.x,A.z,0)&&A.y<v.bldAt(A.x,A.z,0).top-0.5) bad=1; if(A.vf<-1) back=1; } o.dentro+=bad; o.atras+=back; if(Math.hypot(A.x-x,A.z-z)>60) o.pasa++; v.inp.my=0; } return o; })()
+}}
+# el chut apunta solo hacia atrás
+{{
+(()=>{ const v=__vg, o={}; for(const q of v.svField().items){ q.st=0; q.g.visible=true; } const it=v.svHittable()[0]; __put(it.x+14,it.z,0); v.camS.yaw=0; v.SV.cd=0; v.svPress(); const b=v.SV.balls[v.SV.balls.length-1]; o.k=b.k; o.atras=b.vx<0; v.tick(20,1/30); o.rotas=v.svField().items.filter(q=>q.st).length; return o; })()
+}}
+{{
+(async()=>{ const v=__vg, o={}; v.svStart('propia'); await new Promise(r=>setTimeout(r,900)); v.tick(130,1/30); const M=v.SV.m; o.N=M.N; o.med=M.med; o.otras=['aros','cajas'].map(k=>[v.svMedals(k,'futbol')[0],v.svMedals(k,'hockey')[0]]); const it=M.items[0]; __put(it.x+Math.cos(-it.g.rotation.y)*14,it.z+Math.sin(-it.g.rotation.y)*14,0); v.SV.cd=0; v.svPress(); v.tick(6,1/30); return o; })()
+}}
+{{
+(()=>{ const v=__vg, it=v.SV.m.items[0]; v.camS.yaw=Math.atan2(it.z-v.P.z,it.x-v.P.x)+0.2; v.camS.pitch=0.2; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(1,1/60); __q(); return null; })()
+}}
+shot: sh3a_golazo_porteria
+{{
+(()=>{ const v=__vg, o={}; v.tick(20,1/30); const M=v.SV.m; o.gol=M.items[0].st; for(const it of M.items) if(!it.st&&v.SV.m&&M.st==='run'){ __put(it.x+Math.cos(-it.g.rotation.y)*12,it.z+Math.sin(-it.g.rotation.y)*12,0); v.SV.cd=0; v.svPress(); v.tick(24,1/30); } o.n=M.n; o.st=M.st; return o; })()
+}}
+js: new Promise(r=>setTimeout(()=>{ document.getElementById('shSheet').hidden=true; r({fin:!__vg.SV.m}); },2000))
+# textos
+{{
+(()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; return {delfin:/Delfín arcoíris/.test(t),unicornio:/nicornio/.test(t+v.shGuideHTML()+v.shGlossHTML()+v.svTabHTML()),titan:/Titán/.test(t),golazo:/Golazo/.test(t),peques:/Modo peques/.test(v.shGlossHTML()),guia:/Jaime/.test(v.shGuideHTML()),leyenda:/Titán/.test(v.shLegend()),inicio:/Golazo/.test(document.getElementById('mHero').textContent)}; })()
+}}
