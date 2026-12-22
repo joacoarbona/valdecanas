@@ -225,7 +225,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - **Medallas** (oro): 53, 51 y 33 s; el piloto automático tarda unos 10. Sin probar con niños.
   - **Sala**: códigos 31 (patines) y 32 (rueda) de `pw`; `s2` = 2 es el rastreo; mensajes `shvw` (perro) y `shvk` (bandera); bola `shvp` k=8. `shgran` está en `svP2` (recarga del segundo poder) y también en `SK_K`: en `g3sh.js` se mira antes `skK`.
   - **Pruebas**: `steps/sh3b.txt` (ms.py) y `steps/mp_sh3b.txt` (mp2.py), más la regresión de héroes, misiones, móvil, golf, Madrid y Casterton. Ojo en las pruebas: `shPowEnd()` no baja del vuelo; usa `setMode('walk')` antes de colocar al jugador.
-  - **Publicado**: ver el final de este punto en la nota PUBSH3B.
+  - **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797936103-9f63, solo `index.html`). joaco.org: el PR #81 de `joacoarbona/master` (rama `valdecanas-sh3a`) lleva ahora SH3a y SH3b juntos, abierto y **pendiente del sí de Joaquín** para fusionarlo.
 
 ## Estado a 22 de diciembre de 2026 (SH3a: delfín, Titán y Golazo)
 
