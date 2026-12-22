@@ -169,7 +169,7 @@ function shEngine(v,f0){ if(!AC||!master) return; if(!SH.eng){ if(!(v>0)) return
 function shRebuild(){ if(!rig) return; setSkin(S.skin,S.av?avById(S.av):null); }
 function shTaken(h){ const i=shIx(h); if(!MP.code) return null; for(const p of MP.peers.values()) if(p.cur&&p.cur.sh===i) return p; return null; }
 function shSet(h,quiet){ if(!WP.heroes||!SH_DEF[h]&&h!=='') return false; if(h===SH.h) return true; if(h){ const q=shTaken(h); if(q){ toast(SH_DEF[h].n+' ya está cogido','Lo lleva '+(q.n||'un amigo')+': elige otro héroe'); return false; } }
-  if(S.mode==='pow'&&PW.k) shAbort(); if(SV.bz) svBlizEnd(true); SV.cd=0; SV.uiK=''; SH.h=h; SH.A=null; PW.cd=0; PW.uiK=''; SH.uiF=''; if(h){ SH.last=h; store.set('vg_sh_last',h); } shRebuild();
+  if(S.mode==='pow'&&PW.k) shAbort(); if(SV.bz) svBlizEnd(true); SV.cd=0; SV.uiK=''; if(h){ maWhoOff(); if(MD.open) maDrawClose(); maDrop(); } SH.h=h; SH.A=null; PW.cd=0; PW.uiK=''; SH.uiF=''; if(h){ SH.last=h; store.set('vg_sh_last',h); } shRebuild();
   if(!OFFWORLD.includes(S.mode)&&S.mode!=='plane'){ shBurst(h||'giga',P.x,P.y+0.9,P.z,60,1.2); shRing(P.x,P.y,P.z,h?SH_DEF[h].c2:'#ffffff',0.3,3.4,0.7); shSnd(h?'suit':'land'); }
   if(h&&!quiet){ const D=SH_DEF[h]; toast(D.ic+' ¡Eres '+D.n+'!','Volar: botón Volar o Saltar dos veces · Poderes: '+D.pn+' y '+SV2[h].pn.toLowerCase()); } else if(!quiet) toast('Sin traje de héroe','Vuelves a ser tú: puedes elegir otro héroe cuando quieras'); shUI(true); return true; }
 function shOff(quiet){ if(SH.h) shSet('',quiet); }

@@ -1,0 +1,43 @@
+# M1 con la sala: invitación, B ve el cayado, el avatar, la luz, el broquel, las chispas y el coche que levanta A; la rana convierte a B y el broquel la para; la ventolera empuja; al irse A el coche se queda en el suelo
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('MAGIA01'); return __vg.MP.code; })()
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('MAGIA01'); return __vg.MP.code; })()
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.MA.d.sp=v.MA_ORD.slice(); v.maGo(); return 1; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.MA.d.sp=v.MA_ORD.slice(); return 1; })()
+wait: 1500
+A: (()=>{ __vg.tick(60,1/30); return [__vg.MA.on,__vg.S.mode]; })()
+wait: 1200
+B: (()=>{ const v=__vg, q=document.getElementById('mpPrompt'), t=document.getElementById('mpPromptTxt').textContent; const vis=!q.hidden; document.getElementById('mpPromptYes').click(); return {invitacion:vis&&t.slice(0,70)}; })()
+wait: 1000
+B: (()=>{ const v=__vg; v.tick(170,1/30); window.__pa=()=>[...v.MP.peers.values()][0]; const p=v.maW(0,40); v.maPlace(p,v.maW(0,33)); v.tick(2,1/30); return [v.MA.on,v.S.mode]; })()
+A: (()=>{ const v=__vg; window.__pb=()=>[...v.MP.peers.values()][0]; v.maWhoSet('nela'); const p=v.maW(0,33); v.maPlace(p,v.maW(0,60)); v.tick(4,1/30); v.maCast('luz'); v.tick(4,1/30); v.MA.cd=0; v.maCast('escudo'); v.tick(5,1/30); return [v.MA.who,v.MA.lt>0,v.MA.sh>0]; })()
+wait: 1500
+A: __vg.tick(5,1/30)
+wait: 900
+B: (()=>{ const v=__vg; v.tick(12,1/30); const p=__pa(); return {estado:p.out&&p.out.ma,cayado:!!(p.rig.maSt&&p.rig.maSt.visible),burbuja:!!(p.maV.bub&&p.maV.bub.visible),dice:v.maDoing(p.out)}; })()
+shot: B mp_magia_b
+A: (()=>{ const v=__vg; v.tick(3,1/30); v.MA.cd=0; const s=__pb().out; v.camS.yaw=Math.atan2(s.z-v.P.z,s.x-v.P.x); v.maCast('rana'); v.tick(5,1/30); return {yoRana:v.MA.fr>0}; })()
+wait: 1200
+B: (()=>{ __vg.tick(4,1/30); return {ranaB:+__vg.MA.fr.toFixed(1)}; })()
+wait: 1200
+A: (()=>{ __vg.tick(10,1/30); const p=__pb(); return {estado:p.out.ma,ranaVisible:!!(p.maV.fm&&p.maV.fm.visible),munecoOculto:!p.rig.root.visible}; })()
+shot: A mp_magia_a
+B: (()=>{ const v=__vg; v.tick(320,1/30); v.MA.cd=0; v.maCast('escudo'); v.tick(4,1/30); return [v.MA.fr,v.MA.sh>0]; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.tick(12,1/30); v.MA.cd=0; const s=__pb().out; v.camS.yaw=Math.atan2(s.z-v.P.z,s.x-v.P.x); v.maCast('rana'); v.tick(5,1/30); return 1; })()
+wait: 1200
+B: (()=>{ __vg.tick(4,1/30); const r=__vg.MA.fr>0; __vg.MA.sh=0; __vg.tick(2,1/30); window.__x=[__vg.P.x,__vg.P.z]; return {elBroquelPara:!r,aviso:document.getElementById('toastB').textContent}; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.tick(12,1/30); v.MA.cd=0; const s=__pb().out; v.camS.yaw=Math.atan2(s.z-v.P.z,s.x-v.P.x); v.maCast('viento'); return 1; })()
+wait: 1200
+B: (()=>{ const v=__vg; v.tick(30,1/30); return {empujado:+Math.hypot(v.P.x-__x[0],v.P.z-__x[1]).toFixed(1)}; })()
+A: (()=>{ const v=__vg,P=v.P,b=v.buggies[0]; v.tick(60,1/30); P.x=b.x+6; P.z=b.z+2; P.y=v.groundAt(P.x,P.z,v.W.terrain(P.x,P.z)+1); P.vx=P.vz=0; P.yaw=Math.atan2(b.z-P.z,b.x-P.x); v.tick(2,1/30); v.MA.cd=0; v.maCast('levita'); v.tick(40,1/30); return {arriba:!!v.MA.held}; })()
+B: (()=>{ const v=__vg,P=v.P,b=v.buggies[0]; P.x=b.x+12; P.z=b.z+8; P.y=v.groundAt(P.x,P.z,v.W.terrain(P.x,P.z)+1); P.vx=P.vz=0; v.tick(3,1/30); return 1; })()
+wait: 1500
+A: __vg.tick(10,1/30)
+wait: 1000
+B: (()=>{ const v=__vg; v.tick(60,1/30); const b=v.buggies[0], g=b.g.position; return {loVe:+(g.y-v.W.terrain(g.x,g.z)).toFixed(1),de:String(b.remoteBy).slice(-1)}; })()
+A: (()=>{ __vg.maDrop(); __vg.tick(5,1/30); return [__vg.buggies[0].x|0,__vg.buggies[0].z|0]; })()
+wait: 1500
+B: (()=>{ const v=__vg; v.tick(12,1/30); const b=v.buggies[0], g=b.g.position; return {enElSuelo:+(g.y-v.W.terrain(g.x,g.z)).toFixed(1),libre:!b.remoteBy,mismoSitio:[b.x|0,b.z|0]}; })()
+

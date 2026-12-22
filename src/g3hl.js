@@ -193,7 +193,7 @@ function hlAuto(d){ if(!WP.halloween) return; const w=hlWindow(d);
   else if(!w&&HL.on&&HL.auto) hlSet(false,{auto:true});
   if(HL.on&&HL.night.d!==hlNightKey(d)) hlLoad(); }
 function hlSet(on,opt){ opt=opt||{}; on=!!on; if(!WP.halloween||on===HL.on) return;
-  if(on){ if(typeof NV!=='undefined'&&NV.on) nvSet(false); hlBuild(); HL.on=true; HL.auto=!!opt.auto; hlLoad(); if(TOD.mode!=='hallo') HL.prevTOD=TOD.mode; TOD.mode='hallo'; updateTOD(true); if(typeof ppSnapExposure==='function') ppSnapExposure();
+  if(on){ if(typeof MA!=='undefined'&&MA.on) maSet(false); if(typeof NV!=='undefined'&&NV.on) nvSet(false); hlBuild(); HL.on=true; HL.auto=!!opt.auto; hlLoad(); if(TOD.mode!=='hallo') HL.prevTOD=TOD.mode; TOD.mode='hallo'; updateTOD(true); if(typeof ppSnapExposure==='function') ppSnapExposure();
     HL.prevMus=MUS.st; musSet('miedo'); store.set('vg_mus',HL.prevMus); HL.grp.visible=true; HL.spawnT=2.5; for(const f of HL.fogP) f.live=false; document.body.classList.add('hlon');
     if(MP.code&&!opt.net) mpSend({t:'hlon'}); if(!opt.auto) tip('Noche de Halloween: busca las casas con calabaza encendida y llama a la puerta',4200); }
   else { HL.on=false; HL.auto=false; hlEndVisit(); hlClearMobs(); if(HL.pk>0){ HL.pk=0; prgApply(); } if(TOD.mode==='hallo') setTOD(HL.prevTOD&&HL.prevTOD!=='hallo'?HL.prevTOD:'real');
@@ -344,7 +344,7 @@ function hlTick(dt){ if(!WP.halloween) return; HL.t+=dt; HL.ac-=dt; if(HL.ac<=0)
 
 /* ---- with the room: costumes and candy travel in the state (hc, hn); «hlon» invites the others to the night ---- */
 function hlCosOK(c){ return typeof c==='string'&&(c==='calabazo'||Object.prototype.hasOwnProperty.call(HL_COS,c))?c:''; }
-function hlMyCos(){ if(shOn()) return ''; const it=prgItem(PRG.eq.disfraz); return HL.pk>0?'calabazo':(it&&it.cos)||''; }
+function hlMyCos(){ if(shOn()||maWhoNow()) return ''; const it=prgItem(PRG.eq.disfraz); return HL.pk>0?'calabazo':(it&&it.cos)||''; }
 function hlCosName(k){ k=k||hlMyCos(); if(k==='calabazo') k='calabaza'; return k&&HL_COS[k]?HL_COS[k].n.toLowerCase():''; }
 // take the costume off wherever you are (the shop item stays yours): the power stops in pwTick, the uniform of Casterton shows again
 function hlCosOff(quiet){ const had=hlMyCos(); if(!had) return false; HL.pk=0; delete PRG.eq.disfraz; prgSave(); prgApply(); if(typeof mpHello==='function') try{ mpHello(); }catch(e){} if(!quiet) toast('🎭 Sin disfraz','Lo sigues teniendo en Premios para ponértelo otra vez'); return true; }

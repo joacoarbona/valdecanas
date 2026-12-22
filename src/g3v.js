@@ -3,7 +3,7 @@
 // Each station is a short chord loop plus voices built from oscillators and noise, scheduled a quarter of a second ahead.
 // It goes through the master gain, so «Sonido: no» silences it too.
 const MUS={st:store.get('vg_mus')||'off',vol:clamp(+(store.get('vg_musv')||60),0,100),g:null,next:0,step:0,timer:null};
-const MUS_ST=[['off','No','Sin música'],['paseo','Paseo','Paseo tranquilo'],['guitarra','Guitarra','Guitarra española'],['arcade','Arcade','Arcade'],['noche','Noche','Noche'],['miedo','Halloween','Halloween: miedo suave'],['navidad','Navidad','Navidad: villancicos propios']];
+const MUS_ST=[['off','No','Sin música'],['paseo','Paseo','Paseo tranquilo'],['guitarra','Guitarra','Guitarra española'],['arcade','Arcade','Arcade'],['noche','Noche','Noche'],['miedo','Halloween','Halloween: miedo suave'],['navidad','Navidad','Navidad: villancicos propios'],['magia','Magia','Noche de Magia']];
 if(!MUS_ST.some(s=>s[0]===MUS.st)) MUS.st='off';
 function musF(m){ return 440*Math.pow(2,(m-69)/12); }
 function musOut(){ return MUS.g; }
@@ -56,6 +56,10 @@ const MUS_DEF={
       if(k%2===0){ const n=this.mel[bar*4+k/2]; if(n){ musTone(t,n+12,sp*1.8,'sine',0.045,0.003); musTone(t,n+24,sp*0.7,'sine',0.011,0.002); } }
       musNoise(t,0.06,k%2?0.014:0.026,7600);
       if(k===6&&bar%4===3) musTone(t,C[3]+24,1.4,'sine',0.018,0.002); }},
+  // Noche de Magia (M1): our own slow piece in D dorian, a low drone, a harp that climbs and falls, a flute tune in long notes and small bells
+  magia:{bpm:84,div:2,len:6,ch:[[38,57,62,65,69],[36,55,60,64,67],[43,55,59,62,67],[38,57,62,66,69],[34,53,58,62,65],[41,57,60,65,69],[36,55,60,64,67],[45,57,61,64,69]],
+    mel:[81,0,0,79,77,76, 74,0,0,0,72,74, 76,0,79,0,74,0, 78,0,0,0,0,0, 77,0,0,79,81,82, 84,0,81,0,77,0, 79,0,0,76,74,72, 73,0,0,0,0,0],
+    play(i,t,sp){ const b=(i/6|0)%8, k=i%6, C=this.ch[b]; if(k===0){ musTone(t,C[0],sp*5.6,'triangle',0.055,0.3,420); musTone(t,C[1],sp*5.6,'sine',0.02,0.8,900); } musPluck(t,C[[1,2,3,4,3,2][k]]+12,0.032,1.2); const n=(i/48|0)%2===0||b>3?this.mel[b*6+k]:0; if(n){ musTone(t,n,sp*(this.mel[b*6+(k+1)%6]?1.1:2.6),'triangle',0.034,0.06,2100); musTone(t,n+12,sp*1.2,'sine',0.007,0.05); } if(k===3&&Math.random()<0.4) musTone(t,C[2+(Math.random()*3|0)]+24,1.8,'sine',0.018,0.002); }},
   // Halloween (H1): a waltz in D harmonic minor, pizzicato bass on 1, music-box chords on 2 and 3, a celesta melody and now and then a theremin glide; spooky but gentle
   miedo:{bpm:132,div:1,len:3,ch:[[38,62,65,69],[34,58,62,65],[31,58,62,67],[33,57,61,64]],mel:[74,76,77,79,81,82,85,86],
     play(i,t,sp){ const bar=(i/3|0), b=bar%4, k=i%3, C=this.ch[b];

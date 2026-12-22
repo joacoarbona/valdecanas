@@ -103,7 +103,7 @@ function prgBuy(id,redo){ const it=prgItem(id); if(!it) return 'no'; if(prgOwned
   const ds=typeof meShopDisc==='function'?meShopDisc(it,redo):0; if(ds<0) return 'ask'; const pr=it.p-ds;
   PRG.coins-=pr; PRG.own[id]=1; PRG.log.unshift([Date.now(),-pr,it.n+(ds?' (−10 % por la cuenta)':'')]); if(PRG.log.length>12) PRG.log.length=12; prgSave(); blip('gold'); prgEquip(id);
   if(SHOP.filter(s=>s.p>0&&PRG.own[s.id]).length>=5) prgTrophy('tienda'); return 'buy'; }
-function prgEquip(id){ const it=prgItem(id); if(!it||!prgOwned(it)) return false; PRG.eq[it.slot]=id; if(it.slot==='disfraz') shOff(true); prgSave(); prgApply(); return true; }
+function prgEquip(id){ const it=prgItem(id); if(!it||!prgOwned(it)) return false; PRG.eq[it.slot]=id; if(it.slot==='disfraz'){ shOff(true); maWhoOff(); } prgSave(); prgApply(); return true; }
 function prgBase(slot){ delete PRG.eq[slot]; prgSave(); prgApply(); }
 
 // ---- the cup drawn in SVG (vitrina, avisos) and in 3D (vitrina del hotel)
@@ -329,7 +329,7 @@ function torNearVit(){ if(!HX.vit||!S.interior||!S.interior.hotel) return false;
 
 // ---- the «Premios» tab: coins, shop, cabinet of trophies, circuit records
 function prgHTML(){ const fd=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
-  const has=w=>w==='water'?!!SKI.loop:w==='horse'?HORSES.length>0:w==='pier'?!!PIER.plat:w==='bike'?!!WP.bikes:w==='hallo'?!!WP.halloween:w==='kids'?!!WP.kids:w==='xmas'?!!WP.navidad:w==='pilla'?!!WP.pilla:w==='cuentas'?!!WP.cuentas:w==='kick'?!!WP.kick:w==='team'?!!WP.team:w==='s6'?!!WP.s6:w==='lago'?!!WP.lake:w==='hero'?!!WP.heroes:true;
+  const has=w=>w==='water'?!!SKI.loop:w==='horse'?HORSES.length>0:w==='pier'?!!PIER.plat:w==='bike'?!!WP.bikes:w==='hallo'?!!WP.halloween:w==='kids'?!!WP.kids:w==='xmas'?!!WP.navidad:w==='magia'?!!WP.magia:w==='pilla'?!!WP.pilla:w==='cuentas'?!!WP.cuentas:w==='kick'?!!WP.kick:w==='team'?!!WP.team:w==='s6'?!!WP.s6:w==='lago'?!!WP.lake:w==='hero'?!!WP.heroes:true;
   let h='<div class="prghead"><i class="coin big"></i><div><b>'+PRG.coins+' monedas</b><br><span class="note">'+PRG.earned+' ganadas en total · '+Object.keys(PRG.tro).length+' de '+TRO.length+' trofeos</span></div></div>';
   h+='<p>Juega y gana <b>monedas</b>; con ellas desbloqueas ropa, palos, bolas y colores de bici en la tienda. Los logros dan además <b>trofeos</b>, que se guardan en tu vitrina'+(HX.ok?' y aparecen en la vitrina de recepción del hotel':'')+'. Todo se guarda en este navegador y vale para los dos mundos.</p>';
   h+='<h3>Cómo se ganan monedas</h3><div class="tablewrap"><table class="card"><thead><tr><th>Qué</th><th>Monedas</th></tr></thead><tbody>'+

@@ -58,7 +58,7 @@ function buildRig(sk){
   if(sk.H||sk.W) root.scale.set(sk.W||1,sk.H||1,sk.W||1);
   root.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
   if(sk.hs2||sk.gt) tdHair(R,sk); if(sk.uni) unDress(R,sk);
-  if(sk.cos) hlDress(R,sk.cos); if(sk.hero) shDress(R,sk);
+  if(sk.cos) hlDress(R,sk.cos); if(sk.hero) shDress(R,sk); if(sk.ma) maDress(R,sk);
   return R;
 }
 function poseRig(R,st,t,k){
@@ -251,7 +251,7 @@ const P={x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,onGround:false,swim:false,sprint:false
 const camS={yaw:0,pitch:0.3,dist:5.4,lastLook:0,pos:new V3(),look:new V3()};
 const inp={mx:0,my:0,jumpQ:false,keys:{},lookDX:0,lookDY:0};
 let rig=null, glider=null, plane=null;
-function setSkin(i,av){ S.skin=i; store.set('vg_skin',String(i)); if(!av){ S.av=null; store.set(WP.key+'_av',''); } const vis=rig?rig.root.visible:false; if(rig){ scene.remove(rig.root); } rig=buildRig(shOn()?shSkin(SH.h):unApply(prgSkin(tdMySkin()||(av?avSkin(av):SKINS[i])),unCode())); scene.add(rig.root); glider=makeGlider(); rig.root.add(glider); rig.root.visible=vis&&S.mode!=='menu'; if(camS.fp) rig.root.traverse(o=>o.layers.set(2)); mpHello(); }
+function setSkin(i,av){ S.skin=i; store.set('vg_skin',String(i)); if(!av){ S.av=null; store.set(WP.key+'_av',''); } const vis=rig?rig.root.visible:false; if(rig){ scene.remove(rig.root); } rig=buildRig(shOn()?shSkin(SH.h):maWhoNow()?maSkin(maWhoNow()):unApply(prgSkin(tdMySkin()||(av?avSkin(av):SKINS[i])),unCode())); scene.add(rig.root); glider=makeGlider(); rig.root.add(glider); rig.root.visible=vis&&S.mode!=='menu'; if(camS.fp) rig.root.traverse(o=>o.layers.set(2)); mpHello(); }
 
 /* audio */
 let AC=null, windNode=null, windGain=null, master=null, waterGain=null, cricketGain=null, noiseBuf=null;
@@ -665,7 +665,7 @@ function goNear(){ const g=S.g;
   if(g.hole<0&&g.next>=0){ const H=W.HOLES[g.next], tp=teePos(H); if(Math.hypot(P.x-tp[0],P.z-tp[1])<150) return true;
     const C=courseOf(H), i=C.holes.indexOf(g.next), pv=i>0?W.HOLES[C.holes[i-1]]:null; return !!(pv&&Math.hypot(P.x-pv.pin[0],P.z-pv.pin[1])<120); }
   return false; }
-function goWhy(){ if(typeof TG!=='undefined'&&TG.on) return 'el pilla-pilla'; if(HL.on) return 'Halloween'; if(typeof NV!=='undefined'&&NV.on) return 'la Navidad';
+function goWhy(){ if(typeof TG!=='undefined'&&TG.on) return 'el pilla-pilla'; if(HL.on) return 'Halloween'; if(typeof MA!=='undefined'&&MA.on) return 'la Noche de Magia'; if(typeof NV!=='undefined'&&NV.on) return 'la Navidad';
   if(typeof pwDef==='function'&&pwDef()) return 'el disfraz'; if(performance.now()-GOB.air<6000) return 'el vuelo'; return ''; }
 function goDirect(){ return goNear()&&!goWhy(); }
 function goWhere(k){ const g=S.g; if(k==='goBall'){ const d=Math.hypot(P.x-g.ball.x,P.z-g.ball.z); return 'tu bola del '+holeLabel(W.HOLES[g.hole]).toLowerCase()+', a '+fmt(d)+' m'; }
@@ -707,7 +707,7 @@ function computeAction(){
     if(!k){ const q=bkNear(); if(q&&q.d<2.6){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k){ const q=pasNear(); if(q&&q.q.kind==='fly'){ k='pas'; ref=q; label=q.label; } }
     if(!k){ const q=flNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
-    if(!k){ const q=nvGiftNear()||tsNear()||oxNear()||mgNear()||anBreadNear()||snNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
+    if(!k){ const q=maNear()||nvGiftNear()||tsNear()||oxNear()||mgNear()||anBreadNear()||snNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k){ let best=null,bd=3.4; for(const b of buggies){ if(b.remoteBy) continue; const d=Math.hypot(P.x-b.x,P.z-b.z); if(d<bd){ bd=d; best=b; } } if(best){ k='buggy'; ref=best; label=best.type?'Conducir '+VEH[best.type].n.toLowerCase():'Conducir'; } }
     if(!k){ let bd=9; for(const H of W.HOLES){ const tp=teePos(H); const d=Math.min(Math.hypot(P.x-tp[0],P.z-tp[1]),Math.hypot(P.x-H.tx,P.z-H.tz)); if((d<bd-0.01||(d<bd+0.01&&H.i===g.next)) && g.hole!==H.i){ bd=d; k='start'; ref=H.i; label='Jugar '+holeLabel(H).toLowerCase(); } } }
     if(!k){ const q=pasNear(); if(q){ k='pas'; ref=q; label=q.label; } }
@@ -735,7 +735,7 @@ function computeAction(){
 }
 function doAction(){
   ensureAudio(); computeAction();
-  if(actKind&&actKind.startsWith('lk')){ lkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sx')){ sxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tq')){ tqDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hx')){ hxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sch')){ schDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hr')){ hrDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('bk')){ bkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('fl')){ flDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hl')){ hlDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('pw')){ pwDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tg')){ tgDo(actKind,actRef); return; } if(actKind==='mgTee'){ mgGo(actRef); return; } if(actKind==='tsOpen'){ tsOpen(actRef); return; } if(actKind==='nvGift'){ nvOpen(actRef); return; } if(actKind&&actKind.startsWith('sn')){ snDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ox')){ oxDo(actKind); return; } if(actKind&&actKind.startsWith('an')){ anDo(actKind,actRef); return; }
+  if(actKind&&actKind.startsWith('lk')){ lkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sx')){ sxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tq')){ tqDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hx')){ hxDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('sch')){ schDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hr')){ hrDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('bk')){ bkDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('fl')){ flDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('hl')){ hlDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('pw')){ pwDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('tg')){ tgDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ma')){ maDo(actKind,actRef); return; } if(actKind==='mgTee'){ mgGo(actRef); return; } if(actKind==='tsOpen'){ tsOpen(actRef); return; } if(actKind==='nvGift'){ nvOpen(actRef); return; } if(actKind&&actKind.startsWith('sn')){ snDo(actKind,actRef); return; } if(actKind&&actKind.startsWith('ox')){ oxDo(actKind); return; } if(actKind&&actKind.startsWith('an')){ anDo(actKind,actRef); return; }
   if(actKind==='kartItem'){ kartUseItem(); return; } if(actKind==='pas'){ pasBoard(actRef); return; } if(actKind==='pasOff'){ pasOff(); return; }
   if(actKind==='exitBuggy') exitBuggy();
   else if(actKind==='enterHouse') goInside(actRef);

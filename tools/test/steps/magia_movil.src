@@ -1,0 +1,27 @@
+# M1 en el móvil (390x844 y 844x390): botón Hechizo sin pisar otros, pantalla de dibujar con los seis, conversación, marcador, hoja
+js: __vg.setPaused(true)
+js: (()=>{ __vg.MA.d.sp=['chispas','luz','levita','viento','rana','escudo']; __vg.maGo(); return 1; })()
+js: new Promise(r=>setTimeout(r,700))
+{{
+(()=>{ const v=__vg, $=id=>document.getElementById(id); v.tick(170,1/30); window.__bx=(L)=>{ const o=[], q=L.map(i=>$(i)).filter(e=>e&&!e.hidden&&e.getClientRects().length).map(e=>[e.id,e.getBoundingClientRect()]); for(const [n,r] of q) if(r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1) o.push(n+' fuera'); for(let i=0;i<q.length;i++) for(let j=i+1;j<q.length;j++){ const a=q[i][1],b=q[j][1]; if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>3&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3) o.push(q[i][0]+' pisa '+q[j][0]); } return o; }; return __bx(['bMag','bJump','bAct','bSprint','bDog','bPow','miniWrap','maHud']); })()
+}}
+{{
+(()=>{ const v=__vg; v.maStart('nubes'); const M=v.MA.m, g=v.maGoal(), P=v.P; P.x=g.x-5; P.z=g.z-3; P.y=v.groundAt(P.x,P.z,99); v.camS.yaw=Math.atan2(g.z-P.z,g.x-P.x)+0.3; v.camS.pitch=0.12; v.camS.lastLook=performance.now(); v.S.snap=true; v.tick(6,1/30); document.getElementById('tip').hidden=true; document.getElementById('toast').classList.remove('show'); return __bx(['bMag','bJump','bAct','bSprint','bDog','maHud','mpBar']); })()
+}}
+shot: magia_m_nube
+{{
+(()=>{ const v=__vg; v.maStart('setas'); const g=v.maGoal(), P=v.P; P.x=g.x-5; P.z=g.z-3; P.y=v.groundAt(P.x,P.z,99); v.camS.yaw=Math.atan2(g.z-P.z,g.x-P.x)+0.3; v.S.snap=true; v.tick(6,1/30); document.getElementById('toast').classList.remove('show'); return 1; })()
+}}
+shot: magia_m_seta
+{{
+(()=>{ const v=__vg; v.maStart('faroles'); const g=v.maGoal(), P=v.P; P.x=g.x-7; P.z=g.z-4; P.y=v.groundAt(P.x,P.z,99); v.camS.yaw=Math.atan2(g.z-P.z,g.x-P.x)+0.3; v.S.snap=true; v.tick(6,1/30); v.maHit(g); v.tick(3,1/30); document.getElementById('toast').classList.remove('show'); return 1; })()
+}}
+shot: magia_m_farol
+js: (()=>{ __vg.maQuit(true); __vg.maPress(); __vg.tick(2,1/30); const r=[...document.querySelectorAll('#maDrawL button')].map(b=>b.getBoundingClientRect()); return {abierto:__vg.MD.open,seis:r.length,dentro:r.every(q=>q.left>=0&&q.right<=innerWidth&&q.bottom<=innerHeight),alto:Math.round(innerHeight-r[0].top)}; })()
+shot: magia_m_dibujar
+js: (()=>{ __vg.maDrawClose(); __vg.maTalk('tomas'); const r=document.getElementById('maTalk').getBoundingClientRect(); return [r.left>=0,r.right<=innerWidth,r.top>0,r.bottom<=innerHeight]; })()
+shot: magia_m_habla
+js: (()=>{ __vg.maSheet('gente'); const e=document.getElementById('maSheet'); return e.scrollWidth<=e.clientWidth; })()
+shot: magia_m_gente
+js: (()=>{ __vg.maSheet('noche'); return 1; })()
+shot: magia_m_hoja

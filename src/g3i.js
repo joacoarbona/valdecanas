@@ -25,7 +25,7 @@ function avLoad(){ if(!WP.avatars) return; try{ AVS=(JSON.parse(store.get(WP.key
 function avSave(){ store.set(WP.key+'_avs',JSON.stringify(AVS)); }
 function avById(id){ return AVS.find(a=>a.id===id)||null; }
 function curSkin(){ const t=tdMySkin(); if(t) return t; const a=S.av&&avById(S.av); return a?avSkin(a):SKINS[S.skin]||SKINS[0]; }
-function setAvatar(id){ const a=avById(id); if(!a) return; shOff(true); const prev=S.av?avById(S.av):null; S.av=id; store.set(WP.key+'_av',id); setSkin(S.skin,a);
+function setAvatar(id){ const a=avById(id); if(!a) return; shOff(true); maWhoOff(); const prev=S.av?avById(S.av):null; S.av=id; store.set(WP.key+'_av',id); setSkin(S.skin,a);
   const pn=$('pname'); if(pn&&(!pn.value.trim()||(prev&&pn.value.trim()===prev.n)||SKINS.some(s=>s.n===pn.value.trim()))){ pn.value=a.n; S.name=a.n; store.set('vg_name',a.n); mpHello(); } renderSkins(); renderFriends(); }
 // a small drawing of the avatar for the pickers (head, hair by style, body by build and height)
 function avIcon(sk){ const H=sk.H||1, bw=sk.belly?20:(sk.chest||1)>1.1?19:(sk.chest||1)<0.9?13:16, x0=17-bw/2, top=Math.round(16-(H-1)*20), hy=top-7;

@@ -259,7 +259,7 @@ function mtSheetWire(){ const B=$('mtBody'), on=(id,f)=>{ const e=$(id); if(e) e
   B.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>mtPinKey(b.dataset.mk)); }
 
 /* ---- every frame: play time, the natural pauses, the ×2 badge, the ⚡ button and the «Calculadora» colour of the vehicle you ride ---- */
-function mtCalmOK(){ return S.mode==='walk'&&P.onGround&&!P.swim&&!raceNow()&&!(typeof tgPlaying==='function'&&tgPlaying())&&S.g.hole<0&&!gpRoot()&&!HX.sit&&!S.overlay&&!S.tour&&$('modal').hidden&&($('tsCard')?$('tsCard').hidden:true)&&performance.now()-MT.lastClose>4000&&!document.body.classList.contains('race')&&!meRunning()&&!svOn()&&!SV.lobby; }
+function mtCalmOK(){ return S.mode==='walk'&&P.onGround&&!P.swim&&!raceNow()&&!(typeof tgPlaying==='function'&&tgPlaying())&&S.g.hole<0&&!gpRoot()&&!HX.sit&&!S.overlay&&!S.tour&&$('modal').hidden&&($('tsCard')?$('tsCard').hidden:true)&&performance.now()-MT.lastClose>4000&&!document.body.classList.contains('race')&&!meRunning()&&!svOn()&&!maHold()&&!SV.lobby; }
 function mtTick(dt){ if(!WP.cuentas||!MT.d) return; meTick(dt); const m=S.mode, p=mtP();
   mtX2UI(); mtSupUI(); mtVehTick();
   if(!p||!MT.d.on){ MT.pm=m; return; }

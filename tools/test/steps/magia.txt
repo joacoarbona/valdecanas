@@ -1,0 +1,66 @@
+# M1 (Noche de Magia, solo Valdecañas): encender desde el inicio, noche y colegio, muros, hablar, los seis hechizos (trazo con el dedo, con el stick de un mando falso, con las flechas y tocando con la ayuda), las cuatro misiones con un piloto automático, trofeo, repetir, faroles sin tiempo, avatares, coche que levanta y deja, rana, broquel, viento, mapa, leyenda, guía, glosario, convivir con Navidad, Halloween que la apaga y apagar
+js: __vg.setPaused(true)
+js: (()=>{ window.__w=ms=>new Promise(r=>setTimeout(r,ms)); const v=__vg, $=id=>document.getElementById(id); window.__draw=(P)=>{ const e=$('maDraw'), n=16, W=innerWidth, H=innerHeight, s=Math.min(W,H)*0.5, f=(t,q)=>e.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',clientX:W/2+(q[0]-50)*s/100,clientY:H*0.42+(q[1]-50)*s/100})); f('pointerdown',P[0]); for(let i=1;i<P.length;i++) for(let k=1;k<=n;k++) f('pointermove',[P[i-1][0]+(P[i][0]-P[i-1][0])*k/n,P[i-1][1]+(P[i][1]-P[i-1][1])*k/n]); f('pointerup',P[P.length-1]); }; window.__shape=k=>{ const D=v.MA_SP[k]; return D.p||Array.from({length:60},(_,i)=>D.f(i/59)); }; window.__cast=k=>{ v.MA.cd=0; $('bMag').click(); const op=v.MD.open; __draw(__shape(k)); return op?v.MD.last:'no abre'; }; window.__near=(x,z,d)=>{ const p=v.P, a=Math.atan2(p.z-z,p.x-x); p.x=x+Math.cos(a)*d; p.z=z+Math.sin(a)*d; p.y=v.groundAt(p.x,p.z,v.W.terrain(p.x,p.z)+1); p.vx=p.vy=p.vz=0; p.onGround=true; p.swim=false; p.yaw=v.camS.yaw=Math.atan2(z-p.z,x-p.x); }; return {boton:!$('mMagic').hidden, sabe:v.MA.d.sp}; })()
+js: (()=>{ document.getElementById('mMagic').click(); document.getElementById('maGoB').click(); return document.getElementById('maSheet').hidden; })()
+js: __w(700)
+js: (()=>{ const v=__vg; v.tick(190,1/30); const p=v.maW(0,-8), q=v.maW(-12,20); return {modo:v.S.mode,noche:v.TOD.mode,colegio:v.MA.sch.position.y===0,muro:!!v.bldAt(p[0],p[1]),farol:!!(v.rigNow?1:1),hechizo:!document.getElementById('bMag').hidden,musica:(v.MUS||{}).st}; })()
+shot: magia_puerta
+# andar contra la pared de piedra: no se atraviesa; por la puerta sí
+js: (()=>{ const v=__vg, P=v.P, go=(u)=>{ const a=v.maW(u,29), b=v.maW(u,0); v.maPlace(a,b); v.inp.my=1; v.tick(40,1/30); v.inp.my=0; v.tick(5,1/30); return +v.maL(P.x,P.z)[1].toFixed(1); }; return {contraElMuro:go(-15),porLaPuerta:go(0)}; })()
+# hablar con los cuatro
+js: (()=>{ const v=__vg, $=id=>document.getElementById(id), o=[]; for(const k of v.MA_WHO){ const N=v.MA.npc[k]; v.P.x=N.x+Math.cos(N.y0)*2.6; v.P.z=N.z+Math.sin(N.y0)*2.6; v.P.y=N.y; v.P.vx=v.P.vz=0; v.tick(2,1/30); v.computeAction(); const a=$('bAct').textContent; v.doAction(); o.push([a,!$('maTalk').hidden,$('maTalkB').querySelector('img')!==null]); $('maTalkB').querySelector('[data-mt=x]').click(); } return o; })()
+# trazos con el dedo: los que sabe salen, los que no avisan
+js: (()=>{ const v=__vg; const p=v.maW(-3,17); v.maPlace(p,v.maW(-3,0)); v.tick(3,1/30); const a=__cast('chispas'), n=v.MA.shots.length; v.tick(6,1/30); return {chispas:a,disparos:n,cerrado:!v.MD.open}; })()
+shot: magia_chispas
+js: (()=>{ const v=__vg; v.tick(40,1/30); const a=__cast('luz'); v.tick(10,1/30); const lt=v.MA.lt; const b=__cast('levita'), t=document.getElementById('maDrawT').textContent, ab=v.MD.open; v.maDrawClose(); return {luz:a,dura:+lt.toFixed(1),noSabe:b,aviso:t,sigueAbierto:ab}; })()
+js: (()=>{ __vg.MA.cd=0; document.getElementById('bMag').click(); __vg.MD.hint='chispas'; document.querySelector('[data-mad=luz]').click(); return document.getElementById('maDrawT').textContent; })()
+shot: magia_dibujar
+js: __vg.maDrawClose()
+# piedras: con luz se ven
+js: (()=>{ const v=__vg; v.maStart('piedras'); v.tick(5,1/30); const M=v.MA.m, it=M.items[0]; __near(it.x,it.z,9); v.MA.lt=0; v.tick(40,1/30); const sin=+it.k.toFixed(2); __cast('luz'); v.tick(60,1/30); return {hay:M.N,sinLuz:sin,conLuz:+it.k.toFixed(2),lobo:+Math.hypot(v.MA.wolf.x-v.P.x,v.MA.wolf.z-v.P.z).toFixed(1),hud:document.getElementById('maHud').innerText.replace(/\n/g,' | ')}; })()
+shot: magia_piedra
+js: (()=>{ const v=__vg; let n=0; while(v.MA.m&&n++<9){ const g=v.maGoal(); if(!g) break; __near(g.x,g.z,1); v.tick(4,1/30); } v.tick(60,1/30); return {hecha:v.MA.d.done.piedras,sabe:v.MA.d.sp.includes('levita'),hudOculto:document.getElementById('maHud').hidden}; })()
+js: __w(1700)
+js: (()=>{ const e=document.getElementById('maTalkB').innerText.replace(/\n/g,' | '); document.getElementById('maTkX').click(); return e; })()
+# nubes con chispas de verdad
+js: (()=>{ const v=__vg; v.maStart('nubes'); v.tick(5,1/30); const M=v.MA.m, g=v.maGoal(); __near(g.x,g.z,9); v.tick(3,1/30); __cast('chispas'); v.tick(8,1/30); return M.N; })()
+shot: magia_nubes
+js: (()=>{ const v=__vg; let n=0; while(v.MA.m&&n++<25){ const g=v.maGoal(); if(!g) break; __near(g.x,g.z,8); __cast('chispas'); v.tick(45,1/30); } v.tick(60,1/30); return {tiros:n,hecha:v.MA.d.done.nubes,viento:v.MA.d.sp.includes('viento')}; })()
+js: __w(1700)
+js: (()=>{ const v=__vg; document.getElementById('maTkX').click(); v.maStart('setas'); v.tick(5,1/30); const g=v.maGoal(); __near(g.x,g.z,4.5); v.tick(3,1/30); return v.MA.m.N; })()
+shot: magia_setas
+js: (()=>{ const v=__vg; let n=0; while(v.MA.m&&n++<9){ const g=v.maGoal(); if(!g) break; __near(g.x,g.z,1.2); v.tick(5,1/30); } v.tick(60,1/30); return {hecha:v.MA.d.done.setas,rana:v.MA.d.sp.includes('rana')}; })()
+js: __w(1700)
+# faroles: primero se acaba el tiempo, luego se consigue
+js: (()=>{ const v=__vg; document.getElementById('maTkX').click(); v.maStart('faroles'); v.tick(5,1/30); const N=v.MA.m.N; v.MA.m.t=99.9; v.tick(10,1/30); const sin=!v.MA.m&&!v.MA.d.done.faroles; v.maStart('faroles'); v.tick(3,1/30); let n=0; while(v.MA.m&&n++<25){ const g=v.maGoal(); if(!g) break; __near(g.x,g.z,12); __cast('chispas'); v.tick(40,1/30); if(n===2) window.__f=1; } const t=v.MA.m?v.MA.m.t:0; v.tick(60,1/30); return {faroles:N,seAcaba:sin,tiros:n,seg:+t.toFixed(0),hecha:v.MA.d.done.faroles,record:v.MA.d.done.best,todos:v.MA.d.sp.length}; })()
+js: __w(2900)
+js: (()=>{ document.getElementById('maTkX').click(); return {trofeo:!!__vg.PRG.tro.magia, guardado:JSON.parse(localStorage.getItem('vg_ma')).sp.length}; })()
+# los otros cuatro hechizos
+js: (()=>{ const v=__vg, P=v.P, p=v.maW(0,33); v.maPlace(p,v.maW(0,60)); v.tick(5,1/30); const x=P.x,z=P.z; const a=__cast('viento'); let h=0; const y=P.y; for(let i=0;i<60;i++){ v.tick(1,1/30); h=Math.max(h,P.y-y); } return {viento:a,salto:+Math.hypot(P.x-x,P.z-z).toFixed(1),alto:+h.toFixed(1)}; })()
+js: (()=>{ const v=__vg; const a=__cast('escudo'); v.tick(8,1/30); v.camS.yaw+=2.6; v.camS.lastLook=performance.now(); v.S.snap=true; v.tick(3,1/30); return {escudo:a,dura:+v.MA.sh.toFixed(1)}; })()
+shot: magia_broquel
+js: (()=>{ const v=__vg, P=v.P; const p=v.maW(0,45); v.maPlace(p,v.maW(0,70)); v.tick(2,1/30); const a=__cast('rana'); v.tick(20,1/30); const y=P.y; while(!P.onGround) v.tick(1,1/30); v.inp.jumpQ=true; let h=0; for(let i=0;i<40;i++){ v.tick(1,1/30); h=Math.max(h,P.y-y); } return {rana:a,soyRana:v.MA.fr>0,alto:+h.toFixed(1),boton:document.getElementById('bMag').hidden}; })()
+shot: magia_rana
+js: (()=>{ const v=__vg; v.tick(300,1/30); const N=v.MA.npc.tomas; __near(N.x,N.z,5); v.tick(2,1/30); const a=__cast('rana'); v.tick(5,1/30); const f=N.fr>0; return {vuelvo:v.MA.fr<=0,aTomas:f,yoNo:v.MA.fr<=0}; })()
+# un coche: sube, me sigue y baja en su sitio
+js: (()=>{ const v=__vg, P=v.P; v.maDrop(); const b=v.buggies[0]; const x=b.x,z=b.z; __near(b.x,b.z,7); v.tick(3,1/30); const a=__cast('levita'); v.tick(60,1/30); const up=+(b.g.position.y-v.W.terrain(b.g.position.x,b.g.position.z)).toFixed(1); return {levita:a,sube:up,boton:document.getElementById('bMagT').textContent}; })()
+shot: magia_coche
+js: (()=>{ const v=__vg; const b=v.buggies[0]; document.getElementById('bMag').click(); v.tick(10,1/30); return {suelto:!v.MA.held&&!b.remoteBy,enElSuelo:+(b.g.position.y-v.W.terrain(b.x,b.z)).toFixed(2),usable:Math.hypot(b.x-v.P.x,b.z-v.P.z)<20}; })()
+js: (()=>{ const v=__vg,P=v.P; const p=v.maW(0,45); v.maPlace(p,v.maW(0,70)); v.tick(2,1/30); const y=P.y; __cast('levita'); let h=0; for(let i=0;i<120;i++){ v.tick(1,1/30); h=Math.max(h,P.y-y); } return {sinCocheFloto:+h.toFixed(1),bajo:P.onGround}; })()
+# mando falso: L1 abre, el stick dibuja un zigzag, una raya y un círculo; ○ cancela
+js: (()=>{ const v=__vg; const G={id:'DualSense Wireless Controller (Vendor: 054c)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}; navigator.getGamepads=()=>[G]; const B=(i,on)=>{ G.buttons[i]={pressed:on,value:on?1:0}; }; const tap=i=>{ B(i,true); v.tick(2,1/30); B(i,false); v.tick(2,1/30); }; const st=(x,y,n)=>{ G.axes[0]=x; G.axes[1]=y; v.tick(n,1/30); }; v.tick(3,1/30); const r={}; tap(4); r.abre=v.MD.open; tap(1); r.cancela=!v.MD.open; v.MA.cd=0; tap(4); st(0,-1,12); st(0,0,14); r.raya=v.MD.last; v.tick(30,1/30); v.MA.cd=0; tap(4); st(0.6,0.8,9); st(0.6,-0.8,9); st(0.6,0.8,9); st(0,0,14); r.zigzag=v.MD.last; v.tick(30,1/30); v.MA.cd=0; tap(4); for(let i=0;i<30;i++) st(Math.cos(i/29*6.3),Math.sin(i/29*6.3),1); st(0,0,14); r.circulo=v.MD.last; v.tick(120,1/30); v.MA.cd=0; tap(4); for(let i=0;i<60;i++) st(Math.cos(i/29*6.3),Math.sin(i/29*6.3),1); st(0,0,14); r.espiral=v.MD.last; r.quieto=v.inp.mx===0&&v.inp.my===0; navigator.getGamepads=()=>[]; v.tick(330,1/30); return r; })()
+# teclado: Z y flechas; con la ayuda, tocar el dibujo o el número
+js: (()=>{ const v=__vg, K=(t,c)=>dispatchEvent(new KeyboardEvent(t,{code:c,key:c==='Escape'?'Escape':c,bubbles:true})), r={}; v.MA.cd=0; v.MA.fr=0; K('keydown','KeyZ'); K('keyup','KeyZ'); r.abre=v.MD.open; K('keydown','ArrowRight'); v.tick(12,1/30); K('keyup','ArrowRight'); v.tick(14,1/30); r.flecha=v.MD.last; r.cerrado=!v.MD.open; v.tick(80,1/30); v.MA.d.help=true; v.MA.cd=0; v.maPress(); document.querySelector('[data-mad=escudo]').click(); r.tocar=v.MA.sh>0; v.MA.cd=0; v.tick(3,1/30); v.maPress(); K('keydown','Digit2'); r.numero=v.MA.lt>29; v.MA.d.help=null; return r; })()
+# avatares: vestirse de los cuatro
+js: (()=>{ const v=__vg, o=[]; const p=v.maW(-2,18); v.maPlace(p,v.maW(-2,30)); for(const k of v.MA_WHO){ v.maWhoSet(k); v.tick(2,1/30); o.push(v.MA.who); } v.maWhoSet('bruno'); v.camS.yaw=v.P.yaw+2.7; v.camS.pitch=0.05; v.camS.lastLook=performance.now(); v.S.snap=true; v.tick(3,1/30); return o; })()
+shot: magia_bruno
+js: (()=>{ const v=__vg, $=id=>document.getElementById(id); const a=JSON.parse(localStorage.getItem('vg_ma')).who; v.shSet('fuego',true); const b=v.MA.who; v.tick(3,1/30); const oc=$('bMag').hidden; v.shOff(true); v.tick(3,1/30); return {guardado:a,elHeroeLoQuita:b==='',sinBotonConHeroe:oc,vuelve:!$('bMag').hidden}; })()
+js: (()=>{ const v=__vg; const o={}; for(const t of ['noche','libro','gente','ayuda']){ v.maSheet(t); o[t]=document.getElementById('maBody').innerText.length; } document.getElementById('maClose').click(); return Object.assign(o,{leyenda:v.legendHTML?v.legendHTML().includes('Colegio de la Niebla'):v.maLegend().length>50,cerrada:document.getElementById('maSheet').hidden}); })()
+js: (()=>{ const v=__vg; v.maSheet('libro'); return document.querySelectorAll('.mac').length; })()
+shot: magia_libro
+js: (()=>{ const v=__vg; document.getElementById('maClose').click(); v.maStart('setas'); v.tick(2,1/30); v.showMap&&v.showMap(); return !document.getElementById('mapOv').hidden; })()
+shot: magia_mapa
+js: (()=>{ const v=__vg; if(v.hideMap) v.hideMap(); else document.getElementById('mapOv').hidden=true; v.maQuit(); v.openModal&&v.openModal('guia'); const g=document.getElementById('sheetBody').innerText+v.maGlossHTML(); const b=!!document.getElementById('mMagicB'); v.closeModal&&v.closeModal(); return {guia:g.includes('Noche de Magia'),glosario:g.includes('Broquel'),botonMenu:b}; })()
+# con Navidad convive; Halloween la apaga; apagar deja todo como estaba
+js: (()=>{ const v=__vg; v.nvSet(true); v.tick(90,1/30); const a=[v.NV.on,v.MA.on,v.TOD.mode]; v.hlSet(true); v.tick(5,1/30); const b=[v.MA.on,v.HL.on,v.TOD.mode]; v.hlSet(false); v.maSet(true,{quiet:true}); v.tick(5,1/30); v.maSet(false); v.tick(5,1/30); const p=v.maW(0,-8); return {conNavidad:a,conHalloween:b,apagada:[v.MA.on,v.TOD.mode,!!v.bldAt(p[0],p[1]),v.MA.grp.visible,document.getElementById('bMag').hidden]}; })()
+

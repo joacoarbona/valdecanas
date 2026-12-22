@@ -155,7 +155,7 @@ function applyTOD(el,dir,mul){
     if(!m.userData.pool) colAt(TODC.deep,el,u.uDeep.value); }
   if(typeof applyWeather==='function') applyWeather();
   if(typeof hlLight==='function') hlLight();
-  if(typeof nvLight==='function') nvLight();
+  if(typeof nvLight==='function') nvLight(); if(typeof maLight==='function') maLight();
   for(const m of NIGHTMATS) m.emissiveIntensity=night*(m.userData.nightK||1)*(FXQ?2.2:1);
   if(typeof FOLIAGE_FILL!=='undefined') FOLIAGE_FILL.value.copy(hemi.color).lerp(_tc.copy(sun.color),0.4).multiplyScalar((hemi.intensity*0.55+sun.intensity*0.16)*(1-0.6*night));
   if(typeof envUpdate==='function') envUpdate(true);

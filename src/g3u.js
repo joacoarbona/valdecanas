@@ -68,6 +68,7 @@ function gpApply(g){
   const ui=gpUI(g);
   if(ui==='heavy'){ if(GP.moving){ GP.moving=false; keyMove(); } return; }
   if(ui==='light'){ const g0=g, mk=[GPB.A,GPB.B,GPB.UP,GPB.DOWN,GPB.LEFT,GPB.RIGHT]; g=Object.assign({},g0,{down:i=>!mk.includes(i)&&g0.down(i),up:i=>!mk.includes(i)&&g0.up(i),held:i=>!mk.includes(i)&&g0.held(i)}); }
+  if(maGamepad(g)) return;
   if(m==='menu'){ if(g.down(GPB.START)) openModal('guia'); return; }
   if(g.down(GPB.START)){ openModal('guia'); return; }
   // Create (PlayStation) or View (Xbox): get unstuck
