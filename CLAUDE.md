@@ -224,6 +224,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - **Hoja**: `SH_GRP` (Chicas, Papá, Primos) y `SH_MORE` sacado de él; para un héroe nuevo basta añadirlo a `SH_ORD`, `SH_GRP`, `SH_DEF`, `SH_FLY`, `SH_POW`, `SV2` y `SV_P` (con `trim` y `fx` para los colores del traje y de las chispas). `shNum()` escribe cuántos héroes hay; el texto del botón del inicio está en `template3.html`.
   - **Sala**: `sh` hasta 12, `pw` hasta 30, mensajes `shvc` (lanzamiento: cada dispositivo calcula la misma caída) y `shv8` (puñetazo); bolas `shvp` k=6 (chut) y 7 (drive).
   - **Pruebas**: `steps/sh3a.txt` (ms.py), `steps/mp_sh3a.txt` (mp2.py, dos jugadores) y regresión de `heroes`, `heroes2`, `juan`, `chicas`, `misiones` y la de golf. Las medallas no están probadas con niños.
+  - **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797931832-d884, solo `index.html`). joaco.org: PR #81 de `joacoarbona/master`, abierto y **pendiente del sí de Joaquín** para fusionarlo.
 
 ## Estado a 20 de diciembre de 2026 (Casilda y Connie: «Más superhéroes»)
 
