@@ -223,7 +223,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Hecho**: la noche, el Colegio de la Niebla por fuera (loma del centro, 35, −255), Bruno, Nela, Tomás con Murete, la maestra Avellana y la loba Niebla, los seis hechizos (Chispero zigzag, Farolazo raya arriba, Alzavuelo círculo, Ventolera raya de lado, Croac espiral, Broquel uve), cuatro misiones cortas, trofeo `magia`, avatares, sala, mando (L1), tecla Z, móvil, mapa, guía y glosario. Convive con la Navidad; Halloween la apaga.
 - **Límites**: las misiones son de cada uno, no de la sala; el colegio no se abre por dentro (M2); no está probado con niños ni en un móvil de verdad.
 - **Pruebas**: `steps/magia.txt`, `steps/magia_movil.txt` (390x844 y 844x390; `__bx()` dice qué se pisa) y `steps/mp_magia.txt`. Los tres se escriben en `.src` con `mkst.py`.
-- **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797966773-8505, solo `index.html`). joaco.org: PR #82 de `joacoarbona/master` (rama `valdecanas-m1`), abierto y **pendiente del sí de Joaquín** para fusionarlo.
+- **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797966773-8505, solo `index.html`). joaco.org: PR #82 de `joacoarbona/master` (rama `valdecanas-m1`), fusionado el 22-dic con el sí de Joaquín (Vercel `success`).
 - **Siguiente**: M2.
 
 ## Estado a 22 de diciembre de 2026 (SH3b: Perdiguero, Hoyo en uno y Súper Ruedas)
