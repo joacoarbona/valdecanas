@@ -858,6 +858,21 @@ Tercer mundo con el mismo motor: el colegio de Casterton (Sedbergh Prep), el Cas
 5. **S4 · Dron y helicóptero** (1,5 · 2,5) — **hecho el 22-nov** (ver «Estado a 22 de noviembre de 2026 (S4 y joaco.org, Casterton)»): helicópteros y helipuertos de S2, y el dron con cámara y carreras. Primera versión jugable: 12,5 · 21.
 6. **S5 · Deportes de equipo** (3 · 5) — **hecho el 23-nov** (ver «Estado a 23 de noviembre de 2026 (S5, Casterton)»). **S6 · Más deportes** (2,5 · 4) — **hecho el 10-dic** (ver «Estado a 10 de diciembre de 2026 (S6, Casterton)»). **S7 · Viaje rápido y Sedbergh** (4 · 6,5) — **hecho el 16-dic** (ver «Estado a 16 de diciembre de 2026 (S7, Casterton y Sedbergh)»), **S8 · Windermere** (4 · 6,5) — **hecho el 16-dic** (ver «Estado a 16 de diciembre de 2026 (S8, Windermere)»), **S9 · Cierre** (1,5 · 2,5) — **hecho el 16-dic** (ver «Estado a 16 de diciembre de 2026 (S9, cierre de Casterton y los Lagos)»).
 
+### Línea M · Noche de Magia (pedida por Joaquín el 22-dic-2026; solo Valdecañas; 5 · 8 en dos conversaciones: M1 y M2) — **lo siguiente**
+
+Un modo como Halloween (`g3hl.js` y `g3nv.js` como modelo: botón, hoja, mapa, guía y sala), con un colegio de magia y personajes **de diseño propio**. Joaquín pidió que se pareciera a Harry Potter: no se hace así. Nada de sus personajes, nombres, hechizos, criaturas, deporte, casas ni castillo, ni versiones que se reconozcan como ellos (tampoco el protagonista). El juego es público. Lo que lo hace distinto es el aire de los fells de Sedbergh: pastores, piedra seca, pizarra, niebla y lobos. Tampoco se usan el nombre, el escudo ni edificios copiados del colegio real.
+
+- **El Colegio de la Niebla**: sale de la niebla en una loma de la isla solo con el modo encendido. Edificio largo y bajo de piedra gris con tejados de pizarra, chimeneas que echan humo de colores, muros de piedra seca, un reloj de sol que funciona con la luna e invernadero encendido. Insignia propia: lobo y farol.
+- **Personajes** (te reciben, dan misiones y se pueden elegir como avatar):
+  - **Bruno Cierzo**, el mago principal: aprendiz de pastor de nubes; pelirrojo con rizos y pecas, gorra de tweed, capa corta de lana verde musgo, botas de agua y un cayado con un farol en la punta. Valiente y despistado.
+  - **Nela Brezo**: inventora de pociones; trenza negra, delantal de cuero con frascos y guantes morados.
+  - **Tomás Pizarra**: grandullón y tranquilo; habla con las piedras y le sigue un muro pequeño que anda.
+  - **Maestra Avellana**: directora y maga del tiempo; impermeable amarillo hasta los pies, pelo blanco corto y un paraguas que hace llover hacia arriba.
+  - **Niebla**: loba de luz que guía a la siguiente misión.
+- **M1** (2,5 · 4): la noche (auroras sobre el embalse, setas que brillan, luciérnagas, música propia), el colegio por fuera, los cinco personajes, el cayado-farol con **seis hechizos dibujados con el dedo o el stick** (círculo = levitar vehículos, zigzag = chispas, espiral = rana 10 s, y tres más: luz, viento y escudo; con ayuda para los peques), libro de hechizos (empiezas con dos; el resto con misiones cortas y trofeo), ver todo en la sala, hoja, mapa, leyenda, guía, glosario, mando y pruebas (`steps/magia.src`, `steps/mp_magia.src`).
+- **M2** (2,5 · 4): una sala del colegio por dentro con el caldero, pociones con ingredientes de la isla (invisible, diminuto, supersalto), dragón de agua del embalse que se monta, duelo de broma en la sala (hechizos contra escudos, marcador) y misiones con récords y trofeos.
+- **Aprovechar**: noche y puertas de `g3hl.js`, levitar de Gigantón (`shLift`), bolas de `g3sn.js`/`svShoot`, montura del delfín (`g3sk.js`), cofres de `g3ts.js`, edificios de piedra de `g3lu.js`. Módulo nuevo `g3ma.js` (comprobar antes que el nombre está libre), con `WP.magia`.
+
 ### Línea D · Más diversión (pedida por Joaquín el 15-nov-2026; Valdecañas salvo que se diga; diseños propios, sin personajes ni marcas)
 
 1. **D1 · Navidad y Reyes** (3 · 5) — **hecho el 15-nov** (ver «Estado a 15 de noviembre de 2026 (noche, D1)»), con la misma maquinaria que H1 (`g3hl.js` como modelo: encendido por fechas y botón, hoja, mapa, guía y sala).
@@ -868,7 +883,7 @@ Tercer mundo con el mismo motor: el colegio de Casterton (Sedbergh Prep), el Cas
    - **Reyes**: la noche del 5 de enero (y con el botón), regalos en las puertas de las villas con sorpresas (monedas, objetos de la tienda, una broma suave); meta de abrirlos todos, con trofeo.
 2. **D2 · Pilla-pilla y escondite de noche** (1,5 · 2,5), con la sala — **hecho el 16-nov** (ver «Estado a 16 de noviembre de 2026 (D2)»).
    - Uno la liga con linterna (cono de luz) y los demás se esconden por villas y jardines; al pillar se cambia de rol. Radar a falta de 30 s, cuenta atrás, zona de juego marcada en el mapa y clasificación.
-3. **D3 · Golf loco** (2 · 3): partida de golf con cajas sorpresa en la calle: bola que rebota sobre el agua, imán hacia la bandera, hoyo gigante, viento loco y bola que se divide en tres. Con la sala y contra la máquina.
+3. **D3 · Golf loco** (2 · 3) — **aparcado** (Joaquín, 22-dic: «olvídate del golf loco por ahora»; no empezarlo ni proponerlo hasta que lo pida; lo siguiente es la línea M): partida de golf con cajas sorpresa en la calle: bola que rebota sobre el agua, imán hacia la bandera, hoyo gigante, viento loco y bola que se divide en tres. Con la sala y contra la máquina.
 4. **D4 · Footgolf** (1,5 · 2,5), en los dos mundos: los mismos hoyos, chutando un balón (física propia: rueda y bota más) a un hoyo grande junto a la bandera. En la sala, todos a la vez.
 5. **D5 · Gymkana de obstáculos** (3 · 5): circuito propio sobre el embalse con plataformas que se mueven, rodillos, toboganes y caídas al agua (vuelves al último punto de control). Clasificación con la sala, récord y medallas.
 6. **D6 · Rosco hinchable detrás de la lancha** (1 · 2): uno conduce y hasta tres van en el rosco, que salta y les hace caer en la estela; aprovecha la lancha y los pasajeros (`g3v.js`).
