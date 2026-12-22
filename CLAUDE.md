@@ -225,7 +225,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - **Medallas** (oro): 53, 51 y 33 s; el piloto automático tarda unos 10. Sin probar con niños.
   - **Sala**: códigos 31 (patines) y 32 (rueda) de `pw`; `s2` = 2 es el rastreo; mensajes `shvw` (perro) y `shvk` (bandera); bola `shvp` k=8. `shgran` está en `svP2` (recarga del segundo poder) y también en `SK_K`: en `g3sh.js` se mira antes `skK`.
   - **Pruebas**: `steps/sh3b.txt` (ms.py) y `steps/mp_sh3b.txt` (mp2.py), más la regresión de héroes, misiones, móvil, golf, Madrid y Casterton. Ojo en las pruebas: `shPowEnd()` no baja del vuelo; usa `setMode('walk')` antes de colocar al jugador.
-  - **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797936103-9f63, solo `index.html`). joaco.org: el PR #81 de `joacoarbona/master` (rama `valdecanas-sh3a`) lleva ahora SH3a y SH3b juntos, abierto y **pendiente del sí de Joaquín** para fusionarlo.
+  - **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797936103-9f63, solo `index.html`). joaco.org: el PR #81 de `joacoarbona/master` (rama `valdecanas-sh3a`) con SH3a y SH3b juntos, fusionado el 22-dic con el sí de Joaquín (Vercel `success`).
 
 ## Estado a 22 de diciembre de 2026 (SH3a: delfín, Titán y Golazo)
 
@@ -236,7 +236,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - **Hoja**: `SH_GRP` (Chicas, Papá, Primos) y `SH_MORE` sacado de él; para un héroe nuevo basta añadirlo a `SH_ORD`, `SH_GRP`, `SH_DEF`, `SH_FLY`, `SH_POW`, `SV2` y `SV_P` (con `trim` y `fx` para los colores del traje y de las chispas). `shNum()` escribe cuántos héroes hay; el texto del botón del inicio está en `template3.html`.
   - **Sala**: `sh` hasta 12, `pw` hasta 30, mensajes `shvc` (lanzamiento: cada dispositivo calcula la misma caída) y `shv8` (puñetazo); bolas `shvp` k=6 (chut) y 7 (drive).
   - **Pruebas**: `steps/sh3a.txt` (ms.py), `steps/mp_sh3a.txt` (mp2.py, dos jugadores) y regresión de `heroes`, `heroes2`, `juan`, `chicas`, `misiones` y la de golf. Las medallas no están probadas con niños.
-  - **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797931832-d884, solo `index.html`). joaco.org: PR #81 de `joacoarbona/master`, abierto y **pendiente del sí de Joaquín** para fusionarlo.
+  - **Publicado** (22-dic): repo y artefacto de Valdecañas de la tabla (versión 1797931832-d884, solo `index.html`). joaco.org: PR #81, fusionado el 22-dic junto con SH3b.
 
 ## Estado a 20 de diciembre de 2026 (Casilda y Connie: «Más superhéroes»)
 
