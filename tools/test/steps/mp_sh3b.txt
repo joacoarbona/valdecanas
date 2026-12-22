@@ -1,0 +1,38 @@
+# SH3b con la sala: B ve la perdiz gigante, el rastreo, el perro y las perdices, la bandera y el salto, la bola, los patines y la rueda
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('HEROES4'); return __vg.MP.code; })()
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('HEROES4'); return __vg.MP.code; })()
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('perdiz'); return 1; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('hielo'); return 1; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.nvSet&&v.nvSet(false); window.__at=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=y; v.camS.lastLook=performance.now()+1e7; v.tick(3,1/30); }; window.__go=()=>{ if(v.S.mode==='pow') v.shPowEnd(); v.setMode('walk'); const G=v.svGround(), p=G.uv(-20,0); __at(p[0],p[1],G.yaw); v.PW.cd=0; v.SV.cd=0; }; __go(); v.shPress(); v.shFlyStart(); v.tick(14,1/30); return [v.SH.h,v.PW.k,!!v.SH.ras]; })()
+B: (()=>{ const v=__vg; v.nvSet&&v.nvSet(false); window.__pa=()=>[...v.MP.peers.values()][0]; window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; window.__see=()=>{ const G=v.svGround(), p=G.uv(-20,9); v.P.x=p[0]; v.P.z=p[1]; v.P.y=v.groundAt(p[0],p[1],v.W.terrain(p[0],p[1])+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.onGround=true; v.P.yaw=v.camS.yaw=G.yaw-1.2; v.camS.pitch=0.15; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(12,1/30); __q(); }; __see(); return v.SH.h; })()
+wait: 1200
+A: (()=>{ __vg.tick(3,1/30); return null; })()
+wait: 600
+B: (()=>{ __see(); const s=__pa().out, V=__pa().shV; return {sh:s.sh,s2:s.s2,pw:s.pw,perdiz:!!(V.mnt&&V.mnt.visible),hace:__vg.shDoing(__pa().cur)}; })()
+shot: B mp4_perdiz
+A: (()=>{ const v=__vg; __go(); const c=v.sbCoveys()[0]; __at(c.x-6,c.z,0); v.sbWhistle(); return [v.SH.dogs.length,!!c.dog]; })()
+wait: 500
+B: (()=>{ const v=__vg; v.tick(4,1/30); const d=(v.SH.dogs||[]).filter(q=>q.st!=='off').length; let n=0; const D=(v.SH.dogs||[])[0], dbg=D&&[D.st,D.o&&D.o.k,D.o&&Math.round(Math.hypot(D.o.x-D.x,D.o.z-D.z))]; for(let i=0;i<90&&!n;i++){ v.tick(1,1/30); n=(v.SH.bird||[]).length; } v.tick(200,1/30); return {perro:d,como:dbg,perdices:n,rotasB:v.SV.fld?v.SV.fld.items.filter(q=>q.st).length:-1}; })()
+# Hoyo en uno: bandera, salto y bola
+A: (()=>{ const v=__vg; v.shSet('golfito',true); __go(); v.sbFlagGo(); return !!v.SH.flag; })()
+wait: 1200
+B: (()=>{ __see(); return {bandera:!!(__pa().sbF&&__pa().sbF.visible)}; })()
+A: (()=>{ const v=__vg, G=v.svGround(), p=G.uv(-45,0); __at(p[0],p[1],G.yaw); v.SV.cd=0; v.sbFlagGo(); v.PW.cd=0; v.shPress(); return [Math.round(v.SH.flag.x-p[0]),v.SV.balls.length]; })()
+wait: 700
+B: (()=>{ const v=__vg, p=v.svGround().uv(-45,0); v.tick(1,1/30); const f=__pa().sbF.position; return {movida:Math.hypot(f.x-p[0],f.z-p[1])<1,bolas:v.SV.balls.map(b=>b.k)}; })()
+A: (()=>{ const v=__vg; v.shSet('ruedas',true); __go(); v.shPress(); v.inp.jumpQ=false; v.tick(4,1/30); return v.PW.k; })()
+wait: 1200
+A: (()=>{ __vg.tick(3,1/30); return null; })()
+wait: 600
+B: (()=>{ __see(); return {pw:__pa().out.pw,sinBandera:!__pa().sbF.visible,hace:__vg.shDoing(__pa().cur)}; })()
+shot: B mp4_patines
+A: (()=>{ const v=__vg; __go(); v.svPress(); v.P.vx=v.P.vz=0; v.tick(3,1/30); v.P.vx=v.P.vz=0; return v.PW.k; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.P.vx=v.P.vz=0; v.tick(3,1/30); return null; })()
+wait: 600
+B: (()=>{ __see(); const V=__pa().shV; return {pw:__pa().out.pw,rueda:!!(V.whl&&V.whl.visible),hace:__vg.shDoing(__pa().cur)}; })()
+shot: B mp4_rueda
+A: (()=>{ const v=__vg; v.mpLeave?v.mpLeave():0; return 1; })()
+

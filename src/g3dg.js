@@ -7,7 +7,7 @@ function dgOK(){ return !!(WP.kids&&WP.kids.dog); }
 function dgLoad(){ try{ const o=JSON.parse(store.get('vg_dog')||'{}')||{}; if(o.on===0) DG.on=false; if(typeof o.nm==='string'&&o.nm.trim()) DG.name=o.nm.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16); DG.coat=clamp(o.c|0,0,DG_COATS.length-1); DG.n=+o.n||0; DG.gb=+o.gb||0; }catch(e){} }
 function dgSave(){ store.set('vg_dog',JSON.stringify({on:DG.on?1:0,nm:DG.name,c:DG.coat,n:DG.n,gb:DG.gb})); }
 // the model: body, head with floppy ears and a jaw, collar, a tail that wags and four legs that swing from the hip (it faces +x, like the player)
-function dgMake(ci){ const C=DG_COATS[ci]||DG_COATS[0], M=c=>new THREE.MeshLambertMaterial({color:Cc(c)}), root=new THREE.Group(), body=new THREE.Group(); root.add(body);
+function dgMake(ci){ const C=typeof ci==='object'?ci:DG_COATS[ci]||DG_COATS[0], M=c=>new THREE.MeshLambertMaterial({color:Cc(c)}), root=new THREE.Group(), body=new THREE.Group(); root.add(body);
   const sph=(g,c,x,y,z,sx,sy,sz)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(0.5,14,10),M(c)); m.position.set(x,y,z); m.scale.set(sx,sy,sz); m.castShadow=true; g.add(m); return m; };
   sph(body,C.c,0,0.44,0,0.62,0.3,0.28); sph(body,C.c,0.17,0.46,0,0.3,0.31,0.27); sph(body,C.c,-0.2,0.46,0,0.3,0.28,0.27); sph(body,C.b,0.05,0.37,0,0.46,0.16,0.22); sph(body,C.b,0.24,0.47,0,0.14,0.2,0.18);
   if(C.sp){ sph(body,C.sp,-0.08,0.55,0.08,0.18,0.1,0.14); sph(body,C.sp,0.1,0.52,-0.1,0.14,0.1,0.12); sph(body,C.sp,-0.24,0.5,-0.06,0.12,0.12,0.14); }

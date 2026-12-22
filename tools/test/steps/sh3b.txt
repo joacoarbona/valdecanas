@@ -1,0 +1,73 @@
+# SH3b: Perdiguero (rastreo, silbato, bandada), Hoyo en uno (bola teledirigida, bandera, hoyos mágicos) y Súper Ruedas (ruedas turbo, rueda gigante, circuito)
+js: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; }; window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); }; window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shPowEnd(); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.lastLook=0; v.PW.cd=0; v.SV.cd=0; v.tick(3,1/30); }; window.__sheet=()=>new Promise(r=>setTimeout(()=>{ document.getElementById('shSheet').hidden=true; r({fin:!v.SV.m,res:v.SV.res&&[v.SV.res.h,v.SV.res.md,v.SV.res.ms]}); },2000)); return 1; })()
+js: (()=>{ document.getElementById('mHero').click(); const d=document.getElementById('shMore'); d.open=true; document.querySelectorAll('.shgr')[2].scrollIntoView(); return {dentro:[...d.querySelectorAll('.sht > b')].map(e=>e.textContent),retratos:[...document.querySelectorAll('.shc')].filter(e=>e.querySelector('img')).length,intro:document.querySelector('#shBody p').textContent.slice(0,40)}; })()
+shot: sh3b_hoja
+js: (()=>{ [...document.querySelectorAll('.shc')].pop().scrollIntoView(); return null; })()
+shot: sh3b_hoja2
+# Perdiguero
+js: (()=>{ document.querySelector('[data-shh=perdiz]').click(); return new Promise(r=>setTimeout(()=>{ __vg.nvSet&&__vg.nvSet(false); __vg.tick(5,1/30); const G=__vg.svGround(); window.__G=G; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); r({heroe:__vg.SH.h,peque:__vg.skKid(),t2:document.getElementById('bPow2T').textContent,sitio:[G.x,G.z].map(Math.round)}); },1000)); })()
+js: __side(2.7,0.1)
+shot: sh3b_perdiz_pie
+js: (()=>{ const v=__vg, o={}; v.shFlyStart(); v.inp.my=1; v.tick(50,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6)]; return o; })()
+js: __side(2.2,0.12)
+shot: sh3b_perdiz_vuela
+js: (()=>{ const v=__vg, o={}; v.inp.my=0; let t=0; while(v.S.mode==='pow'&&t<900){ v.tick(1,1/30); t++; } o.aterriza=v.S.mode; o.mount=v.SH.mnt.perdiz.visible; const G=__G; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); v.SH.cov&&v.SH.cov.forEach(c=>c.st=1,c=>c.t=9); v.tick(2,1/30); v.shPress(); v.tick(10,1/30); o.ras=!!v.SH.ras; o.marcas=v.SH.mk.filter(s=>s.visible).length; o.huellas=v.SH.ft.visible; o.bandadas=v.sbCoveys().length; o.anillo=document.getElementById('bPow').style.getPropertyValue('--pwr'); const c=v.sbCoveys()[0]; if(c){ o.lejos=Math.round(Math.hypot(c.x-v.P.x,c.z-v.P.z)); v.P.yaw=Math.atan2(c.z-v.P.z,c.x-v.P.x); } return o; })()
+js: __side(0,0.3)
+shot: sh3b_rastreo
+js: (()=>{ const v=__vg, o={}; const c=v.sbCoveys()[0]; __put(c.x-7,c.z,0); v.svPress(); v.tick(14,1/30); o.perros=v.SH.dogs.filter(d=>d.st!=='off').map(d=>d.st); return o; })()
+js: __side(0.5,0.2)
+shot: sh3b_perro
+js: (()=>{ const v=__vg; let t=0; while(!(v.SH.bird&&v.SH.bird.length)&&t<200){ v.tick(1,1/30); t++; } v.tick(9,1/30); return {vuelan:v.SH.bird.length,t}; })()
+js: __side(0.1,0.02)
+shot: sh3b_perdices
+js: (()=>{ const v=__vg, o={}; v.tick(200,1/30); o.quedanPajaros=v.SH.bird.length; o.perros=v.SH.dogs.filter(d=>d.st!=='off').length; for(let i=0;i<500&&v.SH.ras;i++) v.tick(1,1/30); o.rasFin=!v.SH.ras; o.cd=Math.round(v.PW.cd*10)/10; const G=__G; for(const q of v.svField().items){ q.st=0; q.g.visible=true; } for(const c of v.SH.cov) c.st=1; const it=v.svField().items[0]; __put(it.x-9,it.z,0); let n=0; for(let i=0;i<12;i++){ v.SV.cd=0; v.svPress(); v.tick(45,1/30); } o.rotas=v.svField().items.filter(q=>q.st).length; return o; })()
+js: (async()=>{ const v=__vg, o={}; v.svStart('propia'); await new Promise(r=>setTimeout(r,900)); v.tick(130,1/30); const M=v.SV.m; o.N=M.N; o.med=M.med; o.L=M.items.map(i=>[i.x,i.z].map(Math.round)); let k=0; while(v.SV.m&&M.st==='run'&&k++<12){ const g=v.svGoal(M); if(!g) break; const a=Math.atan2(v.P.z-g.z,v.P.x-g.x); __put(g.x+Math.cos(a)*12,g.z+Math.sin(a)*12,a+Math.PI); v.SV.cd=0; v.svPress(); v.tick(60,1/30); } o.n=M.n; o.st=M.st; o.t=Math.round(M.t); return o; })()
+js: __sheet()
+# Hoyo en uno
+js: (()=>{ __vg.shPlay('golfito'); return new Promise(r=>setTimeout(()=>{ __put(__G.x-14*Math.cos(__G.yaw),__G.z-14*Math.sin(__G.yaw),__G.yaw); r({heroe:__vg.SH.h,t2:document.getElementById('bPow2T').textContent}); },1000)); })()
+js: __side(2.7,0.1)
+shot: sh3b_golfito_pie
+js: (()=>{ const v=__vg, o={}; v.shFlyStart(); v.inp.my=1; v.tick(50,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6)]; return o; })()
+js: __side(2.2,0.12)
+shot: sh3b_golfito_vuela
+js: (()=>{ const v=__vg, o={}; const G=__G; __put(G.x-18*Math.cos(G.yaw),G.z-18*Math.sin(G.yaw),G.yaw); for(const q of v.svField().items){ q.st=0; q.back=0; q.g.visible=true; } v.camS.yaw=G.yaw+Math.PI; v.shPress(); const b=v.SV.balls[v.SV.balls.length-1]; o.k=b.k; o.tg=b.tg&&b.tg.kind; v.tick(6,1/30); return o; })()
+js: __side(2.9,0.15)
+shot: sh3b_bola
+js: (()=>{ const v=__vg, o={}; let n=0; for(let i=0;i<26;i++){ v.PW.cd=0; v.shPress(); v.tick(50,1/30); } o.rotas=v.svField().items.filter(q=>q.st).length; o.de=v.svField().items.length; return o; })()
+js: (()=>{ const v=__vg, o={}, r=p=>[p.x,p.y,p.z].map(q=>Math.round(q)); const G=__G; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); const a=r(v.P); v.svPress(); o.puesta=!!v.SH.flag; v.tick(20,1/30); return Object.assign(o,{a}); })()
+js: (()=>{ const v=__vg, P=v.P; const c=Math.cos(__G.yaw), s=Math.sin(__G.yaw); P.x-=c*4; P.z-=s*4; v.tick(2,1/30); __side(0.3,0.2); return null; })()
+shot: sh3b_bandera
+js: (()=>{ const v=__vg, o={}, r=p=>[p.x,p.y,p.z].map(q=>Math.round(q)); const f=r(v.SH.flag); __put(v.P.x-30,v.P.z+10,0); const a=r(v.P); o.rot=document.getElementById('bPow2T').textContent; v.SV.cd=0; v.svPress(); o.ido=String(r(v.P))===String(f); o.bandera=String(r(v.SH.flag))===String(a); v.tick(3,1/30); o.modo=v.S.mode; v.SV.cd=0; v.svPress(); o.vuelve=Math.hypot(v.P.x-a[0],v.P.z-a[2])<2; v.shFlyStart(); v.inp.my=1; v.tick(60,1/30); v.inp.my=0; v.SV.cd=0; v.svPress(); o.desdeAire=v.S.mode; v.tick(5,1/30); v.SV.cd=0; v.svPress(); v.tick(20,1/30); o.alAire=[v.S.mode,v.PW.k]; v.shSet('',true); v.tick(2,1/30); o.sinTraje=!v.SH.flag; v.shSet('golfito',true); return o; })()
+js: (async()=>{ const v=__vg, o={log:[]}; v.svStart('propia'); await new Promise(r=>setTimeout(r,900)); v.tick(130,1/30); const M=v.SV.m; window.__M=M; o.N=M.N; o.med=M.med; o.L=M.items.map(i=>[i.x,i.y,i.z].map(Math.round)); return o; })()
+js: (()=>{ const v=__vg, M=__M, it=M.items[0]; v.shFlyStart(); const A=v.SH.A; A.x=it.x-9; A.z=it.z; A.y=it.y+2; A.yaw=0; v.tick(2,1/30); v.camS.yaw=0.25; v.camS.pitch=0.2; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); __q(); return null; })()
+shot: sh3b_hoyo
+js: (()=>{ const v=__vg, M=__M, o={log:[]}; let k=0; while(M.st==='run'&&k++<14){ const g=v.svGoal(M); if(!g) break; const A=v.SH.A; if(v.S.mode!=='pow'){ v.shFlyStart(); continue; } const a=Math.atan2(A.z-g.z,A.x-g.x); A.x=g.x+Math.cos(a)*30; A.z=g.z+Math.sin(a)*30; A.y=v.svGoal(M).y+4; A.vf=0; v.tick(1,1/30); v.PW.cd=0; v.shPress(); v.tick(70,1/30); o.log.push(M.n); } o.st=M.st; return o; })()
+js: __sheet()
+# Súper Ruedas
+js: (()=>{ __vg.shPlay('ruedas'); return new Promise(r=>setTimeout(()=>{ __put(__G.x-14*Math.cos(__G.yaw),__G.z-14*Math.sin(__G.yaw),__G.yaw); r({heroe:__vg.SH.h,t2:document.getElementById('bPow2T').textContent}); },1000)); })()
+js: __side(2.7,0.1)
+shot: sh3b_ruedas_pie
+js: (()=>{ const v=__vg, o={}; v.shFlyStart(); v.inp.my=1; v.tick(50,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6)]; return o; })()
+js: __side(2.2,0.12)
+shot: sh3b_ruedas_vuela
+js: (()=>{ const v=__vg, o={}, K=v.BK.pk, w=v.bkPkW(-16,-18); __put(w[0],w[1],K.a); v.shPress(); o.k=v.PW.k; v.camS.yaw=K.a; v.camS.lastLook=performance.now()+1e7; v.inp.my=1; let mx=0, flip=false, t=0; while(t<110){ v.tick(1,1/30); t++; const A=v.SH.A; if(!A) break; if(A.air&&A.flip){ flip=true; mx=Math.max(mx,v.P.y-K.base); if(A.fl>0.35&&!window.__f){ window.__f=1; break; } } } o.kmh=Math.round(v.SH.A.v*3.6); o.voltereta=flip; o.uv=v.bkPkUV(v.P.x,v.P.z).map(Math.round); o.giro=Math.round(v.SH.A.th*57); return o; })()
+js: __side(1.6,0.08)
+shot: sh3b_ruedas_salto
+js: (()=>{ const v=__vg, o={}; v.camS.yaw=v.BK.pk.a; let h=0, t=0; while(v.SH.A&&v.SH.A.air&&t<60){ v.tick(1,1/30); t++; h=Math.max(h,v.P.y-v.BK.pk.base); } o.alto=Math.round(h*10)/10; o.cae=v.SH.A&&!v.SH.A.air; o.recto=v.SH.A.th; v.inp.keys={ShiftLeft:true}; return o; })()
+js: (()=>{ const v=__vg, o={}; __put(__G.x-14*Math.cos(__G.yaw),__G.z-14*Math.sin(__G.yaw),__G.yaw+Math.PI); v.shPress(); v.inp.my=1; v.tick(25,1/30); o.kmh=Math.round(v.SH.A.v*3.6); o.estado=v.shStatus().join(' | '); return o; })()
+js: __side(2.4,0.1)
+shot: sh3b_ruedas_patines
+js: (()=>{ const v=__vg, o={}; __put(__G.x-14*Math.cos(__G.yaw),__G.z-14*Math.sin(__G.yaw),__G.yaw); for(const q of v.svField().items){ q.st=0; q.back=0; q.g.visible=true; } v.svPress(); o.k=v.PW.k; v.inp.my=1; v.tick(16,1/30); o.kmh=Math.round(v.SH.A.v*3.6); o.t2=document.getElementById('bPow2T').textContent; return o; })()
+js: __side(2.1,0.12)
+shot: sh3b_rueda
+js: (()=>{ const v=__vg, o={}; const c=v.svField().items.find(q=>q.kind==='caja'); v.camS.yaw=Math.atan2(c.z-v.P.z,c.x-v.P.x); for(let i=0;i<50&&v.SH.A;i++){ v.camS.yaw=Math.atan2(c.z-v.P.z,c.x-v.P.x); v.camS.lastLook=performance.now()+1e7; v.tick(1,1/30); } o.rotas=v.svField().items.filter(q=>q.st).length; v.inp.jumpQ=true; v.tick(6,1/30); o.bote=!v.P.onGround; v.tick(400,1/30); o.fin=v.S.mode; o.suelo=Math.round((v.P.y-v.groundAt(v.P.x,v.P.z,v.P.y))*10)/10; return o; })()
+# al agua, con patines y con la rueda
+js: (()=>{ const v=__vg, o={}; let s=null; for(let k=0;k<4000&&!s;k++){ const a=k*0.37, d=100+k*0.4, x=-300+Math.cos(a)*d, z=-60+Math.sin(a)*d, g=v.W.terrain(x,z); if(g<v.W.waterLevel(x,z)+0.5||v.bldAt(x,z,3)) continue; for(const yaw of [0,1.57,3.14,4.71]){ const X=x+Math.cos(yaw)*14, Z=z+Math.sin(yaw)*14; if(v.W.terrain(X,Z)<v.W.waterLevel(X,Z)-2){ s=[x,z,yaw]; break; } } } __put(...s); v.shPress(); v.inp.my=1; v.tick(80,1/30); o.patines=[v.S.mode,v.P.swim]; __put(...s); v.svPress(); v.inp.my=1; v.tick(90,1/30); o.rueda=[v.PW.k,v.SH.A&&v.SH.A.wet]; v.svPress(); v.tick(3,1/30); o.sale=[v.S.mode,v.P.swim]; return o; })()
+js: (async()=>{ const v=__vg, o={}; v.svStart('propia'); await new Promise(r=>setTimeout(r,900)); v.tick(60,1/30); __q(); const M=v.SV.m; window.__M=M; o.N=M.N; o.med=M.med; o.k=v.PW.k; return o; })()
+shot: sh3b_circuito
+js: (()=>{ const v=__vg, M=__M, o={log:[]}; v.tick(60,1/30); const ord=[0,1,2,3,4]; let t=0; v.camS.lastLook=performance.now()+1e7; while(M.st==='run'&&t<3000){ const it=ord.map(i=>M.items[i]).find(q=>!q.st); if(!it) break; if(v.S.mode!=='pow'){ v.PW.cd=0; v.shPress(); } v.camS.yaw=Math.atan2(it.z-v.P.z,it.x-v.P.x); v.camS.lastLook=performance.now()+1e7; v.inp.my=1; v.tick(1,1/30); t++; if(o.n!==M.n){ o.n=M.n; o.log.push(Math.round(M.t*10)/10); } } v.inp.my=0; o.st=M.st; return o; })()
+js: __sheet()
+# no chocan volando y textos
+js: (()=>{ const v=__vg, o={}; for(const h of ['perdiz','golfito','ruedas']){ v.shSet(h,true); const q=o[h]={n:0,dentro:0}; const L=v.W.BUILDINGS.filter(b=>b.solid&&b.x1-b.x0>8&&b.top-v.W.terrain((b.x0+b.x1)/2,(b.z0+b.z1)/2)>3); for(let i=0;i<5;i++){ const b=L[(i*53)%L.length], cx=(b.x0+b.x1)/2, cz=(b.z0+b.z1)/2, a=i*0.9, x=cx-Math.cos(a)*45, z=cz-Math.sin(a)*45; if(v.bldAt(x,z,2)||v.W.terrain(x,z)<v.W.waterLevel(x,z)+0.3) continue; __put(x,z,a); v.shFlyStart(); const A=v.SH.A; A.yaw=a; q.n++; v.inp.my=1; for(let k=0;k<150;k++){ v.tick(1,1/30); if(v.S.mode!=='pow') break; const B=v.bldAt(A.x,A.z,0); if(B&&A.y<B.top-0.5){ q.dentro++; break; } } v.inp.my=0; } } return o; })()
+js: (()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent, g=v.shGuideHTML(), l=v.shGlossHTML(); return {ayuda:['Rastreo','Silbato','Bola teledirigida','Bandera mágica','Ruedas turbo','Rueda gigante'].every(q=>t.includes(q)&&l.includes(q)),guia:['Pablo','Beltrán','Lorenzo'].every(q=>g.includes(q)),leyenda:/Súper Ruedas/.test(v.shLegend()),inicio:/doce héroes/.test(document.getElementById('mHero').textContent),pub:/undefined|NaN/.test(t+g+l+v.svTabHTML()+v.shLegend())}; })()
+
