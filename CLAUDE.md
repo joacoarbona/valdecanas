@@ -229,14 +229,14 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Premios**: 12 a 20 monedas por reto, trofeos `arquitecto` (los ocho) y `arquioro` (tres estrellas en todos).
 - **Límites**: cada uno ve en la isla solo sus obras, no las de la sala; en un plano, con secciones fijas y sin flexión en madera y acero (lo dice la hoja). Sin probar con niños ni en un móvil de verdad.
 - **Pruebas**: `steps/arquitecto.txt` (ms.py; `.src` con `mkst.py`) y `steps/arquitecto_movil.txt` (390x844 y 844x390).
-- **Publicado** (23-dic): repo y artefacto de Valdecañas de la tabla (versión 1798066056-ecbc, solo `index.html`). joaco.org: en el PR #84 de `joacoarbona/master` con BQ2, pendiente del sí de Joaquín.
+- **Publicado** (23-dic): repo y artefacto de Valdecañas de la tabla (versión 1798066056-ecbc, solo `index.html`). joaco.org: en el PR #84 de `joacoarbona/master` con BQ2, fusionado el 24-dic con el sí de Joaquín (Vercel `success`).
 
 ## Estado a 23 de diciembre de 2026 (BQ2: isla de construir)
 
 - **Hecho** (lo pidió Joaquín; solo Valdecañas): junto a la isla de bloques, unida por un puente de tablones con faroles, la **isla de construir** (`WP.bloques.q` = [−1212, −40], 96 × 96 m, `BQ_QR` = 48, `bqGenQ`): llana, vacía, tres capas de tierra para sótanos y playa alrededor. En ella los bloques no se acaban y se puede volar (`bqCre()` = casilla de creativo o estar en la isla, `bqInQ(x,z,margen)`); al salir manda otra vez la mochila.
 - **Reglas**: en creativo, picar ya no llena la mochila (antes se podían sacar minerales gratis). La isla de construir tiene su propia barra (`bqSwap`, `D.bq`). «Vaciar la isla de construir» (`bqReset(true)`) y «Empezar el mundo de cero» (`bqReset()`) no se tocan entre sí. Para saber si es creativo usa siempre `bqCre()`, no `BQ.d.cre`. Máximo de cambios guardados: 40.000 (60.000 con los de la sala). La invitación `bqon` lleva `pl` = 1 si es a la isla de construir.
 - **Pruebas**: `steps/bloques_construir.txt` (ms.py), `steps/bloques_construir_movil.txt` (390x844 y 844x390) y `steps/mp_bloques_construir.txt` (mp2.py).
-- **Publicado** (23-dic): repo y artefacto de Valdecañas de la tabla (versión 1798056981-c087, solo `index.html`). joaco.org: PR #84 de `joacoarbona/master` (rama `valdecanas-construir`), pendiente del sí de Joaquín.
+- **Publicado** (23-dic): repo y artefacto de Valdecañas de la tabla (versión 1798056981-c087, solo `index.html`). joaco.org: PR #84 de `joacoarbona/master` (rama `valdecanas-construir`), fusionado el 24-dic con el sí de Joaquín (Vercel `success`).
 
 ## Estado a 23 de diciembre de 2026 (HD1: Aqua, Sol, Astro, Yeti y «Diseña tu superhéroe»)
 
