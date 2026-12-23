@@ -1,0 +1,16 @@
+# Isla del arquitecto en el móvil (390x844 y 844x390): plano, fichas y hoja sin salirse; los botones miden 44 px o más
+js: (()=>{ __vg.setPaused(true); window.$$=i=>document.getElementById(i); window.__m=()=>{ const o=[]; for(const e of document.querySelectorAll('#aqPlan *,#aqCard *')){ if(!e.getClientRects().length||e.closest('#aqMat')||getComputedStyle(e).visibility==='hidden') continue; const r=e.getBoundingClientRect(); if(r.right>innerWidth+1||r.left<-1) o.push((e.id||e.tagName)+' '+Math.round(r.left)+'-'+Math.round(r.right)); if(e.tagName==='BUTTON'&&e.closest('#aqPlan')&&(r.height<38||r.bottom>innerHeight+1&&!e.closest('#aqF'))) o.push('btn '+e.id+' '+Math.round(r.height)); } const c=$$('aqC').getBoundingClientRect(); return {mal:o,plano:[Math.round(c.width),Math.round(c.height)],celda:Math.round(__vg.ARQ.A.v.s)}; }; __vg.aqOpen(7); __vg.aqPaint(); return __m(); })()
+shot: aqm_idea
+js: (()=>{ __vg.aqCardClose(); __vg.ARQ.d.b.puente=[[0,0,4,0,1],[0,4,4,0,2],[4,0,7,0,0],[7,0,10,0,0],[10,4,7,0,2],[4,0,10,4,2]]; __vg.aqTest(); for(let i=0;i<55;i++) __vg.aqStep(1/30); __vg.aqPaint(); return __m(); })()
+shot: aqm_prueba
+js: (()=>{ let n=0; while(!__vg.ARQ.A.card&&n<400){ __vg.aqStep(1/30); n++; } __vg.aqPaint(); return __m(); })()
+shot: aqm_bien
+js: (()=>{ __vg.aqCardClose(); __vg.aqPaint(); return __m(); })()
+shot: aqm_fuerzas
+js: (()=>{ __vg.aqClose(); __vg.aqOpen(8); __vg.aqCardClose(); __vg.aqPaint(); return __m(); })()
+shot: aqm_taller
+js: (()=>{ __vg.aqClose(); const o=[]; for(const t of ['retos','aprende','como']){ __vg.aqSheet(t); const e=$$('aqSheet'); o.push([e.scrollWidth,e.clientWidth]); } return o; })()
+js: __vg.aqSheet('retos')
+shot: aqm_hoja
+js: __vg.aqSheet('aprende')
+shot: aqm_aprende

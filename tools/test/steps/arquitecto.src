@@ -1,0 +1,90 @@
+# Isla del arquitecto (AQ1, solo Valdecañas): cálculo contra cuentas a mano, isla, hoja, los ocho retos con y sin solución, estrellas, taller, 3D, puente andando, no se pica, mapa, textos, teclado y mando
+js: __vg.setPaused(true)
+{{
+(()=>{ window.$$=i=>document.getElementById(i); window.__w=ms=>new Promise(r=>setTimeout(r,ms)); const v=__vg; window.__R=i=>v.AQ_R.find(r=>r.id===i);
+ window.__run=()=>{ let n=0; while(v.ARQ.A&&(v.ARQ.A.run||v.ARQ.A.fall)&&!v.ARQ.A.card&&n<1500){ v.aqStep(1/30); n++; } v.aqPaint(); return v.ARQ.A.card; };
+ window.__sol={triangulo:[[0,0,2,2,0]],tirante:[[0,3,4,1,2],[0,0,4,1,0]],tejado:[[0,0,4,2,0],[4,2,8,0,0],[0,0,8,0,2]],arco:[[0,0,1,1,3],[1,1,3,2,3],[3,2,5,2,3],[5,2,7,1,3],[7,1,8,0,3]],celosia:[[0,0,3,0,0],[6,0,4,0,0],[4,0,3,0,0],[2,1,0,0,0],[5,1,6,0,0],[5,1,4,0,0],[3,0,2,1,0],[2,1,3,1,0],[3,1,4,0,0],[3,0,3,1,0],[5,1,3,1,0]],portico:[[0,0,0,4,4],[6,0,6,4,4],[0,4,6,4,0]],torre:[[4,0,3,2,0],[1,0,1,3,1],[3,2,3,4,0],[1,3,2,6,1],[3,4,2,6,0],[1,3,3,2,0],[1,3,3,4,0],[3,0,3,2,0]],puente:[[0,0,4,0,1],[0,4,4,0,2],[4,0,7,0,0],[7,0,10,0,0],[10,4,7,0,2],[4,0,10,4,2]]};
+ let tri=0; for(const c of v.BQ.ch.values()) if(c.m) tri+=c.m.geometry.index.count/3; return {ok:v.ARQ.ok,sitios:v.ARQ.st.map(s=>[s.X,s.Z]),bloques:v.BQ.n,tri,boton:!$$('mArch').hidden}; })()
+}}
+# a mano: tejado de 8 t con cumbre a 3 m y muros a 4 m: cada viga P/(2·sen) = 6,67 t; tirante P/(2·tan) = 5,33 t; viga de piedra apoyada de 8 m
+{{
+(()=>{ const v=__vg,R=__R('tejado'),b=[[0,0,4,3,0],[4,3,8,0,0],[0,0,8,0,2]],S=v.aqSolve(R,b,[[4,3,0,-8*9.81]]); const R2={u:1,an:[[0,0,'f'],[4,1,'r']]}; const V=v.aqSolve({u:1,an:[[0,0,'f'],[4,0,'f']]},[[0,0,2,0,3],[2,0,4,0,3]],[[2,0,0,-100]]); return {viga:S.el.map(e=>+(e.N/9.81).toFixed(2)),empotrada:V.el.map(e=>+e.Mo.toFixed(1)),cuenta:+(100*4/8+0.625*9.81*16/12).toFixed(1)}; })()
+}}
+{{
+(()=>{ const v=__vg,o={}; for(const id in __sol){ const R=__R(id), b=R.pre.concat(__sol[id]), q=v.aqRun(R,b); o[id]=[q.ok,+q.use.toFixed(2),v.aqCost(R,b),R.st]; } return o; })()
+}}
+js: (()=>{ $$('mArch').click(); return $$('aqBody').innerText.slice(0,500); })()
+shot: aq_hoja
+js: (()=>{ __vg.aqSheet('aprende'); return $$('aqBody').innerText.length; })()
+shot: aq_aprende
+js: (()=>{ __vg.aqSheet('como'); return $$('aqBody').innerText.length; })()
+shot: aq_como
+# reto 1: la ficha, sin diagonal se cae, y con ella aguanta
+js: (()=>{ __vg.aqOpen(0); __vg.aqPaint(); return $$('aqCardB').innerText; })()
+shot: aq_1_idea
+js: (()=>{ $$('aqOk').click(); $$('aqGoB').click(); for(let i=0;i<14;i++) __vg.aqStep(1/30); __vg.aqPaint(); return $$('aqMsg').textContent; })()
+shot: aq_1_cae
+js: (()=>{ const c=__run(); return [c,$$('aqCardB').innerText.slice(0,160)]; })()
+shot: aq_1_mal
+{{
+(()=>{ const v=__vg; $$('aqOk').click(); const c=$$('aqC'), r=c.getBoundingClientRect(), t=(e,n)=>{ const p=v.aqPx(n[0],n[1]); c.dispatchEvent(new PointerEvent(e,{bubbles:true,pointerId:3,pointerType:'touch',clientX:r.left+p[0],clientY:r.top+p[1]})); }; for(const n of [[0,0],[2,2]]){ t('pointerdown',n); t('pointerup',n); } const uno=v.aqBars(__R('triangulo')).length; t('pointerdown',[2,0]); t('pointermove',[1,1]); t('pointermove',[0,2]); v.aqPaint(); return [uno,!!v.ARQ.A.dr]; })()
+}}
+shot: aq_1_arrastra
+{{
+(()=>{ const v=__vg, c=$$('aqC'), r=c.getBoundingClientRect(), p=v.aqPx(0,2); c.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:3,clientX:r.left+p[0],clientY:r.top+p[1]})); const n=v.aqBars(__R('triangulo')).length; $$('aqUnB').click(); const n2=v.aqBars(__R('triangulo')).length; $$('aqGoB').click(); for(let i=0;i<50;i++) v.aqStep(1/30); v.aqPaint(); return [n,n2,$$('aqCo').innerText]; })()
+}}
+shot: aq_1_prueba
+js: [__run(),$$('aqCardB').innerText]
+shot: aq_1_bien
+js: (()=>{ $$('aqOk').click(); const v=__vg,c=$$('aqC'),r=c.getBoundingClientRect(),p=v.aqPx(0.5,0.5); for(const e of ['pointerdown','pointerup']) c.dispatchEvent(new PointerEvent(e,{bubbles:true,pointerId:3,clientX:r.left+p[0],clientY:r.top+p[1]})); v.aqPaint(); return [$$('aqMsg').innerText,$$('aqDelB').hidden]; })()
+shot: aq_1_barra
+# lo que no se puede: barra larga, por la puerta, sin carretera
+{{
+(()=>{ const v=__vg,o={}; v.aqClose(); v.aqOpen(5); v.aqCardClose(); v.aqAddBar([0,0],[6,4]); o.larga=$$('aqMsg').textContent; v.aqAddBar([0,0],[3,4]); o.puerta=$$('aqMsg').textContent; v.aqClose(); v.aqOpen(4); v.aqCardClose(); v.aqAddBar([0,0],[2,0]); $$('aqGoB').click(); o.falta=$$('aqMsg').textContent; v.aqClose(); return o; })()
+}}
+# los otros siete: un intento malo en cada uno y la solución
+{{
+(()=>{ const v=__vg,o={}; const bad={tirante:[[0,2,4,1,2],[0,1,4,1,0]],tejado:[[0,0,4,1,0],[4,1,8,0,0],[0,0,8,0,2]],arco:[[0,0,3,0,3],[3,0,5,0,3],[5,0,8,0,3]],portico:[[0,0,0,4,0],[6,0,6,4,0],[0,4,6,4,0]],torre:[[1,0,1,3,1],[3,0,3,3,1],[1,3,2,6,1],[3,3,2,6,1],[1,3,3,3,1],[1,0,3,3,1]],puente:Array.from({length:10},(_,i)=>[i,0,i+1,0,0]).concat([1,2,3,4,5].map(i=>[0,4,i,0,2]),[5,6,7,8,9].map(i=>[10,4,i,0,2]))}; for(const id in bad){ const k=v.AQ_R.indexOf(__R(id)); v.ARQ.d.b[id]=bad[id]; v.aqOpen(k); v.aqCardClose(); v.aqTest(); o[id]=[__run(),$$('aqCardB').querySelector('h2').textContent]; v.aqClose(); } return o; })()
+}}
+{{
+(()=>{ const v=__vg,o={}; for(const id in __sol){ const R=__R(id), k=v.AQ_R.indexOf(R); v.ARQ.d.b[id]=R.pre.concat(__sol[id]).map(b=>[...b]); v.aqOpen(k); v.aqCardClose(); v.aqTest(); o[id]=[__run(),v.ARQ.d.ok[id]]; if(id!=='puente') v.aqClose(); } o.trofeos=[!!v.PRG.tro.arquitecto,!!v.PRG.tro.arquioro]; return o; })()
+}}
+shot: aq_8_bien
+js: (()=>{ __vg.aqCardClose(); __vg.aqPaint(); return $$('aqMsg').innerText; })()
+shot: aq_8_fuerzas
+js: (()=>{ __vg.aqTest(); for(let i=0;i<62;i++) __vg.aqStep(1/30); __vg.aqPaint(); return $$('aqGoB').textContent; })()
+shot: aq_8_camion
+js: (()=>{ const v=__vg; v.aqClose(); for(const [k,n] of [[3,'arco'],[6,'torre'],[2,'tejado'],[1,'tirante'],[5,'portico'],[4,'celosia']]){ window['__'+n]=k; } v.aqOpen(3); v.aqCardClose(); v.aqTest(); for(let i=0;i<60;i++) v.aqStep(1/30); v.aqPaint(); return 1; })()
+shot: aq_4
+js: (()=>{ const v=__vg; v.aqClose(); v.aqOpen(6); v.aqCardClose(); v.aqTest(); for(let i=0;i<60;i++) v.aqStep(1/30); v.aqPaint(); return 1; })()
+shot: aq_7
+js: (()=>{ const v=__vg; v.aqClose(); v.aqOpen(1); v.aqCardClose(); v.aqTest(); for(let i=0;i<60;i++) v.aqStep(1/30); v.aqPaint(); return 1; })()
+shot: aq_2
+js: (()=>{ const v=__vg; v.aqClose(); v.aqOpen(2); v.aqCardClose(); v.aqTest(); for(let i=0;i<60;i++) v.aqStep(1/30); v.aqPaint(); return 1; })()
+shot: aq_3
+js: (()=>{ const v=__vg; v.aqClose(); v.aqOpen(5); v.aqCardClose(); v.aqTest(); for(let i=0;i<60;i++) v.aqStep(1/30); v.aqPaint(); return 1; })()
+shot: aq_6
+# el mismo resultado en un móvil lento (3 fotogramas por segundo) y en uno rápido
+js: (()=>{ const v=__vg,o=[]; for(const dt of [1/120,0.05]) for(const k of [7,4]){ v.aqClose(); v.aqOpen(k); v.aqCardClose(); v.aqTest(); let n=0; while(v.ARQ.A.run&&n<3000){ v.aqStep(dt); n++; } o.push(Math.max(...v.ARQ.A.res.map(e=>e.use)).toFixed(6)); } return o; })()
+# taller libre: 40 t y piedra
+js: (()=>{ const v=__vg; v.aqClose(); v.aqOpen(8); v.aqCardClose(); const t=$$('aqTon'); t.value='40'; t.onchange(); v.ARQ.d.b.libre=__sol.puente.map(b=>[...b]); v.aqTest(); const r=__run(); const q=$$('aqCardB').querySelector('h2').textContent; v.aqCardClose(); v.aqClose(); return [r,q,v.ARQ.d.t]; })()
+# teclado y mando
+{{
+(()=>{ const v=__vg,o={}; v.ARQ.d.b.libre=[]; v.aqOpen(8); v.aqCardClose(); const K=c=>v.aqKey({code:c,key:c,preventDefault(){}}); K('ArrowUp'); const a=[...v.ARQ.A.cu]; K('Enter'); K('ArrowRight'); K('ArrowUp'); K('Enter'); o.tecla=[a,v.aqBars(__R('libre')).length]; K('KeyM'); o.mat=v.ARQ.A.m; K('KeyB'); o.sel=v.ARQ.A.sel; K('Delete'); o.quita=v.aqBars(__R('libre')).length; K('KeyZ'); o.deshace=v.aqBars(__R('libre')).length; const G=b=>({ly:0,lx:0,down:i=>i===b,held:i=>i===b,up:()=>false}); v.aqGamepad(G(14)); v.aqGamepad(G(99)); v.aqGamepad(G(0)); o.mandoA=!!v.ARQ.A.a; v.aqGamepad(G(1)); o.mandoB=[!!v.ARQ.A.a,$$('aqPlan').hidden]; v.aqGamepad(G(1)); v.aqGamepad(G(1)); o.cierra=$$('aqPlan').hidden; if(v.ARQ.A) v.aqClose(); return o; })()
+}}
+# la isla: llegar, cartel, cruzar los puentes, no se pica, mapa
+js: __vg.aqGo()
+js: __w(800)
+js: (()=>{ const v=__vg; v.setTOD('mediodia'); v.tick(40,1/30); return {y:+v.P.y.toFixed(2),swim:v.P.swim,m:v.S.mode}; })()
+shot: aq_isla
+js: (()=>{ const v=__vg,o=v.ARQ.o; v.P.x=o[0]-14; v.P.z=o[1]+38; v.P.y=22; v.P.vy=0; v.P.onGround=false; v.camS.yaw=-Math.PI/2+0.25; v.camS.pitch=0.5; v.S.snap=true; v.tick(1,1/30); return 1; })()
+shot: aq_vista
+{{
+(()=>{ const v=__vg,o={}; for(const k of [4,7]){ const s=v.ARQ.st[k], w=s.R.w*s.R.u; v.P.x=s.X-3; v.P.z=s.Z; v.P.y=v.groundAt(v.P.x,v.P.z,6); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.camS.yaw=0; v.camS.pitch=0.15; v.S.snap=true; v.inp.my=1; let n=0,mn=9,sw=false; while(v.P.x<s.X+w+2&&n<500){ v.tick(1,1/30); n++; mn=Math.min(mn,v.P.y); sw=sw||v.P.swim; } v.inp.my=0; o[s.R.id]=[n,+mn.toFixed(2),sw]; } const s=v.ARQ.st[3]; v.P.x=s.X+4; v.P.z=s.Z+9; v.P.y=v.groundAt(v.P.x,v.P.z,6); v.P.vx=v.P.vz=0; v.camS.yaw=-Math.PI/2; v.tick(5,1/30); v.computeAction(); o.accion=v.aqNear()&&v.aqNear().label; o.no=v.bqWhyNot(Math.floor(v.P.x),3,Math.floor(v.P.z)); const c=v.BQ.n; v.bqSet([[Math.floor(v.P.x),2,Math.floor(v.P.z),0]]); o.pica=v.BQ.n-c; return o; })()
+}}
+shot: aq_arco3d
+js: (()=>{ const v=__vg,s=v.ARQ.st[7]; v.P.x=s.X+10; v.P.z=s.Z+17; v.P.y=v.groundAt(v.P.x,v.P.z,9); v.P.vx=v.P.vz=0; v.camS.yaw=-Math.PI/2; v.camS.pitch=0.18; v.S.snap=true; v.tick(4,1/30); return 1; })()
+shot: aq_puente3d
+js: (()=>{ const v=__vg; const a=v.BQ.n; v.bqReset(); v.tick(30,1/30); v.aqStore(); const s=localStorage.getItem('vg_aq'); v.ARQ.d.b={}; v.ARQ.d.ok={}; v.aqLoad(); return [a,v.BQ.n,Object.keys(v.ARQ.d.b).length,Object.keys(v.ARQ.d.ok).length,s.length]; })()
+js: (()=>{ __vg.showMap&&__vg.showMap(); return __vg.aqLegend().length>50; })()
+shot: aq_mapa

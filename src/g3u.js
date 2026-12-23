@@ -65,6 +65,7 @@ function gpNavDir(g,padOnly){ const st=!padOnly; const d=g.held(GPB.UP)||(st&&g.
 function gpApply(g){
   const m=S.mode, L=['walk','drive','fall','glide','plane','wait','ride','jet','ski','bike','fly','pas','pow','sled','team','sx','deck'];
   // windows first (g3gp.js): the start screen, the menu, the sheets and the notices take the d-pad, ✕, ○, L1/R1 and Options
+  if(aqGamepad(g)) return;
   const ui=gpUI(g);
   if(ui==='heavy'){ if(GP.moving){ GP.moving=false; keyMove(); } return; }
   if(ui==='light'){ const g0=g, mk=[GPB.A,GPB.B,GPB.UP,GPB.DOWN,GPB.LEFT,GPB.RIGHT]; g=Object.assign({},g0,{down:i=>!mk.includes(i)&&g0.down(i),up:i=>!mk.includes(i)&&g0.up(i),held:i=>!mk.includes(i)&&g0.held(i)}); }
