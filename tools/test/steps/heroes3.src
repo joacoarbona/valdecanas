@@ -1,0 +1,131 @@
+# Aqua (ola, chorro, hogueras), Sol, Astro (lluvia, estrella guiada, Osa Mayor), Yeti (transformación, levantar, palmada, bloques) y «Diseña tu superhéroe»
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia');
+  window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; const c=document.getElementById('tsCard'); if(c&&!c.hidden) c.click(); };
+  window.__side=(a,p)=>{ v.camS.yaw=v.P.yaw+a; v.camS.pitch=p===undefined?0.15:p; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(2,1/60); v.S.snap=true; v.tick(1,1/60); __q(); };
+  window.__put=(x,z,yaw)=>{ if(v.S.mode==='pow') v.shPowEnd(); v.inp.mx=v.inp.my=0; v.inp.jh=false; v.inp.keys={}; v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=yaw||0; v.camS.yaw=yaw||0; v.camS.lastLook=0; v.PW.cd=0; v.SV.cd=0; v.tick(3,1/30); };
+  window.__wait=ms=>new Promise(r=>setTimeout(r,ms));
+  window.__put2=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.onGround=true; v.P.yaw=y||0; v.camS.yaw=y||0; v.S.snap=true; v.tick(2,1/30); }; return {num:v.SH_ORD.length}; })()
+}}
+js: (()=>{ document.getElementById('mHero').click(); const d=document.getElementById('shMore'); d.open=true; return {intro:document.getElementById('mHero').textContent.slice(0,60),grupos:[...d.querySelectorAll('.shgr')].map(e=>e.textContent),dentro:[...d.querySelectorAll('.sht > b')].map(e=>e.textContent),retratos:[...document.querySelectorAll('.shc')].filter(e=>e.querySelector('img')).length,p:document.querySelector('#shBody p').textContent}; })()
+shot: h3_hoja
+js: (()=>{ document.querySelectorAll('.shgr')[0].scrollIntoView(); return 1; })()
+shot: h3_hoja2
+js: (()=>{ document.querySelectorAll('.shgr')[1].scrollIntoView(); return 1; })()
+shot: h3_hoja3
+# Aqua
+{{
+(async()=>{ const v=__vg; document.querySelector('[data-shh=aqua]').click(); await __wait(1000); v.nvSet&&v.nvSet(false); v.tick(5,1/30); const G=v.svGround(); window.__G=G; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); return {heroe:v.SH.h,b1:document.getElementById('bPowT')&&document.getElementById('bPowT').textContent,b2:document.getElementById('bPow2T').textContent}; })()
+}}
+js: __side(2.6,0.1)
+shot: h3_aqua_pie
+{{
+(()=>{ const v=__vg, o={}; v.shFlyStart(); v.inp.my=1; v.tick(50,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6)]; o.mnt=v.SH.hmnt.aqua.visible; return o; })()
+}}
+js: __side(2.2,0.12)
+shot: h3_aqua_vuela
+{{
+(()=>{ const v=__vg, o={}; const G=__G; __put(G.x-18*Math.cos(G.yaw),G.z-18*Math.sin(G.yaw),G.yaw); v.shPress(); o.k=v.PW.k; v.inp.my=1; v.tick(18,1/30); o.v=Math.round(v.SH.A.v*3.6); return o; })()
+}}
+js: __side(2.3,0.12)
+shot: h3_aqua_ola
+{{
+(()=>{ const v=__vg, o={}; v.camS.yaw=v.P.yaw; v.inp.my=1; v.inp.jumpQ=true; v.tick(12,1/30); o.aire=v.SH.A&&v.SH.A.air; const n=v.svField().items.filter(q=>q.st).length; v.tick(60,1/30); o.rotas=v.svField().items.filter(q=>q.st).length; const A=v.WP.pier.A, B=v.WP.pier.B; v.shPowEnd(); v.tick(3,1/30); const l=Math.hypot(B[0]-A[0],B[1]-A[1]), x=B[0]+(B[0]-A[0])/l*30, z=B[1]+(B[1]-A[1])/l*30; v.P.x=x; v.P.z=z; v.P.y=v.W.waterLevel(x,z)-1.2; v.P.swim=true; v.setMode('walk'); v.PW.cd=0; v.tick(3,1/30); v.shPress(); v.inp.my=1; v.tick(40,1/30); o.agua=[v.PW.k,v.SH.A&&v.SH.A.wet,Math.round(v.SH.A.v*3.6)]; return o; })()
+}}
+js: __side(2.3,0.12)
+shot: h3_aqua_agua
+{{
+(()=>{ const v=__vg, o={}; let t=0; v.inp.my=0; while(v.S.mode==='pow'&&t<900){ v.tick(1,1/30); t++; } o.dura=Math.round(t/30); o.nada=v.P.swim; v.SV.cd=0; v.svPress(); v.tick(2,1/30); o.bola=v.SV.balls.map(b=>b.k); return o; })()
+}}
+{{
+(async()=>{ const v=__vg, o={}; v.svStart('propia'); await __wait(900); v.tick(130,1/30); const M=v.SV.m; o.D=M.D.n; o.N=M.N; o.med=M.med; o.st=M.st; o.pow=v.PW.k; __put(M.items[0].x-9,M.items[0].z,0); v.S.snap=true; window.__M=M; return o; })()
+}}
+js: __side(0.25,0.12)
+shot: h3_aqua_hoguera
+{{
+(async()=>{ const v=__vg, o={}, M=__M; let k=0; while(v.SV.m&&M.st==='run'&&k++<14){ const g=v.svGoal(M); if(!g) break; const a=Math.atan2(v.P.z-g.z,v.P.x-g.x); __put(g.x+Math.cos(a)*10,g.z+Math.sin(a)*10,a+Math.PI); v.SV.cd=0; v.svPress(); v.tick(30,1/30); } o.n=M.n; o.st=M.st; o.t=Math.round(M.t); await __wait(1900); document.getElementById('shSheet').hidden=true; o.res=v.SV.res&&[v.SV.res.h,v.SV.res.md]; return o; })()
+}}
+# Astro
+{{
+(async()=>{ const v=__vg, o={}; v.shSheet('heroes'); document.querySelector('[data-shh=astro]').click(); await __wait(300); v.tick(5,1/30); const G=__G; o.h=v.SH.h; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); return o; })()
+}}
+js: __side(2.6,0.1)
+shot: h3_astro_pie
+{{
+(()=>{ const v=__vg, o={}; v.tick(520,1/30); const G=__G; o.antes=v.svField().items.filter(q=>q.st).length; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); v.shPress(); v.tick(22,1/30); o.cayendo=v.HD.rain.length; return o; })()
+}}
+js: __side(0.1,0.12)
+shot: h3_astro_lluvia
+{{
+(()=>{ const v=__vg, o={}; v.tick(70,1/30); o.rotas=v.svField().items.filter(q=>q.st).length; o.cd=Math.round(v.PW.cd); v.svPress(); v.tick(6,1/30); o.bolas=v.SV.balls.map(b=>[b.k,!!b.tg]); v.shFlyStart(); v.inp.my=1; v.tick(50,1/30); return o; })()
+}}
+js: __side(2.2,0.12)
+shot: h3_astro_vuela
+{{
+(async()=>{ const v=__vg, o={}; v.svStart('propia'); await __wait(900); v.tick(130,1/30); const M=v.SV.m; window.__M=M; o.D=M.D.n; o.N=M.N; o.med=M.med; o.alt=M.items.map(i=>Math.round(i.y-v.P.y)); let k=0; while(v.SV.m&&M.st==='run'&&k++<20){ const g=v.svGoal(M); if(!g) break; if(v.PW.k!=='shfly') v.shFlyStart(); const A=v.SH.A, G=__G; A.x=g.x-Math.cos(G.yaw)*26; A.z=g.z-Math.sin(G.yaw)*26; A.y=g.y-4; A.vf=A.vy=0; A.yaw=G.yaw; v.camS.yaw=G.yaw; v.inp.my=0; v.tick(1,1/30); v.SV.cd=0; v.svPress(); v.tick(34,1/30); if(M.n===5) break; } o.n=M.n; o.lineas=M.osa.filter(q=>q.m.visible).length; const G=__G, A=v.SH.A, c=M.items[3]; A.x=c.x-Math.cos(G.yaw)*70; A.z=c.z-Math.sin(G.yaw)*70; A.y=c.y-16; A.yaw=G.yaw; v.tick(2,1/30); return o; })()
+}}
+js: __side(0,0.02)
+shot: h3_osa
+{{
+(async()=>{ const v=__vg, o={}, M=__M; let k=0; while(v.SV.m&&M.st==='run'&&k++<8){ const g=v.svGoal(M), A=v.SH.A, G=__G; A.x=g.x-Math.cos(G.yaw)*26; A.z=g.z-Math.sin(G.yaw)*26; A.y=g.y-4; A.vf=A.vy=0; v.camS.yaw=G.yaw; v.tick(1,1/30); v.SV.cd=0; v.svPress(); v.tick(34,1/30); } o.st=M.st; o.n=M.n; await __wait(1900); document.getElementById('shSheet').hidden=true; o.res=v.SV.res&&[v.SV.res.h,v.SV.res.md]; return o; })()
+}}
+# Yeti
+{{
+(async()=>{ const v=__vg, o={}; v.shSet('yeti'); v.tick(5,1/30); const G=__G; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); return {h:v.SH.h}; })()
+}}
+js: __side(2.6,0.1)
+shot: h3_yeti_nino
+{{
+(()=>{ const v=__vg, o={}; v.shPress(); v.tick(40,1/30); o.k=v.PW.k; o.m=Math.round(v.SH.A.s*1.86*v.SH_DEF.yeti.H*10)/10; return o; })()
+}}
+js: __side(2.6,0.1)
+shot: h3_yeti
+{{
+(()=>{ const v=__vg, o={}; v.svPress(); v.tick(5,1/30); return o; })()
+}}
+js: __side(2.7,0.1)
+shot: h3_yeti_palmada
+{{
+(()=>{ const v=__vg, o={}; v.tick(10,1/30); const b=v.buggies.find(b=>!b.remoteBy); v.PW.t=0; __put2(b.x-5,b.z,0); const q=v.shNearV(); o.cerca=q&&v.shVName(q); v.shLift(); v.tick(40,1/30); o.lleva=!!v.SH.held; return o; })()
+}}
+js: __side(1.9,0.1)
+shot: h3_yeti_lleva
+{{
+(()=>{ const v=__vg, o={}; v.camS.yaw=v.P.yaw; const x0=v.SH.held.o.x; v.shPress(); v.tick(100,1/30); o.tirado=!v.SH.held; const G=__G; __put2(G.x-6*Math.cos(G.yaw),G.z-6*Math.sin(G.yaw),G.yaw); for(const q of v.svField().items){ q.st=0; q.g.visible=true; } v.PW.t=0; v.tick(2,1/30); if(v.SH.A&&!v.shNearV()) v.skPunch(); v.tick(40,1/30); o.punetazo=v.svField().items.filter(q=>q.st).length; v.PW.t=99; v.tick(5,1/30); o.fin=v.S.mode; o.pelo=v.rig?v.rig.sh.fur[0].visible:null; return o; })()
+}}
+{{
+(async()=>{ const v=__vg, o={}; v.svStart('propia'); await __wait(900); v.tick(130,1/30); const M=v.SV.m; window.__M=M; o.D=M.D.n; o.N=M.N; o.med=M.med; o.k=v.PW.k; const g=M.items[0]; __put2(g.x-13,g.z,0); return o; })()
+}}
+js: __side(0.3,0.1)
+shot: h3_yeti_hielo
+{{
+(async()=>{ const v=__vg, o={}, M=__M; let k=0; while(v.SV.m&&M.st==='run'&&k++<14){ const g=v.svGoal(M); if(!g) break; __put2(g.x-9,g.z,0); v.SV.cd=0; v.svPress(); v.tick(16,1/30); } o.st=M.st; o.n=M.n; await __wait(1900); document.getElementById('shSheet').hidden=true; o.res=v.SV.res&&[v.SV.res.h,v.SV.res.md]; return o; })()
+}}
+# Diseña tu superhéroe
+{{
+(()=>{ const v=__vg, o={}; if(v.S.mode==='pow') v.shPowEnd(); v.shSheet('disena'); o.grupos=document.querySelectorAll('#shBody .hdr').length; o.ir=document.getElementById('hdGo').textContent; o.cod=v.HD.code; const n=document.getElementById('hdName'); n.value='Rayito <b>9'; n.oninput({target:n}); const ck=(k,i)=>document.querySelector('[data-hd='+k+'][data-v="'+i+'"]').click(); ck('hs',7); ck('hc',7); ck('c1',8); ck('c2',12); ck('c3',9); ck('cp',2); ck('em',1); ck('ac',1); ck('fl',v.SH_ALL.filter(k=>k!=='hockey').indexOf('giga')); ck('p1',v.SH_ALL.indexOf('turbo')); ck('p2',v.SH_ALL.indexOf('astro')); o.cod2=v.HD.code; o.ir2=document.getElementById('hdGo').textContent; o.p1=document.getElementById('hdP1').textContent.slice(0,40); o.mision=v.shMis('own'); document.getElementById('shSheet').scrollTop=0; return o; })()
+}}
+shot: h3_dis
+js: (()=>{ document.querySelector('[data-hd=fl]').scrollIntoView({block:'center'}); return 1; })()
+shot: h3_dis2
+{{
+(async()=>{ const v=__vg, o={}; document.getElementById('hdGo').click(); await __wait(400); v.tick(5,1/30); o.h=v.SH.h; o.pv=!!v.HD.pv; const G=__G; __put(G.x-14*Math.cos(G.yaw),G.z-14*Math.sin(G.yaw),G.yaw); o.b2=document.getElementById('bPow2T').textContent; return o; })()
+}}
+js: __side(2.6,0.1)
+shot: h3_dis_pie
+{{
+(()=>{ const v=__vg, o={}; v.shFlyStart(); v.inp.my=1; v.tick(50,1/30); o.vuela=[v.PW.k,Math.round(v.SH.A.vf*3.6),v.SH.cloud&&v.SH.cloud.visible]; return o; })()
+}}
+js: __side(2.2,0.12)
+shot: h3_dis_vuela
+{{
+(async()=>{ const v=__vg, o={}, bad=[]; const G=__G; v.inp.my=0;
+  const HD=v.HD, A=v.SH_ALL; for(let i=0;i<A.length;i++){ v.hdSet('p1',i); v.hdSet('p2',(i*7+3)%A.length); v.hdSet('fl',i%14); v.hdSet('hs',i%11); v.hdSet('ac',i%5); v.hdSet('cp',i%4); __put(G.x-22*Math.cos(G.yaw),G.z-22*Math.sin(G.yaw),G.yaw); const p1=A[i], p2=A[(i*7+3)%A.length]; try{ v.shPress(); v.inp.my=0.6; v.tick(14,1/30); const k=v.PW.k||''; v.SV.cd=0; v.svPress(); v.tick(16,1/30); const k2=v.S.mode==='pow'?v.PW.k:''; v.shStatus&&v.shStatus(); v.tick(20,1/30); if(v.S.mode==='pow') v.shPowEnd(); v.tick(3,1/30); v.PW.cd=0; if(v.S.mode!=='walk') v.setMode('walk'); v.shFlyStart(); v.tick(12,1/30); o[p1+'+'+p2]=[k,k2,v.shMis('own')]; }catch(e){ bad.push([p1,p2,String(e).slice(0,120)]); } if(v.S.mode==='pow') v.shAbort&&v.shAbort(); }
+  return {bad,o}; })()
+}}
+{{
+(async()=>{ const v=__vg, o={}; v.setMode('walk'); __put(__G.x-20,__G.z,0); v.shSheet('heroes'); o.tarjeta=[...document.querySelectorAll('.shc .sht > b')].map(e=>e.textContent).slice(0,7); o.img=!!document.querySelector('.shgrid .shc img'); return o; })()
+}}
+js: (()=>{ document.querySelector('.hdcta').scrollIntoView({block:'center'}); return 1; })()
+shot: h3_tarjeta
+js: (()=>{ __vg.shSheet('misiones'); const r={m:[...document.querySelectorAll('.svc > b')].map(e=>e.textContent),tag:document.querySelector('.tagh').textContent}; __vg.shSheet('ayuda'); r.gl=document.getElementById('shBody').textContent.includes('Palmada trueno'); r.g=(__vg.TABS&&__vg.TABS.guia?__vg.TABS.guia.h():'').includes('Diseña tu'); document.getElementById('shSheet').hidden=true; return r; })()

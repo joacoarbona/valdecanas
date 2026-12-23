@@ -1,4 +1,4 @@
-# Arcoíris (Casilda) y Stick (Connie): desplegable «Más superhéroes», delfín, canasta, tiro de hockey, six-seven, misiones propias, sala y textos
+# Sol (Casilda) y Stick (Connie): desplegable «Más superhéroes», delfín, canasta, tiro de hockey, six-seven, misiones propias, sala y textos
 {{
 (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia');
   window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; };
@@ -71,5 +71,5 @@ shot: casilda_canasta
 js: (()=>{ __vg.svQuit(true); return 1; })()
 # textos
 {{
-(()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; return {arcoiris:/Arcoíris/.test(t),stick:/Stick/.test(t),six:/six-seven/i.test(t),guia:/Casilda/.test(v.shGuideHTML()),glos:/Six-seven/.test(v.shGlossHTML()),leyenda:/Arcoíris/.test(v.shLegend()),inicio:/Arcoíris/.test(document.getElementById('mHero').textContent)}; })()
+(()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; return {arcoiris:/Sol/.test(t),stick:/Stick/.test(t),six:/six-seven/i.test(t),guia:/Casilda/.test(v.shGuideHTML()),glos:/Six-seven/.test(v.shGlossHTML()),leyenda:/Sol/.test(v.shLegend()),inicio:/Sol/.test(document.getElementById('mHero').textContent)}; })()
 }}

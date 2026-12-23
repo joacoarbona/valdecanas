@@ -1,0 +1,14 @@
+# Los héroes nuevos y el editor en el móvil: nada se sale
+{{
+(()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); window.__wait=ms=>new Promise(r=>setTimeout(r,ms));
+  window.__ov=()=>{ const o=[], B=document.getElementById('shSheet').getBoundingClientRect(); document.querySelectorAll('#shBody button,#shBody input,#shBody canvas,#shBody .hdr,#shBody .hdcta,#shBody .shc').forEach(e=>{ const r=e.getBoundingClientRect(); if(!r.width) return; if(r.left<B.left-1||r.right>B.right+1) o.push('X:'+(e.textContent||e.id).slice(0,20)); if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+1) o.push('clip:'+e.textContent.slice(0,20)); }); return {o,w:[innerWidth,innerHeight,Math.round(B.width)],scrollX:document.getElementById('shSheet').scrollWidth-document.getElementById('shSheet').clientWidth}; };
+  return 1; })()
+}}
+js: (()=>{ document.getElementById('mHero').click(); return __ov(); })()
+shot: h3m_hoja
+js: (()=>{ document.querySelector('[data-sht=disena]').click(); return __ov(); })()
+shot: h3m_dis
+js: (()=>{ const c=(k,i)=>document.querySelector('[data-hd='+k+'][data-v="'+i+'"]').click(); c('hs',8); c('ac',3); c('H',3); c('cp',3); c('p1',14); document.querySelector('[data-hd=p1]').scrollIntoView({block:'center'}); return __ov(); })()
+shot: h3m_dis2
+js: (async()=>{ document.getElementById('hdGo').click(); await __wait(1200); __vg.tick(10,1/30); __vg.shPress(); __vg.tick(45,1/30); document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; const c=document.getElementById('tsCard'); if(c&&!c.hidden) c.click(); return [__vg.SH.h,__vg.PW.k]; })()
+shot: h3m_yeti

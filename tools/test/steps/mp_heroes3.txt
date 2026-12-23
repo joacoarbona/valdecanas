@@ -1,0 +1,42 @@
+# Aqua, Astro, Yeti y los héroes diseñados con la sala
+A: (async()=>{ __vg.S.name='Ana'; await __vg.mpJoin('HEROES5'); return __vg.MP.code; })()
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('HEROES5'); return __vg.MP.code; })()
+wait: 2500
+A: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('aqua'); return 1; })()
+B: (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia'); v.shPlay('hielo'); return 1; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.nvSet&&v.nvSet(false); window.__at=(x,z,y)=>{ v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,v.W.terrain(x,z)+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=y; v.camS.lastLook=performance.now()+1e7; v.tick(3,1/30); }; window.__go=()=>{ if(v.S.mode==='pow') v.shPowEnd(); v.setMode('walk'); const G=v.svGround(), p=G.uv(-20,0); __at(p[0],p[1],G.yaw); v.PW.cd=0; v.SV.cd=0; }; __go(); v.shPress(); v.tick(14,1/30); return [v.SH.h,v.PW.k]; })()
+B: (()=>{ const v=__vg; v.nvSet&&v.nvSet(false); window.__pa=()=>[...v.MP.peers.values()][0]; window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; const c=document.getElementById('tsCard'); if(c&&!c.hidden) c.click(); }; window.__see=()=>{ const G=v.svGround(), p=G.uv(-20,9); v.P.x=p[0]; v.P.z=p[1]; v.P.y=v.groundAt(p[0],p[1],v.W.terrain(p[0],p[1])+1.5); v.P.vx=v.P.vy=v.P.vz=0; v.P.onGround=true; v.P.yaw=v.camS.yaw=G.yaw-1.2; v.camS.pitch=0.15; v.camS.lastLook=performance.now()+1e7; v.S.snap=true; v.tick(12,1/30); __q(); }; __see(); return v.SH.h; })()
+wait: 1200
+A: (()=>{ __vg.tick(3,1/30); return null; })()
+wait: 600
+B: (()=>{ __see(); const s=__pa().out, V=__pa().shV; return {sh:s.sh,pw:s.pw,ola:!!(V.ola&&V.ola.visible),hace:__vg.shDoing(__pa().cur)}; })()
+shot: B mp5_ola
+A: (()=>{ const v=__vg; __go(); v.shFlyStart(); v.tick(16,1/30); v.SV.cd=0; v.svPress(); return [v.PW.k,v.SV.balls.length]; })()
+wait: 1200
+B: (()=>{ __see(); const V=__pa().shV; return {monta:!!(V.mnt&&V.mnt.visible),de:V.mntH,bolas:__vg.SV.balls.map(b=>b.k),hace:__vg.shDoing(__pa().cur)}; })()
+shot: B mp5_vuela
+# Astro
+A: (()=>{ const v=__vg; if(v.S.mode==='pow') v.shAbort(); v.shSet('astro',true); __go(); v.shPress(); return v.HD.rain.length; })()
+wait: 700
+B: (()=>{ const n=__vg.HD.rain.length; __see(); return {lluvia:n}; })()
+shot: B mp5_lluvia
+# Yeti y palmada
+A: (()=>{ const v=__vg; v.tick(60,1/30); v.shSet('yeti',true); __go(); v.shPress(); v.tick(45,1/30); return [v.PW.k,v.SH.A.s]; })()
+wait: 1200
+B: (()=>{ __see(); __vg.tick(60,1/30); __see(); const p=__pa(); return {pw:p.out.pw,s:p.shV.A.s,pelo:p.rig.sh.fur[0].visible,hace:__vg.shDoing(p.cur),libre:!!__vg.P.onGround}; })()
+shot: B mp5_yeti
+A: (()=>{ const v=__vg; v.SV.cd=0; v.svPress(); v.tick(12,1/30); return v.HD.clapT; })()
+wait: 700
+B: (()=>{ const v=__vg; v.tick(2,1/30); return {salta:v.P.vy>0||!v.P.onGround,aviso:document.getElementById('toast').textContent}; })()
+# Los dos con un héroe diseñado
+A: (()=>{ const v=__vg; v.shAbort(); v.shSet('own',true); v.hdSet('n','Rayito'); v.hdSet('c1',8); v.hdSet('hs',8); v.hdSet('hc',7); v.hdSet('cp',2); v.hdSet('p1',v.SH_ALL.indexOf('giga')); v.hdSet('p2',v.SH_ALL.indexOf('aqua')); v.hdSet('fl',v.SH_ALL.filter(k=>k!=='hockey').indexOf('astro')); __go(); v.shFlyStart(); v.tick(10,1/30); return v.HD.code; })()
+B: (()=>{ const v=__vg; if(v.S.mode==='pow') v.shAbort(); const ok=v.shSet('own',true); v.hdSet('n','Lunar'); v.hdSet('c1',5); __see(); return [ok,v.SH.h,v.HD.code]; })()
+wait: 1500
+B: (()=>{ __see(); const p=__pa(); return {so:p.out.so,clave:__vg.shKeyS(p.out),n:__vg.SH_DEF[__vg.shKeyS(p.out)].n,mio:__vg.SH_DEF.own.n,rig:p.rig.sh.h,monta:p.shV.mntH,hace:__vg.shDoing(p.cur),sigo:__vg.SH.h}; })()
+shot: B mp5_diseno
+A: (()=>{ const v=__vg; __go(); v.shPress(); v.tick(140,1/30); return [v.PW.k,Math.round(v.SH.A.s*1.86*v.SH_DEF.own.H)]; })()
+wait: 1200
+B: (()=>{ __see(); const p=__pa(); return {pw:p.out.pw,hace:__vg.shDoing(p.cur),alto:Math.round(p.rig.root.scale.y*1.86)}; })()
+B: (()=>{ const v=__vg, r=[]; for(const bad of ['<img src=x>','01020721110000.<b>x','zzzzzzzzzzzzzz.Max','010207.x','01020721110000.'+'a'.repeat(40)]) r.push([v.shKeyS({sh:16,so:bad}).slice(0,24)]); const k=v.shKeyS({sh:16,so:'zzzzzzzzzzzzzz.Max'}); r.push(v.SH_DEF[k].n,!!v.SH_FLY[k]); return r; })()
+

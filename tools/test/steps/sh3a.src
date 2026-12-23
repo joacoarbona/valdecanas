@@ -1,4 +1,4 @@
-# SH3a: delfín de Arcoíris, Titán (súper fuerza, súper drive, lanzamiento de coches), Golazo (modo peques, regate, chut) y el desplegable con grupos
+# SH3a: delfín de Sol, Titán (súper fuerza, súper drive, lanzamiento de coches), Golazo (modo peques, regate, chut) y el desplegable con grupos
 {{
 (()=>{ const v=__vg; v.setPaused(true); v.setTOD('mediodia');
   window.__q=()=>{ document.getElementById('toast').classList.remove('show'); document.getElementById('tip').hidden=true; };
@@ -127,5 +127,5 @@ shot: sh3a_golazo_porteria
 js: new Promise(r=>setTimeout(()=>{ document.getElementById('shSheet').hidden=true; r({fin:!__vg.SV.m}); },2000))
 # textos
 {{
-(()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; return {delfin:/Delfín arcoíris/.test(t),unicornio:/nicornio/.test(t+v.shGuideHTML()+v.shGlossHTML()+v.svTabHTML()),titan:/Titán/.test(t),golazo:/Golazo/.test(t),peques:/Modo peques/.test(v.shGlossHTML()),guia:/Jaime/.test(v.shGuideHTML()),leyenda:/Titán/.test(v.shLegend()),inicio:/Golazo/.test(document.getElementById('mHero').textContent)}; })()
+(()=>{ const v=__vg; v.shSheet('ayuda'); const t=document.getElementById('shBody').textContent; return {delfin:/Delfín arcoíris/.test(t),unicornio:/nicornio/.test(t+v.shGuideHTML()+v.shGlossHTML()+v.svTabHTML()),titan:/Titán/.test(t),golazo:/Golazo/.test(t),peques:/Modo peques/.test(v.shGlossHTML()),guia:/Jaime/.test(v.shGuideHTML()),leyenda:/Titán/.test(v.shLegend()),inicio:/quince héroes/.test(document.getElementById('mHero').textContent)}; })()
 }}
