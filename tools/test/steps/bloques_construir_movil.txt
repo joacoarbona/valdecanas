@@ -1,0 +1,7 @@
+# Isla de construir en el móvil: la hoja no se sale y los botones se ven
+js: (()=>{ __vg.setPaused(true); __vg.bqGo(false,true); return 1; })()
+js: new Promise(r=>setTimeout(()=>r(1),700))
+js: (()=>{ const v=__vg; v.setTOD('mediodia'); v.tick(30,1/30); const a=document.getElementById('bqTop').getBoundingClientRect(), m=document.getElementById('mini').getBoundingClientRect(); return {top:[a.left,a.top,a.right,a.bottom].map(Math.round),mini:[m.left,m.top,m.right,m.bottom].map(Math.round),w:innerWidth}; })()
+shot: bqc_movil
+js: (()=>{ __vg.bqSheet('inicio'); const e=document.getElementById('bqSheet'); return [e.scrollWidth,e.clientWidth]; })()
+shot: bqc_movil_hoja

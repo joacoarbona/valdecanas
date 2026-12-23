@@ -1,0 +1,33 @@
+# Isla de construir (solo Valdecañas): llana y vacía junto a la de bloques, bloques sin límite solo en ella, puente, volar, vaciarla sin tocar lo demás, mapa y textos
+js: __vg.setPaused(true)
+js: (()=>{ window.__w=ms=>new Promise(r=>setTimeout(r,ms)); window.$$=i=>document.getElementById(i); const v=__vg; let tri=0; for(const c of v.BQ.ch.values()) if(c.m) tri+=c.m.geometry.index.count/3; return {ok:v.BQ.ok,q:v.BQ.q,bloques:v.BQ.n,tri,cre:v.bqCre()}; })()
+js: (()=>{ const v=__vg,W=v.W,[X,Z]=v.BQ.q; let min=1e9,plat=0; for(let x=X-52;x<=X+52;x+=4) for(let z=Z-52;z<=Z+52;z+=4){ min=Math.min(min,W.waterLevel(x,z)-W.terrain(x,z)); if((v.platsNear?v.platsNear(x,z):[]).length) plat++; } return {fondoMinimo:+min.toFixed(1),plataformas:plat,sitio:v.bqWhyNot(X,3,Z)}; })()
+js: (()=>{ $$('mBlocks').click(); return $$('bqBody').innerText.slice(0,900); })()
+shot: bqc_hoja
+js: $$('bqGoQ').click()
+js: __w(700)
+js: (()=>{ const v=__vg; v.setTOD('mediodia'); v.tick(30,1/30); return {x:v.P.x,y:+v.P.y.toFixed(2),cre:v.bqCre(),casilla:v.BQ.d.cre,barra:v.BQ.d.bar,meta:$$('bqGoal').textContent}; })()
+shot: bqc_llegada
+# poner y picar: no gasta ni llena la mochila
+js: (()=>{ const v=__vg,o={}; v.camS.pitch=0.7; v.bqPick(4); v.tick(3,1/30); const n0=v.BQ.n; for(let i=0;i<3;i++){ v.bqTap(innerWidth/2,innerHeight/2,0,'touch'); v.tick(10,1/30); } o.puestos=v.BQ.n-n0; o.mochila={...v.BQ.d.inv}; v.bqPick(0); v.tick(2,1/30); const n1=v.BQ.n; v.bqTap(innerWidth/2,innerHeight/2,0,'mouse'); v.tick(12,1/30); o.picados=v.BQ.n-n1; o.mochila2={...v.BQ.d.inv}; v.bqSheet('mochila'); o.tipos=$$('bqBody').querySelectorAll('[data-bqi]').length; v.bqSheet('fabricar'); o.fab=$$('bqBody').innerText.slice(60,200); $$('bqClose').click(); return o; })()
+# volar
+js: (()=>{ const v=__vg,y=v.P.y; v.inp.jh=true; v.tick(60,1/30); v.inp.jh=false; const a=v.P.y-y; v.tick(150,1/30); return [+a.toFixed(1),+(v.P.y-y).toFixed(1)]; })()
+# una casa y vista desde arriba con las dos islas
+js: (()=>{ const v=__vg,[X,Z]=v.BQ.q,L=[]; for(let i=0;i<14;i++) for(let k=0;k<12;k++) for(let j=0;j<8;j++){ const e=i===0||i===13||k===0||k===11; let t=j===7?16:e?(j%4===2&&(i+k)%3===0?13:j<4?12:22):j===3?6:0; if(k===11&&(i===6||i===7)&&j<3) t=0; if(t) L.push([X-20+i,3+j,Z-6+k,t]); } v.bqSet(L); v.tick(30,1/30); return v.BQ.ed.size; })()
+shot: bqc_casa
+js: (()=>{ const v=__vg; if(v.BQ.fp) v.bqView(); v.P.x=v.BQ.q[0]+47; v.P.z=v.BQ.q[1]+20; v.P.y=30; v.P.vy=0; v.P.onGround=false; v.camS.yaw=Math.PI+0.35; v.camS.pitch=0.55; v.S.snap=true; v.tick(1,1/30); return 1; })()
+shot: bqc_isla
+# el puente: andando hasta la isla de bloques; allí manda otra vez la mochila
+js: (()=>{ const v=__vg,[X,Z]=v.BQ.q; if(!v.BQ.fp) v.bqView(); v.P.x=X+40; v.P.z=Z+0.5; v.P.y=v.groundAt(v.P.x,v.P.z,20); v.P.vx=v.P.vy=v.P.vz=0; v.P.onGround=true; v.P.swim=false; v.camS.yaw=0; v.camS.pitch=0.15; v.S.snap=true; v.tick(5,1/30); let n=0,nada=false; v.inp.my=1; while(v.P.x<v.BQ.o[0]-28&&n<600){ v.tick(1,1/30); nada=nada||v.P.swim; n++; if(n===150) 0; } v.inp.my=0; v.tick(5,1/30); return {x:+(v.P.x-v.BQ.o[0]).toFixed(1),y:+v.P.y.toFixed(1),n,nada,cre:v.bqCre(),barra:[...v.BQ.d.bar],deAlli:v.BQ.d.bq,meta:$$('bqGoal').textContent}; })()
+js: (()=>{ const v=__vg; v.bqAdd(3,5); v.bqStore(); const q=JSON.parse(localStorage.getItem('vg_bq')); return [q.bar,q.bq,q.inv]; })()
+js: (()=>{ const v=__vg; v.camS.yaw=Math.PI; v.camS.pitch=0.12; v.tick(4,1/30); return 1; })()
+shot: bqc_puente
+# nadar hasta la orilla y subir
+js: (()=>{ const v=__vg,[X,Z]=v.BQ.q; v.P.x=X; v.P.z=Z+58; v.P.y=-1.2; v.P.vx=v.P.vy=v.P.vz=0; v.camS.yaw=-Math.PI/2; v.camS.pitch=0.1; v.tick(5,1/30); const a=v.P.swim; v.inp.my=1; let n=0; while(n<400&&(v.P.swim||v.P.y<3)){ v.tick(1,1/30); n++; } v.inp.my=0; v.tick(5,1/30); return [a,n,v.P.swim,+v.P.y.toFixed(2)]; })()
+# vaciar: solo la de construir; y empezar de cero no la toca
+js: (()=>{ const v=__vg,[X,Z]=v.BQ.q,o={}; v.bqSet([[v.BQ.o[0],40,v.BQ.o[1],16]]); const a=v.bqGet(X-20,3,Z-6); v.bqSheet('inicio'); $$('bqRst').click(); $$('bqRst').click(); o.cero=[a,v.bqGet(X-20,3,Z-6),v.bqGet(v.BQ.o[0],40,v.BQ.o[1])]; v.bqSet([[v.BQ.o[0],40,v.BQ.o[1],16]]); $$('bqRsQ').click(); o.pide=$$('bqRsQ').textContent; $$('bqRsQ').click(); o.vacia=[v.bqGet(X-20,3,Z-6),v.bqGet(X-20,2,Z-6),v.bqGet(v.BQ.o[0],40,v.BQ.o[1])]; $$('bqClose').click(); return o; })()
+js: (()=>{ __vg.setTOD('noche'); __vg.tick(40,1/30); const v=__vg; v.P.x=v.BQ.q[0]+30; v.P.z=v.BQ.q[1]; v.P.y=v.groundAt(v.P.x,v.P.z,20); v.camS.yaw=0.1; v.camS.pitch=0.05; v.tick(20,1/30); return 1; })()
+shot: bqc_noche
+js: (()=>{ $$('bqOff').click(); __vg.setTOD('mediodia'); __vg.tick(5,1/30); __vg.showMap&&__vg.showMap(); return __vg.bqLegend().includes('Isla de construir'); })()
+shot: bqc_mapa
+

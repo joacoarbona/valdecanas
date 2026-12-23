@@ -1,0 +1,12 @@
+# Isla de construir con la sala: A invita desde ella, B acepta y aparece allí con bloques sin límite; los dos ven lo que pone cada uno
+A: (async()=>{ const v=__vg; v.S.name='Ana'; await v.mpJoin('BLOQ02'); v.setPaused(true); v.bqGo(false,true); return 1; })()
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('BLOQ02'); return 1; })()
+wait: 3500
+A: (()=>{ const v=__vg; v.tick(10,1/30); v.bqSheet('inicio'); document.getElementById('bqInv').click(); document.getElementById('bqClose').click(); return [v.bqCre(),v.bqAct()]; })()
+wait: 1500
+B: (()=>{ const t=document.getElementById('mpPromptTxt').textContent; __vg.setPaused(true); document.getElementById('mpPromptYes').click(); return t; })()
+wait: 1500
+B: (()=>{ const v=__vg; v.tick(10,1/30); const [X,Z]=v.BQ.q; v.bqSet([[X,3,Z,20]]); return [v.bqCre(),v.P.x,document.getElementById('bqGoal').textContent]; })()
+wait: 1500
+A: (()=>{ const v=__vg,[X,Z]=v.BQ.q; v.tick(3,1/30); v.bqSheet('inicio'); return [v.bqGet(X,3,Z),document.getElementById('bqRsQ').disabled]; })()
+
