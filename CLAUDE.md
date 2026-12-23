@@ -227,6 +227,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - **Levantar**: no se levantan casas, personas ni caballos. Los árboles movidos vuelven a su sitio al recargar.
 - **Límites**: un solo mundo por dispositivo, que se junta con el de la sala (los amigos pueden romper lo tuyo); sin criaturas ni noche peligrosa; la bola de golf atraviesa los bloques. Sin probar con niños ni en un móvil de verdad.
 - **Pruebas**: `steps/bloques.txt` (ms.py), `steps/bloques_movil.txt` (390x844 y 844x390) y `steps/mp_bloques.txt` (mp2.py); los tres en `.src` con `mkst.py`.
+- **Publicado** (23-dic): repo y artefacto de Valdecañas de la tabla (versión 1798032204-b2e6, solo `index.html`). joaco.org: PR #83 de `joacoarbona/master` (rama `valdecanas-bloques`), pendiente del sí de Joaquín.
 
 ## Estado a 22 de diciembre de 2026 (M1: Noche de Magia)
 
