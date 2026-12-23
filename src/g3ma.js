@@ -177,15 +177,15 @@ function maLearnCard(sp){ const D=MA_SP[sp]; $('maTalkB').innerHTML='<div class=
 
 /* ---- la sala ---- */
 function maNetState(o){ if(!MA.on&&!MA.who) return; o.ma=[MA.who?MA_WHO.indexOf(MA.who)+1:0,(MA.on?1:0)|(MA.lt>0?2:0)|(MA.sh>0?4:0)|(MA.fr>0?8:0),MA.held?MA.held.q.i:0]; }
-function maOK(a){ return Array.isArray(a)&&a.length===3&&a.every(v=>Number.isInteger(v)&&v>=0&&v<5000)?[clamp(a[0],0,4),a[1]&15,a[2]]:null; }
+function maOK(a){ return Array.isArray(a)&&a.length===3&&a.every(v=>Number.isInteger(v)&&v>=0&&v<60000)?[clamp(a[0],0,4),a[1]&15,a[2]]:null; }
 function maPeerSkin(s){ const k=s&&s.ma&&!s.sh&&!s.hc?MA_WHO[s.ma[0]-1]:''; return k&&WP.magia?maSkin(k):null; }
 function maPeer(p,s,R,inWorld,showRig,dt){ if(!WP.magia) return; const a=s.ma||[0,0,0], f=a[1], V=p.maV||(p.maV={}), foot=inWorld&&showRig&&s.m==='walk'&&!s.sw&&s.iv==null; maStaffOn(R,!!(f&1)&&foot&&!s.sh);
   if(f&8&&foot){ if(!V.fm){ V.fm=maFrog(); scene.add(V.fm); } R.root.visible=false; V.fm.visible=true; V.fm.position.set(s.x,s.y,s.z); V.fm.rotation.y=-s.yaw; } else if(V.fm) V.fm.visible=false;
   if(!!(f&8)!==!!V.f8&&inWorld){ V.f8=!!(f&8); maPuff(s.x,s.y+0.8,s.z,'#8dff7a'); }
   if(f&4&&foot){ if(!V.bub){ V.bub=maBubble(); scene.add(V.bub); } maBubSet(V.bub,s.x,s.y,s.z); } else if(V.bub) V.bub.visible=false;
   if(R.maSt) R.maSt.userData.s.scale.setScalar(f&2?4:0.9);
-  const h=inWorld&&a[2]?shVOf(a[2]):null; if(V.h&&(!h||h.o!==V.h.o)) maPeerDrop(V); if(h&&(!h.o.remoteBy||h.o.remoteBy===p.id)&&h.o!==P.buggy&&h.o!==P.jet){ V.h=h; h.o.remoteBy=p.id+'m'; } if(V.h){ const x=s.x+Math.cos(s.yaw)*6.5, z=s.z+Math.sin(s.yaw)*6.5; maFloat(V.h.o,x,Math.max(W.terrain(x,z),W.waterLevel(x,z))+2.9,z,s.yaw,dt); } }
-function maPeerDrop(V){ const q=V.h; V.h=null; if(!q) return; q.o.remoteBy=null; q.o.g.visible=true; q.o.g.rotation.set(0,0,0); if(q.t==='j') jetPlace(q.o,T); else placeBuggyMesh(q.o); }
+  const h=inWorld&&a[2]?shVOf(a[2]):null; if(V.h&&(!h||h.o!==V.h.o)) maPeerDrop(V); if(h&&(!h.o.remoteBy||h.o.remoteBy===p.id)&&h.o!==P.buggy&&h.o!==P.jet){ V.h=h; h.o.remoteBy=p.id+'m'; lvTake(h); } if(V.h){ const x=s.x+Math.cos(s.yaw)*6.5, z=s.z+Math.sin(s.yaw)*6.5; maFloat(V.h.o,x,Math.max(W.terrain(x,z),W.waterLevel(x,z))+2.9,z,s.yaw,dt); } }
+function maPeerDrop(V){ const q=V.h; V.h=null; if(!q) return; if(lvIs(q)){ lvPut(q,q.o.x,q.o.z,q.o.yaw,true); return; } q.o.remoteBy=null; q.o.g.visible=true; q.o.g.rotation.set(0,0,0); if(q.t==='j') jetPlace(q.o,T); else placeBuggyMesh(q.o); }
 function maPeerGone(p){ const V=p.maV; if(!V) return; if(V.h) maPeerDrop(V); for(const k of ['fm','bub']) if(V[k]) scene.remove(V[k]); p.maV=null; }
 function maNetIn(p,o){ if(!WP.magia) return; if(o.t==='maon'&&!MA.on) mpPrompt('<b>'+esc(p.n)+'</b> ha encendido la <b>Noche de Magia</b>: el Colegio de la Niebla, auroras y hechizos que se dibujan. ¿Te unes?','Sí, a por la magia',()=>maGo(),18000);
   else if(!MA.on||OFFWORLD.includes(S.mode)) return; else if(o.t==='maca'&&svN3(o.p)&&Number.isFinite(o.y)&&MA_SP[o.k]) maFx(o.k,o.p[0],o.p[1],o.p[2],o.y,svN3(o.g)?o.g:null);

@@ -1,0 +1,18 @@
+# BQ1 en el móvil (390x844 y 844x390): nada se sale ni se pisa, tocar pica y pone, dedo apretado sigue picando
+js: (()=>{ __vg.setPaused(true); window.$$=i=>document.getElementById(i); window.__w=ms=>new Promise(r=>setTimeout(r,ms)); __vg.bqGo(); return 1; })()
+js: __w(700)
+{{
+(()=>{ const v=__vg; window.__bx=()=>{ const E=['bqTop','bqBar','bBqD','bBqP','bSprint','bJump','bAct','mini','btnMap','btnMenu','btnPhoto','stickHint','tip'].map(i=>[i,$$(i)]).filter(q=>q[1]&&q[1].offsetParent!==null||q[1]&&getComputedStyle(q[1]).position==='fixed'&&!q[1].hidden).map(q=>[q[0],q[1].getBoundingClientRect()]).filter(q=>q[1].width>0), o=[]; for(let i=0;i<E.length;i++){ const a=E[i][1]; if(a.left<-1||a.right>innerWidth+1||a.top<-1||a.bottom>innerHeight+1) o.push(E[i][0]+' se sale'); for(let j=i+1;j<E.length;j++){ const b=E[j][1]; if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2) o.push(E[i][0]+'×'+E[j][0]); } } return o; }; v.setTOD('mediodia'); v.tick(20,1/30); for(const t of [12,16,14]) v.bqAdd(t,120); v.tick(3,1/30); return __bx(); })()
+}}
+shot: bqm_1
+{{
+(async()=>{ const v=__vg,c=document.querySelector('canvas'),o={}; const f=(t,x,y)=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:5,pointerType:'touch',button:0,clientX:x,clientY:y})); const X=innerWidth*0.6,Y=innerHeight*0.5; v.camS.pitch=0.5; v.bqPick(0); v.tick(3,1/30); const d=v.BQ.d.dg; f('pointerdown',X,Y); f('pointerup',X,Y); for(let i=0;i<40;i++) v.tick(1,1/30); o.toque=v.BQ.d.dg-d; f('pointerdown',X,Y); await __w(300); for(let i=0;i<60;i++) v.tick(1,1/30); f('pointerup',X,Y); v.tick(2,1/30); o.apretado=v.BQ.d.dg-d; v.bqPick(1); const p=v.BQ.d.pl; f('pointerdown',X,Y); f('pointerup',X,Y); v.tick(3,1/30); o.pone=v.BQ.d.pl-p; return o; })()
+}}
+{{
+(()=>{ const r=[]; for(const t of ['inicio','mochila','fabricar','ayuda']){ __vg.bqSheet(t); const e=$$('bqSheet'); if(e.scrollWidth>e.clientWidth+1) r.push(t+' ancho '+e.scrollWidth+'/'+e.clientWidth); } __vg.bqSheet('inicio'); return r; })()
+}}
+shot: bqm_hoja
+js: __vg.bqSheet('fabricar')
+shot: bqm_fab
+js: __vg.bqSheet('mochila')
+shot: bqm_mochila

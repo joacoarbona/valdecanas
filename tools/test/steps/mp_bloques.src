@@ -1,0 +1,38 @@
+# BQ1 y LV1 con la sala: B entra después y recibe lo construido, invitación, los dos cambian bloques, gana el último, petardo; A levanta un árbol, B lo ve y queda plantado donde A lo deja; A tala otro
+{{
+A: (async()=>{ const v=__vg; v.S.name='Ana'; await v.mpJoin('BLOQ01'); const o=v.BQ.o; const L=[]; for(let i=0;i<20;i++) for(let j=0;j<20;j++) L.push([o[0]+i,40+j,o[1],16+(i+j)%8]); v.bqSet(L); return v.BQ.ed.size; })()
+}}
+wait: 1500
+{{
+B: (async()=>{ __vg.S.name='Berto'; await __vg.mpJoin('BLOQ01'); return __vg.BQ.ed.size; })()
+}}
+wait: 3500
+B: (()=>{ const v=__vg, o=v.BQ.o; return {recibidos:v.BQ.ed.size,uno:v.bqGet(o[0]+3,42,o[1])}; })()
+A: (()=>{ __vg.setPaused(true); __vg.mpSend({t:'bqon'}); __vg.bqGo(); return 1; })()
+wait: 1500
+{{
+B: (()=>{ const v=__vg, q=document.getElementById('mpPrompt'), t=document.getElementById('mpPromptTxt').textContent, vis=!q.hidden; v.setPaused(true); document.getElementById('mpPromptYes').click(); return {inv:vis&&t.slice(0,60)}; })()
+}}
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(10,1/30); v.P.x+=3; v.P.y=v.groundAt(v.P.x,v.P.z,30); v.tick(5,1/30); const o=v.BQ.o; v.bqSet([[o[0],50,o[1],14]]); return v.bqAct(); })()
+wait: 1200
+{{
+B: (()=>{ const v=__vg; v.tick(12,1/30); const o=v.BQ.o, p=[...v.MP.peers.values()][0]; const a=v.bqGet(o[0],50,o[1]); v.bqSet([[o[0],50,o[1],0]]); return {farolDeA:a,estado:p.out&&p.out.bq,yo:v.bqAct()}; })()
+}}
+wait: 1200
+A: (()=>{ const v=__vg,o=v.BQ.o; const a=v.bqGet(o[0],50,o[1]); v.bqSet([[o[0]+5,45,o[1],25]]); v.bqFuse(o[0]+5,45,o[1]); v.tick(70,1/30); return {quitadoPorB:a,n:v.BQ.n}; })()
+wait: 1500
+B: (()=>{ __vg.tick(3,1/30); return {n:__vg.BQ.n}; })()
+{{
+A: (()=>{ const v=__vg,c=v.W.HOT; v.bqTurn(false); v.tick(2,1/30); let b=1e9,q=0; v.TREEL.forEach((t,i)=>{ const d=Math.hypot(t.x-c[0],t.z-c[1]); if(d<b&&d>90&&t.R>1.8){ b=d; q=i; } }); window.__i=q; const t=v.TREEL[q]; v.shSet('papa'); v.P.x=t.x+2.4; v.P.z=t.z; v.P.y=v.groundAt(v.P.x,v.P.z,t.g+2); v.P.vx=v.P.vy=v.P.vz=0; v.P.yaw=v.camS.yaw=Math.PI; v.PW.cd=0; v.tick(3,1/30); v.pwPress(); v.tick(10,1/30); v.computeAction(); v.doAction(); v.tick(40,1/30); return [q,!!v.SH.held]; })()
+}}
+wait: 1500
+A: __vg.tick(3,1/30)
+wait: 1000
+{{
+B: (()=>{ const v=__vg,p=[...v.MP.peers.values()][0]; v.bqTurn(false); v.P.x=p.out.x+9; v.P.z=p.out.z; v.P.y=v.groundAt(v.P.x,v.P.z,p.out.y+2); v.P.vx=v.P.vy=v.P.vz=0; v.camS.yaw=Math.PI; v.camS.pitch=0.15; v.S.snap=true; v.tick(20,1/30); const h=p.shHold; return {levanta:h&&[h.i-10001,h.t],alto:h&&+(h.o.g.position.y-p.out.y).toFixed(1)}; })()
+}}
+shot: B mp_bq_arbol
+A: (()=>{ const v=__vg; const q=v.SH.held; v.camS.yaw=0; v.P.yaw=0; v.tick(2,1/30); v.computeAction(); v.doAction(); v.tick(50,1/30); const w=v.lvOf(10001+window.__i).o; const j=v.lvNear(v.P.x,v.P.z,60); let k=0; for(let i=0;i<v.TREEL.length;i++) if(i!==__i){ k=i; break; } window.__k=k; v.lvFell(10001+k,true); return [v.SH.held,+w.x.toFixed(1),+w.z.toFixed(1),k]; })()
+wait: 1500
+B: (()=>{ const v=__vg; v.tick(5,1/30); const m=[...v.LV.mv][0], w=v.lvOf(m).o; return {donde:[+w.x.toFixed(1),+w.z.toFixed(1)],libre:w.remoteBy,talados:[...v.LV.gone]}; })()

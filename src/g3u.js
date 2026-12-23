@@ -68,7 +68,7 @@ function gpApply(g){
   const ui=gpUI(g);
   if(ui==='heavy'){ if(GP.moving){ GP.moving=false; keyMove(); } return; }
   if(ui==='light'){ const g0=g, mk=[GPB.A,GPB.B,GPB.UP,GPB.DOWN,GPB.LEFT,GPB.RIGHT]; g=Object.assign({},g0,{down:i=>!mk.includes(i)&&g0.down(i),up:i=>!mk.includes(i)&&g0.up(i),held:i=>!mk.includes(i)&&g0.held(i)}); }
-  if(maGamepad(g)) return;
+  if(maGamepad(g)) return; g=bqGamepad(g);
   if(m==='menu'){ if(g.down(GPB.START)) openModal('guia'); return; }
   if(g.down(GPB.START)){ openModal('guia'); return; }
   // Create (PlayStation) or View (Xbox): get unstuck
@@ -78,7 +78,7 @@ function gpApply(g){
   else if(GP.moving){ GP.moving=false; keyMove(); }
   // right stick: the camera (orbit in the drone, view and photo modes)
   if(g.rx||g.ry){ if(m==='drone'||m==='view'||m==='photo'){ orbit.auto=false; orbit.th+=g.rx*g.dt*1.4; orbit.ph=clamp(orbit.ph-g.ry*g.dt*0.9,0.12,m==='photo'?1.72:1.48); }
-    else if(L.includes(m)){ camS.yaw+=g.rx*g.dt*2.6; const fp=camS.fp&&S.interior; camS.pitch=clamp(camS.pitch+g.ry*g.dt*1.6,fp?-1.05:-0.35,fp?1.15:1.25); camS.lastLook=performance.now(); } }
+    else if(L.includes(m)){ camS.yaw+=g.rx*g.dt*2.6; const fp=camS.fp&&S.interior, bf=bqFpOn(); camS.pitch=clamp(camS.pitch+g.ry*g.dt*1.6,bf?-1.45:fp?-1.05:-0.35,bf?1.5:fp?1.15:1.25); camS.lastLook=performance.now(); } }
   // left trigger: sprint while held
   const sh=g.held(GPB.LT); if(sh!==GP.sh){ GP.sh=sh; inp.keys.ShiftLeft=sh; }
   // golf: the stick and the d-pad aim, the bumpers change club, up and down on the d-pad the kind of shot, the right trigger swings

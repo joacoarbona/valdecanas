@@ -84,7 +84,7 @@ function updateJet(dt){ const J=P.jet; if(!J) return; const V=WCR[J.type||'jet']
   else { J.pitch+=((J.v>0?Math.min(J.type==='boat'?0.09:0.13,J.v*0.009):0)+(th>0.3&&sp<7?0.06:0)-J.pitch)*(1-Math.exp(-dt*3)); J.roll+=(-st*(J.type==='boat'?0.12:0.28)*Math.min(1,sp/8)-J.roll)*(1-Math.exp(-dt*4)); }
   jetPlace(J,T); P.x=J.x; P.z=J.z; P.y=J.y+0.42; P.yaw=J.yaw; if(performance.now()-camS.lastLook>900) camS.yaw=lerpAng(camS.yaw,J.yaw,1-Math.exp(-dt*2.4));
   if(!J.air&&!V.oar&&(!V.sail||sp>3.5)) jetSpray(J,dt); jetSound(V.sail||V.oar?0:sp,V.eng); }
-function platHitJet(x,z){ for(const p of platsNear(x,z)){ if(p.bot<3&&insidePlat(p,x,z,0.6)) return true; } return false; }
+function platHitJet(x,z){ if(BQ.n&&bqWallAt(x,z,W.waterLevel(x,z)-0.6,0.5)) return true; for(const p of platsNear(x,z)){ if(p.bot<3&&insidePlat(p,x,z,0.6)) return true; } return false; }
 // st: where the particles live (JET for us, one per friend on the water)
 function jetSpray(J,dt,st){ st=st||JET; if(!st.spray){ const N=90; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3)); st.sv=[]; for(let i=0;i<N;i++) st.sv.push([0,0,0,0]);
     st.spray=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.32,transparent:true,opacity:0.8,depthWrite:false})); st.spray.frustumCulled=false; scene.add(st.spray); st.k=0; }

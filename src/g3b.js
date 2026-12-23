@@ -155,6 +155,7 @@ function groundAt(x,z,y){
   let g=terrainAt(x,z);
   for(const b of bldsNear(x,z)){ const wy=b.walkY; if(wy===undefined||wy<=g||wy>y+0.7) continue; if(inBld(b,x,z)) g=wy; }
   for(const p of platsNear(x,z)){ if(p.top>g&&p.top<=y+0.7&&insidePlat(p,x,z,0.05)) g=p.top; }
+  if(BQ.n) g=bqGround(x,z,y,g);
   return g; }
 function collide(x,z,y,r,swim){
   let stepTop=-1e9;
@@ -179,6 +180,7 @@ function collide(x,z,y,r,swim){
   }
   const trees=treeGrid.get(Math.floor(x/20)+','+Math.floor(z/20));
   if(trees) for(const t of trees){ const dx=x-t.x, dz=z-t.z, d=Math.hypot(dx,dz), m=r+t.tr; if(d<m&&d>1e-4&&y<t.cy){ x=t.x+dx/d*m; z=t.z+dz/d*m; } }
+  if(BQ.n&&!S.interior){ const q=bqCollide(x,z,y,r,swim,stepTop); x=q[0]; z=q[1]; stepTop=q[2]; }   // BQ1: the block world
   if(HR.seg){ const q=hrPush(x,z,y,r); if(q){ x=q[0]; z=q[1]; } }   // S3: dry stone walls, hedges and fences
   return [x,z,stepTop];
 }
@@ -477,7 +479,7 @@ function updateDrive(dt){
   const gh=W.terrain(nx,nz), wl=W.waterLevel(nx,nz);
   const wet=gh<wl+0.15 && groundAt(nx,nz,b.y+1)<wl+0.15; let blocked=wet; const tm=(KART.on&&KART.offT<7)?0:0.9;
   if(!blocked){ const bb=bldAt(nx,nz,0.9); if(bb&&bb.top>b.y+0.5&&bb.base<b.y+1.6) blocked=true; }
-  if(!blocked&&HR.seg&&hrWallAt(nx,nz,b.y+0.3,0.9)>=0) blocked=true;
+  if(!blocked&&HR.seg&&hrWallAt(nx,nz,b.y+0.3,0.9)>=0) blocked=true; if(!blocked&&BQ.n&&bqWallAt(nx,nz,b.y+0.1,0.8)) blocked=true;
   if(!blocked&&tm){ const trees=treeGrid.get(Math.floor(nx/20)+','+Math.floor(nz/20)); if(trees) for(const t of trees){ if(Math.hypot(nx-t.x,nz-t.z)<t.tr+0.9 && b.y<t.cy){ blocked=true; break; } } }
   // already caught in a wall or a tree (a corner, a landing): any move that gets you further out is allowed (T1)
   if(blocked&&!wet&&dsOut([[b.x,b.z,0.9,tm]],[[nx,nz,0.9,tm]],b.y)) blocked=false;
@@ -504,6 +506,7 @@ function updateWalk(dt){
   if(inp.jumpQ){ inp.jumpQ=false; if(P.onGround||P.swim){ P.vy=P.swim?5.5:7.6; P.onGround=false; P.swim=false; blip('jump'); } }
   if(!P.swim) P.vy-=22*dt;
   let nx=P.x+P.vx*dt, nz=P.z+P.vz*dt, ny=P.y+P.vy*dt;
+  if(BQ.n&&P.vy>0) ny=bqCeil(P.x,P.z,ny,P.y);
   const res=collide(nx,nz,ny,0.36,P.swim); nx=res[0]; nz=res[1];
   if(res[2]>-1e8 && (P.onGround||P.swim) && res[2]>ny){ ny=res[2]; P.vy=0; P.swim=false; P.onGround=true; }
   const tH=terrainAt(nx,nz); const g=groundAt(nx,nz,ny); const wlev=W.waterLevel(nx,nz); P.wl=wlev;
@@ -580,6 +583,7 @@ function updateCamera(dt){
   else if(S.mode==='fall'){ thirdPerson(9,Math.max(0.45,camS.pitch),0.8,0); k=8; }
   else if(S.mode==='glide'){ thirdPerson(8,camS.pitch,1.6,0); k=7; }
   else if(S.mode==='walk'){ if(S.interior&&camS.fp){ const cp=Math.cos(camS.pitch), sp=Math.sin(camS.pitch), ey=P.y+1.6; camT.pos.set(P.x,ey,P.z); camT.look.set(P.x+Math.cos(camS.yaw)*cp*4,ey-sp*4,P.z+Math.sin(camS.yaw)*cp*4); k=30; }
+    else if(bqFpOn()){ const cp=Math.cos(camS.pitch), sp=Math.sin(camS.pitch), ey=P.y+(P.swim?1.75:1.62); camT.pos.set(P.x,ey,P.z); camT.look.set(P.x+Math.cos(camS.yaw)*cp*4,ey-sp*4,P.z+Math.sin(camS.yaw)*cp*4); k=1e4; }
     else if(S.interior){ thirdPerson(3.0,clamp(camS.pitch,0.02,0.55),1.45,0.25); k=12; } else { thirdPerson(camS.dist,camS.pitch,P.swim?1.75:1.55,0.45); k=14; } }
   else if(S.mode==='racket'){ racketCam(); k=5; }
   else if(S.mode==='replay'){ k=3.2; }
@@ -607,6 +611,7 @@ function updateCamera(dt){
   const a=S.snap?1:1-Math.exp(-dt*k); S.snap=false; camera.position.lerp(camT.pos,a); camLook.lerp(camT.look,a); if(S.mode==='walk'&&S.interior&&camS.fp) camera.position.copy(camT.pos);
   const g=terrainAt(camera.position.x,camera.position.z); if(camera.position.y<g+0.5) camera.position.y=g+0.5;
   const cwl=W.waterLevel(camera.position.x,camera.position.z); if(camera.position.y<cwl+0.4 && g<cwl) camera.position.y=cwl+0.4;
+  if(BQ.n&&!S.interior&&!bqFpOn()&&['walk','pow','glide','drive','ride','bike','fall'].includes(S.mode)) bqCam();
   camera.lookAt(camLook);
 }
 
@@ -726,8 +731,8 @@ function computeAction(){
     if(!k && !P.swim){ const sb=scNear(); if(sb){ k='enterHouse'; ref=sb; label=scSpec(sb).ent; } }
     if(!k && !P.swim&&HR.ok){ const q=hrNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k && !P.swim){ const vb=villaNear(P.x,P.z); if(vb){ k='enterHouse'; ref=vb; label=csIs(vb)?'Entrar en casa':'Entrar'; } }
-    if(!k && !svOn() && g.hole>=0 && g.ballVisible){ k='goBall'; label=goLabel(k,'Ir a la bola'); }
-    if(!k && !svOn() && g.hole<0 && g.next>=0){ k='goTee'; ref=g.next; label=goLabel(k,'Ir al tee '+W.HOLES[g.next].n); }
+    if(!k && !svOn() && !bqAct() && g.hole>=0 && g.ballVisible){ k='goBall'; label=goLabel(k,'Ir a la bola'); }
+    if(!k && !svOn() && !bqAct() && g.hole<0 && g.next>=0){ k='goTee'; ref=g.next; label=goLabel(k,'Ir al tee '+W.HOLES[g.next].n); }
   }
   actKind=k; actRef=ref; const b=$('bAct'); b.hidden=!k; if(k && b.textContent!==label) b.textContent=label;
   const arm=!!k&&GOB.k===k&&GOB.arm>performance.now(); if(b.classList.contains('confirm')!==arm) b.classList.toggle('confirm',arm);

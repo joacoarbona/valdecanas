@@ -202,7 +202,7 @@ function pwVueloStep(dt){ const can=PW.from==='cannon'; PW.t+=dt;
   P.y=ny; P.onGround=false; }
 
 /* ================= 2 · bruja: vuela en su escoba (y 3 · el murciélago de Drácula, con la misma física) ================= */
-function pwWall(x,z,y,r){ for(const b of bldsNear(x,z)){ const bt=b.walkY!==undefined?b.walkY:b.top; if(!b.solid||bt===undefined||bt<=y+0.3||b.base>y+2.2) continue; if(x<b.x0-r||x>b.x1+r||z<b.z0-r||z>b.z1+r) continue; if(inBld(b,x,z)||nearestEdge(b,x,z)[0]<r) return true; }
+function pwWall(x,z,y,r){ if(BQ.n&&bqWallAt(x,z,y,r)) return true; for(const b of bldsNear(x,z)){ const bt=b.walkY!==undefined?b.walkY:b.top; if(!b.solid||bt===undefined||bt<=y+0.3||b.base>y+2.2) continue; if(x<b.x0-r||x>b.x1+r||z<b.z0-r||z>b.z1+r) continue; if(inBld(b,x,z)||nearestEdge(b,x,z)[0]<r) return true; }
   const tr=treeGrid.get(Math.floor(x/20)+','+Math.floor(z/20)); if(tr) for(const t of tr) if(y<t.cy-t.ry*0.4&&Math.hypot(x-t.x,z-t.z)<t.tr+r) return true; return false; }
 function pwFlat(A,g){ for(const [a,b] of [[0.8,0],[-0.8,0],[0,0.7],[0,-0.7]]){ const h=flGround(A.x+a,A.z+b,A.y+0.5); if(FL.gk||Math.abs(h-g)>0.6) return false; } flGround(A.x,A.z,A.y+0.5); return !FL.gk; }
 // like flPhys (g3fl.js): stick forward = speed, to the sides = turn, up and down; hands off = it hovers. With T.alt it is a bat: it never lands and stays low.

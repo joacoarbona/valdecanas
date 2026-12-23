@@ -688,7 +688,8 @@ function buildMarina(){
 
 /* ================= trees detected in the photo ================= */
 const treeGrid=new Map(); const treeChunks=[];
-function addTreeGrid(x,z,cy,r,ry,tr){ const k=Math.floor(x/20)+','+Math.floor(z/20); let a=treeGrid.get(k); if(!a){ a=[]; treeGrid.set(k,a); } a.push({x,z,cy,r,ry,tr}); }
+function addTreeGrid(x,z,cy,r,ry,tr){ const k=Math.floor(x/20)+','+Math.floor(z/20); let a=treeGrid.get(k); if(!a){ a=[]; treeGrid.set(k,a); } const e={x,z,cy,r,ry,tr}; a.push(e); return e; }
+var TREEL=[], TREEM=null;   // every tree, in order, for the powers that pull them out (g3lv.js)
 function lumpy(geo,amp,seed){ const p=geo.attributes.position; const R=rng(seed); const cache=new Map();
   for(let i=0;i<p.count;i++){ const key=p.getX(i).toFixed(3)+','+p.getY(i).toFixed(3)+','+p.getZ(i).toFixed(3); let s=cache.get(key); if(s===undefined){ s=1+(R()*2-1)*amp; cache.set(key,s); } p.setXYZ(i,p.getX(i)*s,p.getY(i)*s,p.getZ(i)*s); }
   geo.computeVertexNormals(); const nr=geo.attributes.normal; const v=new V3();
@@ -752,14 +753,13 @@ function buildTrees(){
     const cy=g+th+Ry*(type==='pine'?0.55:type==='oak'?0.78:0.92);
     if(inPlayLine(x,z,R,Ry,cy)){ PLAYC.cut++; continue; }
     const ck=Math.floor((x-OX)/CH)+','+Math.floor((z-OZ)/CH); let C=chunks.get(ck); if(!C){ C={cx:OX+(Math.floor((x-OX)/CH)+0.5)*CH,cz:OZ+(Math.floor((z-OZ)/CH)+0.5)*CH,types:{}}; chunks.set(ck,C); }
-    (C.types[type]||(C.types[type]=[])).push({x,z,g,R,Ry,th,tr,cy,ci:(r2*TYPES[type].cols.length)|0,k:0.88+r*0.24});
-    addTreeGrid(x,z,cy,R,Ry,tr+0.15);
+    const tt={x,z,g,R,Ry,th,tr,cy,ci:(r2*TYPES[type].cols.length)|0,k:0.88+r*0.24,type}; (C.types[type]||(C.types[type]=[])).push(tt); tt.e=addTreeGrid(x,z,cy,R,Ry,tr+0.15); if(WP.lift) TREEL.push(tt);
   }
-  const dm=new THREE.Object3D(), col=new THREE.Color();
+  TREEM={T:TYPES,trunk:trunkHi}; const dm=new THREE.Object3D(), col=new THREE.Color();
   for(const C of chunks.values()){ for(const type in C.types){ const arr=C.types[type], T=TYPES[type];
     const can=new THREE.InstancedMesh(T.hi,canMat,arr.length), trk=new THREE.InstancedMesh(trunkHi,trunkMat,arr.length);
     can.position.set(C.cx,0,C.cz); trk.position.set(C.cx,0,C.cz);
-    arr.forEach((t,i)=>{ dm.position.set(t.x-C.cx,t.cy,t.z-C.cz); dm.scale.set(t.R,t.Ry,t.R); dm.rotation.set(0,(t.x*13.1+t.z*7.7)%6.28,0); dm.updateMatrix(); can.setMatrixAt(i,dm.matrix);
+    arr.forEach((t,i)=>{ t.can=can; t.trk=trk; t.i=i; dm.position.set(t.x-C.cx,t.cy,t.z-C.cz); dm.scale.set(t.R,t.Ry,t.R); dm.rotation.set(0,(t.x*13.1+t.z*7.7)%6.28,0); dm.updateMatrix(); can.setMatrixAt(i,dm.matrix);
       col.copy(Cc(T.cols[t.ci])).multiplyScalar(t.k); can.setColorAt(i,col);
       dm.position.set(t.x-C.cx,t.g-0.2,t.z-C.cz); dm.scale.set(t.tr,t.cy-t.g,t.tr); dm.rotation.set(0,0,0); dm.updateMatrix(); trk.setMatrixAt(i,dm.matrix); });
     can.instanceColor.needsUpdate=true; can.receiveShadow=HIGH; trk.receiveShadow=false; scene.add(can); scene.add(trk);

@@ -84,7 +84,7 @@ function mpState(){
   if(glider&&glider.visible) o.gl=1;
   if(document.hidden) o.aw=1;
   if(MP.voice.mic) o.mic=1;
-  bkNetState(o); maNetState(o); flNetState(o); hlNetState(o); pwNetState(o); mgNetState(o); dgNetState(o); tsNetState(o); snNetState(o); tgNetState(o); tdNetState(o); epNetState(o); sxNetState(o); znNetState(o);
+  bkNetState(o); maNetState(o); if(bqAct()) o.bq=1; flNetState(o); hlNetState(o); pwNetState(o); mgNetState(o); dgNetState(o); tsNetState(o); snNetState(o); tgNetState(o); tdNetState(o); epNetState(o); sxNetState(o); znNetState(o);
   return o;
 }
 async function mpSendVia(conns,o,to){ if(!MP.key) return; const ep=MP.epoch, key=MP.key; o.i=MP.id; o.q=++MP.seq; o.ts=Date.now(); o.v=MPV; const pl=await mpSeal(key,o); if(ep!==MP.epoch) return; const t=to?MP.topic+'/u/'+to:MP.topic+'/r'; for(const c of conns) c.pub(t,pl); }
@@ -164,7 +164,7 @@ async function mpHandle(o){
     case 'cr': mpApplyCraft(o.c); break;
     case 'reset': { const ck=(o.c|0)<W.COURSES.length?(o.c|0):S.course; const C=W.COURSES[ck]; if(RM.on&&!RM.final&&ck===RM.course){ mpFeed('<b>'+esc(p.n)+'</b> ha empezado una tarjeta nueva; la tuya sigue, porque estás en la partida con la sala','sys',true); break; } mpPrompt(esc(p.n)+' propone empezar una tarjeta nueva para toda la sala'+(W.MULTI?' en '+C.name:'')+'. Se borra la tuya.','Vale, tarjeta nueva',()=>{ if(ck!==S.course) setCourse(ck); clearCard(); mpFeed('Tarjeta nueva: ve al tee '+W.HOLES[C.holes[0]].n,'sys'); },15000); } break;
     case 'sig': if(o.to===undefined||o.to===MP.id) await vcSignal(p,o); break;
-    default: if(o.t.slice(0,2)==='rm') rmNetIn(p,o); else if(o.t.slice(0,2)==='ma') maNetIn(p,o); else if(o.t.slice(0,2)==='rk'&&typeof rkNetIn==='function') rkNetIn(p,o); else if(o.t.slice(0,2)==='kt') kartNetIn(p,o); else if(o.t.slice(0,2)==='tg') tgNetIn(p,o); else if(o.t.slice(0,2)==='sh') shNetIn(p,o); else if(o.t.slice(0,2)==='tq') tqNetIn(p,o); else if(o.t.slice(0,2)==='sx') sxNetIn(p,o); else if(o.t.slice(0,2)==='ep') epNetIn(p,o); else if(o.t.slice(0,2)==='lk') lkNetIn(p,o); else if(o.t.slice(0,2)==='bk') bkNetIn(p,o); else if(o.t.slice(0,2)==='fl') flNetIn(p,o); else if(o.t.slice(0,2)==='hl') hlNetIn(p,o); else if(o.t.slice(0,2)==='mg') mgNetIn(p,o); else if(o.t.slice(0,2)==='ox') oxNetIn(p,o); else if(o.t.slice(0,2)==='nv') nvNetIn(p,o); else if(o.t.slice(0,2)==='sn') snNetIn(p,o);
+    default: if(o.t.slice(0,2)==='rm') rmNetIn(p,o); else if(o.t.slice(0,2)==='ma') maNetIn(p,o); else if(o.t.slice(0,2)==='lv') lvNetIn(p,o); else if(o.t.slice(0,2)==='bq') bqNetIn(p,o); else if(o.t.slice(0,2)==='rk'&&typeof rkNetIn==='function') rkNetIn(p,o); else if(o.t.slice(0,2)==='kt') kartNetIn(p,o); else if(o.t.slice(0,2)==='tg') tgNetIn(p,o); else if(o.t.slice(0,2)==='sh') shNetIn(p,o); else if(o.t.slice(0,2)==='tq') tqNetIn(p,o); else if(o.t.slice(0,2)==='sx') sxNetIn(p,o); else if(o.t.slice(0,2)==='ep') epNetIn(p,o); else if(o.t.slice(0,2)==='lk') lkNetIn(p,o); else if(o.t.slice(0,2)==='bk') bkNetIn(p,o); else if(o.t.slice(0,2)==='fl') flNetIn(p,o); else if(o.t.slice(0,2)==='hl') hlNetIn(p,o); else if(o.t.slice(0,2)==='mg') mgNetIn(p,o); else if(o.t.slice(0,2)==='ox') oxNetIn(p,o); else if(o.t.slice(0,2)==='nv') nvNetIn(p,o); else if(o.t.slice(0,2)==='sn') snNetIn(p,o);
   }
 }
 function mpHi(p,o){
@@ -173,7 +173,7 @@ function mpHi(p,o){
   if(Array.isArray(o.sc)) p.sc=o.sc.slice(0,W.HOLES.length).map(v=>(v|0)>0&&(v|0)<=15?v|0:0);
   p.mic=!!o.mic; if(Array.isArray(o.bz)) for(const e of o.bz.slice(0,20)) mpApplyBuggy(e); if(Array.isArray(o.jz)) for(const e of o.jz.slice(0,20)) mpApplyCraft(e);
   if(first){ const back=performance.now()-(MP.gone.get(p.id)||-1e9)<60000; MP.gone.delete(p.id); // a friend back after a short stall is not news
-    if(!back){ mpFeed('<b>'+esc(p.n)+'</b> ha entrado en la sala','sys',true); blip('jump'); } if(MP.voice.mic) vcEnsure(p); rmHello(); flHello(); }
+    if(!back){ mpFeed('<b>'+esc(p.n)+'</b> ha entrado en la sala','sys',true); blip('jump'); } if(MP.voice.mic) vcEnsure(p); rmHello(); flHello(); lvHello(p); bqHello(p); }
   if(!o.r&&performance.now()-p.hiT>2500){ p.hiT=performance.now(); setTimeout(()=>{ if(MP.peers.has(p.id)) mpSend(mpHiMsg(true)); },60+Math.random()*320); }
   mpUI(true);
 }
@@ -187,7 +187,7 @@ function mpSnap(p,o){
     j:Number.isInteger(o.j)?o.j:-1,th:Number.isFinite(o.th)?clamp(o.th,-3,3):0,ja:!!o.ja,sk:Array.isArray(o.sk)&&o.sk.length===4&&o.sk.every(Number.isFinite)?o.sk:null,rd:typeof o.rd==='string'?o.rd.slice(0,32):'',rk:typeof o.rk==='string'?o.rk.slice(0,8):'',tw:!!o.tw,kr:typeof o.kr==='string'?o.kr.slice(0,48):'',kp:Array.isArray(o.kp)&&o.kp.length===3&&o.kp.every(Number.isFinite)?o.kp:null,
     bk:Array.isArray(o.bk)&&o.bk.length===9&&o.bk.every(v=>Number.isFinite(v)&&Math.abs(v)<100)?o.bk:null,bkc:typeof o.bkc==='string'?o.bkc.slice(0,16):'',br:typeof o.br==='string'?o.br.slice(0,48):'',bp:Array.isArray(o.bp)&&o.bp.length===2&&o.bp.every(Number.isFinite)?o.bp:null,
     fl:Array.isArray(o.fl)&&o.fl.length===4&&o.fl.every(v=>Number.isFinite(v)&&Math.abs(v)<100)?o.fl:null,rs:Number.isFinite(o.rs)?clamp(o.rs|0,0,7):0,hc:hlCosOK(o.hc),hn:Number.isFinite(o.hn)?clamp(o.hn|0,0,99999):-1,
-    pw:Array.isArray(o.pw)&&o.pw.length===4&&o.pw.every(v=>Number.isFinite(v)&&Math.abs(v)<60000)?o.pw:null,mg:mgOK(o.mg),dg:dgOKNet(o.dg),tz:tsOKNet(o.tz),nv:snOK(o.nv,4),nw:snOK(o.nw,3),nr:snOK(o.nr,3),tg:snOK(o.tg,5),ep:snOK(o.ep,4),sx:snOK(o.sx,4),zn:Number.isInteger(o.zn)?clamp(o.zn,0,7):0,un:Number.isFinite(o.un)?clamp(o.un|0,0,15):0,sh:Number.isInteger(o.sh)?clamp(o.sh,0,12):0,s2:Number.isInteger(o.s2)?clamp(o.s2,0,3):0,ma:maOK(o.ma)};
+    pw:Array.isArray(o.pw)&&o.pw.length===4&&o.pw.every(v=>Number.isFinite(v)&&Math.abs(v)<60000)?o.pw:null,mg:mgOK(o.mg),dg:dgOKNet(o.dg),tz:tsOKNet(o.tz),nv:snOK(o.nv,4),nw:snOK(o.nw,3),nr:snOK(o.nr,3),tg:snOK(o.tg,5),ep:snOK(o.ep,4),sx:snOK(o.sx,4),zn:Number.isInteger(o.zn)?clamp(o.zn,0,7):0,un:Number.isFinite(o.un)?clamp(o.un|0,0,15):0,sh:Number.isInteger(o.sh)?clamp(o.sh,0,12):0,s2:Number.isInteger(o.s2)?clamp(o.s2,0,3):0,ma:maOK(o.ma),bq:o.bq?1:0};
   const sn=p.snaps;
   if(sn.length&&s.ts<=sn[sn.length-1].ts){ if(s.ts<sn[0].ts) return; let i=sn.length-1; while(i>0&&sn[i].ts>s.ts) i--; if(sn[i].ts===s.ts) return; sn.splice(i+1,0,s); } else sn.push(s);
   while(sn.length>2&&sn[sn.length-1].ts-sn[0].ts>3000) sn.shift();
@@ -199,7 +199,7 @@ function mpInterp(p,now){
   const sn=p.snaps; if(!sn.length) return null; const rt=now-p.off-MP_DELAY; const o=p.out||(p.out={x:0,y:0,z:0,yaw:0,spd:0});
   let a=sn[sn.length-1], b=null;
   for(let i=sn.length-1;i>=0;i--){ if(sn[i].ts<=rt){ a=sn[i]; b=sn[i+1]||null; break; } if(i===0){ a=sn[0]; b=null; } }
-  const take=s=>{ o.zn=s.zn; o.m=s.m; o.a=s.a; o.k=s.k; o.h=s.h; o.c=s.c; o.f=s.f; o.d=s.d; o.iv=s.iv; o.sw=s.sw; o.gl=s.gl; o.aw=s.aw; o.cp=s.cp; o.hz=s.hz; o.j=s.j; o.th=s.th; o.ja=s.ja; o.sk=s.sk; o.rd=s.rd; o.rk=s.rk; o.tw=s.tw; o.kr=s.kr; o.kp=s.kp; o.bk=s.bk; o.bkc=s.bkc; o.br=s.br; o.bp=s.bp; o.fl=s.fl; o.rs=s.rs; o.hc=s.hc; o.hn=s.hn; o.pw=s.pw; o.mg=s.mg; o.dg=s.dg; o.tz=s.tz; o.nv=s.nv; o.nw=s.nw; o.nr=s.nr; o.tg=s.tg; o.ep=s.ep; o.sx=s.sx; o.un=s.un; o.sh=s.sh; o.s2=s.s2; o.ma=s.ma; };
+  const take=s=>{ o.zn=s.zn; o.m=s.m; o.a=s.a; o.k=s.k; o.h=s.h; o.c=s.c; o.f=s.f; o.d=s.d; o.iv=s.iv; o.sw=s.sw; o.gl=s.gl; o.aw=s.aw; o.cp=s.cp; o.hz=s.hz; o.j=s.j; o.th=s.th; o.ja=s.ja; o.sk=s.sk; o.rd=s.rd; o.rk=s.rk; o.tw=s.tw; o.kr=s.kr; o.kp=s.kp; o.bk=s.bk; o.bkc=s.bkc; o.br=s.br; o.bp=s.bp; o.fl=s.fl; o.rs=s.rs; o.hc=s.hc; o.hn=s.hn; o.pw=s.pw; o.mg=s.mg; o.dg=s.dg; o.tz=s.tz; o.nv=s.nv; o.nw=s.nw; o.nr=s.nr; o.tg=s.tg; o.ep=s.ep; o.sx=s.sx; o.un=s.un; o.sh=s.sh; o.s2=s.s2; o.ma=s.ma; o.bq=s.bq; };
   if(b){ const u=clamp((rt-a.ts)/Math.max(1,b.ts-a.ts),0,1); const jump=Math.hypot(b.p[0]-a.p[0],b.p[1]-a.p[1],b.p[2]-a.p[2])>45||(a.m!==b.m&&(a.m==='plane'||b.m==='plane'));
     const s=jump?b:null;
     if(s){ o.x=s.p[0]; o.y=s.p[1]; o.z=s.p[2]; o.yaw=s.y; o.spd=0; }
@@ -370,7 +370,7 @@ function mpBarRender(){
   const want=MP.voice.mic?ICON_MIC:ICON_MICOFF; if(mb.dataset.st!==String(MP.voice.mic)){ mb.innerHTML=want; mb.dataset.st=String(MP.voice.mic); mb.setAttribute('aria-label',MP.voice.mic?'Apagar micrófono':'Encender micrófono'); }
 }
 function mpDoing(c){ if(!c) return 'Conectando…'; if(c.aw) return 'Ausente (tiene el juego en segundo plano)';
-  const m=c.m; if(m==='menu'||m==='loading') return 'En el menú de inicio'; if(m==='drone') return 'Mirando con la vista dron'; if(m==='plane') return 'En la avioneta'; if(m==='fall') return 'En caída libre'; if(m==='glide') return 'Planeando'; if(m==='drive') return 'Conduciendo un buggy'; { const q=maDoing(c); if(q&&c.iv==null) return q; } { const q=shDoing(c); if(q&&(m==='pow'||m==='walk')&&c.iv==null) return q; }
+  const m=c.m; if(m==='menu'||m==='loading') return 'En el menú de inicio'; if(m==='drone') return 'Mirando con la vista dron'; if(m==='plane') return 'En la avioneta'; if(m==='fall') return 'En caída libre'; if(m==='glide') return 'Planeando'; if(m==='drive') return 'Conduciendo un buggy'; { if(c.bq&&m==='walk'&&c.iv==null) return '🧱 Construyendo con bloques'; const q=maDoing(c); if(q&&c.iv==null) return q; } { const q=shDoing(c); if(q&&(m==='pow'||m==='walk')&&c.iv==null) return q; }
   if(['aim','swing','flight','wait'].includes(m)&&c.h>=0&&W.HOLES[c.h]) return holeLabel(W.HOLES[c.h])+' · golpe '+(c.c+((m==='aim'||m==='swing')?1:0));
   if(c.iv!=null) return 'Dentro de una '+WP.T.house; if(c.sw) return 'Nadando'; if(c.h>=0&&W.HOLES[c.h]) return holeLabel(W.HOLES[c.h])+' · camino de su bola'; return WP.T.walking; }
 function mpHowHTML(){ return '<ul><li><b>La sala</b> es un grupo privado: entra quien tiene el código o el enlace. Hasta 12 jugadores.</li><li><b>Mensajes:</b> posiciones, chat y tarjetas viajan por dos servidores públicos de mensajería (EMQX y HiveMQ) a la vez, por si uno falla. Van cifrados con el código de la sala: los servidores no pueden leerlos.</li><li><b>Voz:</b> va directa entre los navegadores (WebRTC). En algunas redes (4G de ciertas operadoras, wifi de empresa) la conexión directa no es posible: el resto del juego sigue funcionando.</li><li><b>Nada se guarda:</b> al cerrar la página sales de la sala. Tu tarjeta personal se queda en tu navegador.</li></ul>'; }

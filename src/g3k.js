@@ -54,6 +54,7 @@ function updateRide(dt){ const h=P.horse; const th=inp.my, st=inp.mx; const spri
   const hc=Math.cos(h.yaw), hs=Math.sin(h.yaw), pr=h.spd<0?-1.1:1.0;
   const g2=hrTer(nx,nz,h.y), wl=W.waterLevel(nx,nz), wet=wl-g2>0.9; if(wet) ok=false;
   if(ok){ const bb=bldAt(nx+hc*pr,nz+hs*pr,0.6); if(bb&&bb.top>h.y+0.8&&bb.base<h.y+1.8) ok=false; }
+  if(ok&&BQ.n&&bqWallAt(nx+hc*pr,nz+hs*pr,h.y+0.1,0.4)) ok=false;
   if(ok&&HR.seg&&hrWallAt(nx+hc*pr*0.5,nz+hs*pr*0.5,(h.air?h.y+Math.max(0,h.vy)*dt:h.y)+0.35,0.5)>=0) ok=false;
   if(ok&&!h.air){ const tr=treeGrid.get(Math.floor(nx/20)+','+Math.floor(nz/20)); if(tr) for(const t of tr){ if(Math.hypot(nx-t.x,nz-t.z)<t.tr+0.7&&h.y<t.cy) { ok=false; break; } } }
   if(!ok&&!wet&&dsOut([[h.x+hc*pr,h.z+hs*pr,0.6,0],[h.x,h.z,0,0.7]],[[nx+hc*pr,nz+hs*pr,0.6,0],[nx,nz,0,0.7]],h.y)) ok=true;

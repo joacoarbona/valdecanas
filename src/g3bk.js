@@ -243,7 +243,7 @@ function bkSurf(x,z,T){ if(BK.pk&&bkPkGround(x,z)!==null) return {f:1,roll:0.12,
   const k=W.surfAt(x,z); if(k===7||k===9) return {f:T.sand,roll:1.6}; if(k===1||k===0) return {f:T.rough,roll:0.42}; if(k===2||k===10) return {f:(1+T.rough)/2,roll:0.3}; return {f:1,roll:0.16}; }
 function bkBlocked(B,nx,nz,dt,hv){ const g=W.terrain(nx,nz); if(W.waterLevel(nx,nz)-g>0.75&&!(BK.pk&&bkPkGround(nx,nz)!==null)&&!(HR.br.length&&hrDeckY(nx,nz,B.y)!==null)) return 'agua'; if(W.poolAt(nx,nz)) return 'piscina';
   // the wall test looks ahead going forwards and behind backing up; caught in a wall or a tree, any move further out is allowed (T1)
-  const pr=hv<0?-0.6:0.5, c=Math.cos(B.vd), s=Math.sin(B.vd), bb=bldAt(nx+c*pr,nz+s*pr,0.3); let hit=null; if(bb&&bb.top>B.y+0.5&&bb.base<B.y+1.6) hit='muro'; if(!hit&&HR.seg&&hrWallAt(nx+c*pr,nz+s*pr,B.y+0.25,0.3)>=0) hit='muro';
+  const pr=hv<0?-0.6:0.5, c=Math.cos(B.vd), s=Math.sin(B.vd), bb=bldAt(nx+c*pr,nz+s*pr,0.3); let hit=null; if(bb&&bb.top>B.y+0.5&&bb.base<B.y+1.6) hit='muro'; if(!hit&&HR.seg&&hrWallAt(nx+c*pr,nz+s*pr,B.y+0.25,0.3)>=0) hit='muro'; if(!hit&&BQ.n&&bqWallAt(nx+c*pr,nz+s*pr,B.y+0.1,0.25)) hit='muro';
   const tm=B.y<bkG(nx,nz)+3?0.35:0;
   if(!hit&&tm){ const tr=treeGrid.get(Math.floor(nx/20)+','+Math.floor(nz/20)); if(tr) for(const t of tr) if(Math.hypot(nx-t.x,nz-t.z)<t.tr+0.35&&B.y<t.cy){ hit='árbol'; break; } }
   if(hit&&dsOut([[B.x+c*pr,B.z+s*pr,0.3,0],[B.x,B.z,0,tm]],[[nx+c*pr,nz+s*pr,0.3,0],[nx,nz,0,tm]],B.y)) hit=null; if(hit) return hit;

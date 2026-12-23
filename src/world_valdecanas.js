@@ -39,6 +39,10 @@ const WP={
   heroes:{},
   // M1: Noche de Magia (g3ma.js y g3mb.js): sitio del Colegio de la Niebla en la loma del centro (p: centro, a: giro; la fachada mira al sur)
   magia:{p:[35,-255],a:0.6},
+  // BQ1 (g3bq.js): centro de la isla de bloques, en el embalse frente al hotel (64 x 64 m)
+  bloques:{p:[-1120,-40]},
+  // LV1 (g3lv.js): lo que levantan los poderes además de los vehículos: todos los árboles y n objetos alrededor del punto c
+  lift:{c:[-905,290],n:34},
   // E1a: cuentas para los peques (perfiles, retos con monedas ×2, supercarga de los poderes, modo deberes y panel para padres)
   cuentas:{},
   fly:{zones:(W,WP)=>{ const pd=(W.COURTS||[]).filter(c=>c.k==='padel'), pc=pd.length?[pd.reduce((a,c)=>a+c.c[0],0)/pd.length,pd.reduce((a,c)=>a+c.c[1],0)/pd.length]:[W.HOT[0]+120,W.HOT[1]];

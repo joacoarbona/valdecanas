@@ -68,7 +68,7 @@ function flGround(x,z,y){ let g=groundAt(x,z,y+0.6), k=''; const wl=W.waterLevel
   FL.gk=k; return g; }
 function flCanLand(A,g){ if(FL.gk) return false; const T=FL_T[A.type], c=Math.cos(A.yaw), s=Math.sin(A.yaw), L=T.len*0.3;
   for(const [u,v] of [[L,0],[-L,0],[0,1.1],[0,-1.1]]){ const h=flGround(A.x+c*u-s*v,A.z+s*u+c*v,A.y+0.5); if(FL.gk||Math.abs(h-g)>0.6) return false; } return true; }
-function flWall(A,nx,nz){ const T=FL_T[A.type]; for(const b of bldsNear(nx,nz)){ const bt=b.walkY!==undefined?b.walkY:b.top; if(!b.solid||bt===undefined||bt<=A.y+0.3||b.base>A.y+3) continue; const m=T.r*0.6; if(nx<b.x0-m||nx>b.x1+m||nz<b.z0-m||nz>b.z1+m) continue; if(inBld(b,nx,nz)||nearestEdge(b,nx,nz)[0]<m) return true; } return false; }
+function flWall(A,nx,nz){ const T=FL_T[A.type]; if(BQ.n&&bqWallAt(nx,nz,A.y+0.1,T.r*0.5)) return true; for(const b of bldsNear(nx,nz)){ const bt=b.walkY!==undefined?b.walkY:b.top; if(!b.solid||bt===undefined||bt<=A.y+0.3||b.base>A.y+3) continue; const m=T.r*0.6; if(nx<b.x0-m||nx>b.x1+m||nz<b.z0-m||nz>b.z1+m) continue; if(inBld(b,nx,nz)||nearestEdge(b,nx,nz)[0]<m) return true; } return false; }
 function flInWorld(x,z){ const R=W.reg; if(!R||!R.w) return true; const m=Math.max(80,R.step*3); return x>R.x0+m&&x<R.x0+(R.w-1)*R.step-m&&z>R.z0+m&&z<R.z0+(R.h-1)*R.step-m; }
 function flTip(t){ const now=performance.now(); if(now<FL.tipT) return; FL.tipT=now+4000; tip(t,2600); }
 
@@ -132,7 +132,7 @@ function flTick(dt,T){ if(!FL.list.length) return; const m=S.mode;
   if(P.fly&&m!=='fly'&&m!=='photo') flLeave();
   if(P.fly&&rig){ const vis=!(FL.fp&&m==='fly'); if(rig.root.visible!==vis) rig.root.visible=vis; }
   if(document.body.classList.contains('flon')!==(m==='fly')) flBtns();
-  for(const A of FL.list){ const mine=A===P.fly, used=mine||!!A.remoteBy;
+  for(const A of FL.list){ if(A.lv){ A.sh.visible=false; A.g.visible=true; continue; } const mine=A===P.fly, used=mine||!!A.remoteBy;
     if(A.remoteBy){ const p=MP.peers.get(A.remoteBy); if(!p||!p.out||p.out.m!=='fly'||!p.out.fl||p.out.fl[0]!==A.i){ A.remoteBy=null; } }
     // left in the air with nobody at the controls: it comes down by itself; if there is nowhere to land, back to its pad
     if(!used&&!A.gnd){ A.idleT+=dt; flPhys(A,dt,0,0,Math.abs(A.vf)<4?-1:0); if(A.idleT>12&&!A.gnd){ A.x=A.home[0]; A.y=A.home[1]; A.z=A.home[2]; A.yaw=A.home[3]; A.gnd=true; A.vf=A.vy=0; A.bank=A.pitch=0; flPlace(A); } } else if(A.gnd) A.idleT=0;

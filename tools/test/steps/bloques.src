@@ -1,0 +1,93 @@
+# BQ1 y LV1 (solo Valdecañas): isla de bloques, picar, poner, árboles, fabricar todas las eras, muelle, petardo, creativo, no construir en el golf, guardar, andar y chocar, mando, teclado, y levantar árboles y objetos con Gigantón, Titán y Alzavuelo
+js: __vg.setPaused(true)
+js: (()=>{ window.__w=ms=>new Promise(r=>setTimeout(r,ms)); window.$$=i=>document.getElementById(i); __vg.setWeather&&0; const v=__vg; let tri=0; for(const c of v.BQ.ch.values()) if(c.m) tri+=c.m.geometry.index.count/3; return {ok:v.BQ.ok,bloques:v.BQ.n,trozos:v.BQ.ch.size,tri,boton:!$$('mBlocks').hidden,arboles:v.TREEL.length,objetos:v.LV.P.length}; })()
+{{
+(()=>{ const c={}; for(const q of __vg.BQ.ch.values()) for(const t of q.a) if(t) c[t]=(c[t]||0)+1; let h=0; for(let i=-32;i<=32;i++) for(let k=-32;k<=32;k++) h=Math.max(h,__vg.bqColH(i,k)); return {c,alto:h,salida:__vg.bqSpawn()}; })()
+}}
+js: (()=>{ $$('mBlocks').click(); return $$('bqBody').innerText.slice(0,200); })()
+shot: bq_hoja
+js: $$('bqGoI').click()
+js: __w(700)
+js: (()=>{ const v=__vg; v.setTOD('mediodia'); v.tick(30,1/30); return {m:v.S.mode,act:v.bqAct(),y:+v.P.y.toFixed(2),swim:v.P.swim,goal:$$('bqGoal').textContent}; })()
+shot: bq_llegada
+js: (()=>{ __vg.bqView(); __vg.camS.pitch=0.35; __vg.tick(20,1/30); return __vg.BQ.fp; })()
+shot: bq_detras
+js: (()=>{ const v=__vg; v.bqView(); v.camS.pitch=0.9; v.tick(3,1/30); const g=v.bqAim(); return g&&{k:g.k,y:g.y,t:v.bqGet(g.x,g.y,g.z)}; })()
+# picar la arena y subir andando la montaña
+{{
+(()=>{ const v=__vg; v.camS.pitch=0.02; v.tick(3,1/30); const g=v.bqAim(); v.bqTap(innerWidth/2,innerHeight/2,0,'touch'); let n=0; while(v.bqGet(g.x,g.y,g.z)&&n<90){ v.tick(1,1/30); n++; } const inv={...v.BQ.d.inv}; v.camS.pitch=0.1; v.P.z+=3; v.P.y=v.groundAt(v.P.x,v.P.z,20); const y0=v.P.y; v.inp.my=1; v.tick(60,1/30); v.inp.my=0; v.tick(10,1/30); return {fotogramas:n,inv,barra:v.BQ.d.bar,sube:[+y0.toFixed(1),+v.P.y.toFixed(1)],hud:!$$('bqHud').hidden}; })()
+}}
+shot: bq_arriba
+# un árbol de bloques: tronco; tablones; pico de madera
+{{
+(()=>{ const v=__vg,o=[]; const A=[]; for(const c of v.BQ.ch.values()) for(let i=0;i<4096;i++) if(c.a[i]===5) A.push([c.cx*16+(i&15),c.cy*16+(i>>8),c.cz*16+((i>>4)&15)]); window.__log=A; let done=0; for(const q of A){ if(done>=6) break; if(v.bqGet(...q)!==5||v.bqGet(q[0]+1,q[1],q[2])||v.bqGet(q[0]+2,q[1],q[2])||v.bqGet(q[0]+2,q[1]+1,q[2])||v.bqGet(q[0]+1,q[1]+1,q[2])||v.bqGet(q[0]+3,q[1],q[2])||v.bqGet(q[0]+3,q[1]+1,q[2])) continue; v.P.x=q[0]+2.6; v.P.z=q[2]+0.5; v.P.y=v.groundAt(v.P.x,v.P.z,q[1]+1); v.P.vx=v.P.vz=v.P.vy=0; const dy=q[1]+0.85-(v.P.y+1.62); v.camS.yaw=Math.PI; v.camS.pitch=-Math.atan2(dy,2.1); v.tick(2,1/30); const g=v.bqAim(); if(!g||g.k!=='b'||v.bqGet(g.x,g.y,g.z)!==5) continue; v.BQ.hold.d=true; v.tick(40,1/30); v.BQ.hold.d=false; done++; } v.tick(2,1/30); o.push(done,v.BQ.d.inv[5]); const cr=n=>v.bqCraft(v.BQ_CR.find(r=>r[0]===n)); o.push(cr('p1'),cr(6),cr(6),cr(6),cr('p1'),v.BQ.d.pk,JSON.stringify(v.BQ.d.inv)); return o; })()
+}}
+js: (()=>{ __vg.bqSheet('fabricar'); return $$('bqBody').innerText.slice(0,260); })()
+shot: bq_fabricar
+js: $$('bqClose').click()
+# minerales: con pico de madera la piedra sí y el hierro no; luego todas las eras
+{{
+(()=>{ const v=__vg, find=t=>{ for(const c of v.BQ.ch.values()) for(let i=0;i<4096;i++) if(c.a[i]===t) return [c.cx*16+(i&15),c.cy*16+(i>>8),c.cz*16+((i>>4)&15)]; }; const o={}; const dig=t=>{ const q=find(t); v.bqSet([[q[0]+1,q[1],q[2],0],[q[0]+1,q[1]+1,q[2],0],[q[0]+2,q[1],q[2],0],[q[0]+2,q[1]+1,q[2],0]]); v.P.x=q[0]+2.1; v.P.z=q[2]+0.5; v.P.y=v.groundAt(v.P.x,v.P.z,q[1]+0.6); v.P.vx=v.P.vz=v.P.vy=0; v.P.onGround=true; v.camS.yaw=Math.PI; v.camS.pitch=0.62; const n0=v.BQ.d.inv[t]||0; v.tick(2,1/30); const g=v.bqAim(); const was=g&&g.k==='b'&&v.bqGet(g.x,g.y,g.z); v.BQ.hold.d=true; for(let i=0;i<60&&v.bqGet(...q)===t;i++) v.tick(1,1/30); v.BQ.hold.d=false; v.tick(1,1/30); return [was,(v.BQ.d.inv[t]||0)-n0]; }; o.piedra=dig(3); o.carbon=dig(8); o.hierroSin=dig(9); const cr=n=>v.bqCraft(v.BQ_CR.find(r=>r[0]===n)); v.bqAdd(3,8); v.bqAdd(6,8); v.bqAdd(8,8); o.p2=cr('p2'); o.hierro=dig(9); v.bqAdd(9,8); o.p3=cr('p3'); o.oro=dig(10); o.cristal=dig(11); v.bqAdd(10,4); v.bqAdd(11,6); o.p4=cr('p4'); o.trofeo=!!v.PRG.tro.bloques; o.meta=(v.tick(1,1/30),$$('bqGoal').textContent); return o; })()
+}}
+shot: bq_cueva
+# poner: torre bajo los pies, casa, farol, vidrio; no encima de uno mismo; muelle; petardo
+{{
+(()=>{ const v=__vg,s=v.bqSpawn(),o={}; v.P.x=s[0]; v.P.z=s[1]; v.P.y=v.groundAt(s[0],s[1],30); v.P.vx=v.P.vy=v.P.vz=0; v.camS.yaw=s[2]; v.camS.pitch=0.75; for(const t of [12,13,14,16,20,24,25]) v.bqAdd(t,40); v.BQ.d.bar=[0,12,13,14,16,20,24,25]; v.bqPick(1); v.tick(2,1/30); const n0=v.BQ.n, c0=v.BQ.d.inv[12]; v.bqTap(innerWidth/2,innerHeight/2,0,'touch'); v.tick(2,1/30); o.puesto=[v.BQ.n-n0,c0-v.BQ.d.inv[12]]; v.bqTap(innerWidth/2,innerHeight/2,0,'mouse'); v.tick(20,1/30); o.picaRaton=v.BQ.n-n0; const y0=v.P.y; v.camS.pitch=1.45; v.tick(2,1/30); for(let i=0;i<4;i++){ v.bqTap(innerWidth/2,innerHeight/2,2,'mouse'); v.tick(4,1/30); } o.torre=+(v.P.y-y0).toFixed(1); return o; })()
+}}
+{{
+(()=>{ const v=__vg,s=v.bqSpawn(),X=Math.floor(s[0]),Z=Math.floor(s[1]),L=[]; const y=30; for(let i=0;i<7;i++) for(let k=0;k<6;k++) for(let j=0;j<5;j++){ const e=i===0||i===6||k===0||k===5; let t=j===4?16:e?12:j===0&&0?0:0; if(e&&j===2&&(i===2||i===4||k===2||k===3)) t=13; if(k===5&&i===3&&j<2) t=0; if(j===3&&(i===0||i===6)&&(k===0||k===5)) t=14; L.push([X+3+i,y+j,Z-9+k,t]); } for(let i=0;i<7;i++) for(let k=0;k<6;k++) L.push([X+3+i,y-1,Z-9+k,6]); v.bqSet(L); for(let i=-3;i<13;i++) for(let k=-12;k<8;k++) if(!L.some(q=>q[0]===X+i&&q[2]===Z+k&&q[1]===y-1)) L.push([X+i,y-1,Z+k,1]); v.bqSet(L); v.P.x=X+9.5; v.P.z=Z+4.5; v.P.y=v.groundAt(v.P.x,v.P.z,40); v.P.vx=v.P.vy=v.P.vz=0; v.camS.yaw=-1.9; v.camS.pitch=0.02; v.tick(20,1/30); return v.BQ.ed.size; })()
+}}
+shot: bq_casa
+js: (()=>{ __vg.setTOD('noche'); __vg.tick(40,1/30); return __vg.BQ.lamps.size; })()
+shot: bq_casa_noche
+{{
+(()=>{ const v=__vg,o={}; v.setTOD('mediodia'); const s=v.bqSpawn(),X=Math.floor(s[0]+4*Math.cos(s[2])),Z=Math.floor(s[1]); let h=10; while(!v.bqGet(X,h,Z)&&h>-2) h--; v.bqSet([[X,h+1,Z,24]]); v.P.x=X+0.5; v.P.z=Z+0.5; v.P.y=h+3; v.P.vy=0; v.P.vx=v.P.vz=0; let m=0; for(let i=0;i<60;i++){ v.tick(1,1/30); m=Math.max(m,v.P.y); } o.muelle=+(m-h-2).toFixed(1); v.P.x+=9; v.tick(40,1/30); const n0=v.BQ.n; v.bqSet([[X,h+1,Z,25],[X+2,h+1,Z,25]]); v.bqFuse(X,h+1,Z); v.tick(100,1/30); o.petardo=[v.BQ.n-n0,v.bqGet(X+2,h+1,Z)]; return o; })()
+}}
+# donde no se puede
+{{
+(()=>{ const v=__vg,W=v.W,H=W.HOLES[0],o={}; const f=(x,z)=>v.bqWhyNot(Math.floor(x),Math.floor(W.terrain(x,z)-v.BQ_OY+0.55),Math.floor(z)); o.green=f(H.pin[0],H.pin[1]); const b=W.HOT_B.ring[0]; o.hotel=f(W.HOT[0],W.HOT[1]); o.madre=(v.bqSet([[v.BQ.o[0],-1,v.BQ.o[1],0]]),v.bqGet(v.BQ.o[0],-1,v.BQ.o[1])); return o; })()
+}}
+# guardar y volver a cargar los cambios
+{{
+(()=>{ const v=__vg; v.bqStore(); const s=localStorage.getItem('vg_bq_w'), n=v.BQ.n, e=v.BQ.ed.size; for(const c of v.BQ.ch.values()){ c.a.fill(0); c.n=0; } v.BQ.n=0; v.BQ.ed.clear(); v.BQ.lamps.clear(); v.bqReset(); const base=v.BQ.n; localStorage.setItem('vg_bq_w',s); v.bqLoad(); const r=[n,v.BQ.n,e,v.BQ.ed.size,base]; for(const c of v.BQ.ch.values()) v.BQ.dirty.add(c); v.tick(30,1/30); return r; })()
+}}
+# creativo: volar y bloques sin límite
+js: (()=>{ const v=__vg; v.BQ.d.cre=true; const y=v.P.y; v.inp.jh=true; v.tick(40,1/30); v.inp.jh=false; const a=v.P.y-y; v.tick(120,1/30); v.BQ.d.cre=false; return [+a.toFixed(1),+(v.P.y-y).toFixed(1)]; })()
+# nadar hasta la isla y subir
+{{
+(()=>{ const v=__vg; const s=v.bqSpawn(); v.P.x=s[0]-Math.cos(s[2])*12; v.P.z=s[1]-Math.sin(s[2])*12+3; v.P.y=-1.2; v.P.vx=v.P.vy=v.P.vz=0; v.camS.yaw=s[2]; v.camS.pitch=0.1; v.tick(5,1/30); const a=v.P.swim; v.inp.my=1; let n=0; while(n<240&&(v.P.swim||v.P.y<3)){ v.tick(1,1/30); n++; } v.inp.my=0; v.tick(5,1/30); return [a,n,v.P.swim,+v.P.y.toFixed(2)]; })()
+}}
+# mando y teclado
+{{
+(()=>{ const v=__vg, o={}; const pad={id:'Xbox Wireless Controller',index:0,connected:true,mapping:'standard',buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]}; navigator.getGamepads=()=>[pad]; const pr=(i,n)=>{ pad.buttons[i]={pressed:true,value:1}; v.tick(n||1,1/30); pad.buttons[i]={pressed:false,value:0}; v.tick(1,1/30); }; v.bqPick(0); v.tick(2,1/30); pr(5); o.rb=v.BQ.d.sel; pr(4); o.lb=v.BQ.d.sel; pr(11); o.vista=v.BQ.fp; pr(11); v.camS.pitch=0.9; v.tick(3,1/30); const n=v.BQ.d.dg; pr(7,40); o.pica=v.BQ.d.dg-n; pr(3); o.hoja=!$$('bqSheet').hidden; pr(1); o.cierra=$$('bqSheet').hidden; navigator.getGamepads=()=>[]; const k=c=>dispatchEvent(new KeyboardEvent('keydown',{code:c,key:c})); k('Digit3'); o.tecla=v.BQ.d.sel; k('KeyB'); o.B=!$$('bqSheet').hidden; $$('bqClose').click(); k('KeyC'); o.C=v.BQ.fp; k('KeyC'); return o; })()
+}}
+js: (()=>{ $$('bqOff').click(); __vg.tick(3,1/30); return {hud:$$('bqHud').hidden,rig:__vg.rigNow?1:0,on:__vg.BQ.on,leyenda:__vg.bqLegend().length,guia:__vg.bqGuideHTML().length}; })()
+js: (()=>{ __vg.showMap&&__vg.showMap(); return 1; })()
+shot: bq_mapa
+js: __vg.hideMap&&__vg.hideMap()
+# tala en Valdecañas
+{{
+(()=>{ const v=__vg; const c=v.W.HOT; let b=1e9,q=0; v.TREEL.forEach((t,i)=>{ const d=Math.hypot(t.x-c[0],t.z-c[1]); if(d<b&&d>60&&t.R>2){ b=d; q=i; } }); const t=v.TREEL[q]; v.P.x=t.x+3; v.P.z=t.z; v.P.y=v.groundAt(v.P.x,v.P.z,t.g+2); v.P.vx=v.P.vy=v.P.vz=0; v.bqTurn(true); v.bqPick(0); v.camS.yaw=Math.PI; v.camS.pitch=0.25; v.tick(3,1/30); const g=v.bqAim(), n=v.BQ.d.inv[5]||0; v.BQ.hold.d=true; v.tick(20,1/30); v.BQ.hold.d=false; v.tick(70,1/30); const e=v.lvOf(10001+q); v.bqTurn(false); v.tick(2,1/30); return {ve:g&&g.k,madera:(v.BQ.d.inv[5]||0)-n,queda:!!e}; })()
+}}
+# Titán levanta y lanza un árbol; Gigantón, otro; deja una roca
+{{
+(()=>{ const v=__vg,o={},c=v.W.HOT; const pick=(d0,ex)=>{ let b=1e9,q=0; v.TREEL.forEach((t,i)=>{ const d=Math.hypot(t.x-c[0],t.z-c[1]); if(d<b&&d>d0&&t.R>1.8&&!v.LV.gone.has(i)&&!v.LV.mv.has(10001+i)){ b=d; q=i; } }); return q; }; window.__pk=pick; const i=pick(90), t=v.TREEL[i]; v.shSet('papa'); v.P.x=t.x+2.4; v.P.z=t.z; v.P.y=v.groundAt(v.P.x,v.P.z,t.g+2); v.P.vx=v.P.vy=v.P.vz=0; v.P.yaw=v.camS.yaw=Math.PI; v.PW.cd=0; v.tick(3,1/30); v.pwPress(); v.tick(10,1/30); v.computeAction(); o.accion=$$('bAct').textContent; v.doAction(); v.tick(40,1/30); v.camS.yaw+=2.4; v.camS.pitch=0.12; v.S.snap=true; v.tick(20,1/30); o.lleva=v.SH.held&&v.shVName(v.SH.held); o.rig=v.P.anim; $$('toast').classList.remove('show'); return o; })()
+}}
+shot: lv_titan
+{{
+(()=>{ const v=__vg,o={}; const q=v.SH.held, x0=q.o.x, z0=q.o.z; v.pwPress(); v.tick(5,1/30); o.vuela=(v.SH.thr||[]).length; v.tick(150,1/30); o.lejos=+Math.hypot(q.o.x-x0,q.o.z-z0).toFixed(1); o.plantado=[q.o.remoteBy,!!q.o.ent&&Math.hypot(q.o.ent.x-q.o.x,q.o.ent.z-q.o.z)<0.01]; v.shPowEnd(); v.tick(5,1/30); v.setMode('walk'); return o; })()
+}}
+{{
+(()=>{ const v=__vg,o={}; const i=v.LV.P.findIndex(p=>p.k===0), p=v.LV.P[i]; v.shSet('giga'); v.P.x=p.x+7; v.P.z=p.z; v.P.y=v.groundAt(v.P.x,v.P.z,p.y+2); v.P.vx=v.P.vy=v.P.vz=0; v.P.yaw=v.camS.yaw=Math.PI; v.PW.cd=0; v.tick(3,1/30); v.pwPress(); v.tick(90,1/30); v.computeAction(); o.accion=$$('bAct').textContent; v.doAction(); v.tick(70,1/30); o.lleva=v.SH.held&&v.shVName(v.SH.held); return o; })()
+}}
+shot: lv_giganton
+{{
+(()=>{ const v=__vg,o={}; const q=v.SH.held; if(!q) return 'nada'; v.computeAction(); o.accion=$$('bAct').textContent; v.doAction(); v.tick(70,1/30); o.suelta=!v.SH.held; o.enSuelo=q.o.remoteBy===null; v.shPowEnd(); v.tick(20,1/30); v.setMode('walk'); v.shSet(''); return o; })()
+}}
+# helicóptero con Titán y árbol con Alzavuelo
+{{
+(()=>{ const v=__vg,o={}; const A=v.FL.list.find(a=>a.type==='heli'); v.shSet('papa'); v.P.x=A.x+3; v.P.z=A.z; v.P.y=v.groundAt(v.P.x,v.P.z,A.y+2); v.P.yaw=v.camS.yaw=Math.PI; v.P.vx=v.P.vz=0; v.PW.cd=0; v.tick(3,1/30); v.pwPress(); v.tick(10,1/30); v.computeAction(); o.accion=$$('bAct').textContent; v.doAction(); v.tick(60,1/30); o.lleva=v.SH.held&&v.shVName(v.SH.held); o.alto=+(A.g.position.y-v.P.y).toFixed(1); v.computeAction(); v.doAction(); v.tick(60,1/30); o.libre=[A.lv,A.remoteBy,A.gnd]; v.shPowEnd(); v.setMode('walk'); v.shSet(''); v.tick(3,1/30); return o; })()
+}}
+{{
+(()=>{ const v=__vg,o={}; const i=__pk(130), t=v.TREEL[i]; v.shSet(''); v.maSet(true,{}); o.sabe=(v.MA.d.sp.includes('levita')||v.MA.d.sp.push('levita')); v.MA.cd=0; v.P.x=t.x+3; v.P.z=t.z; v.P.y=v.groundAt(v.P.x,v.P.z,t.g+2); v.P.yaw=v.camS.yaw=Math.PI; v.P.vx=v.P.vz=0; v.tick(5,1/30); v.maCast('levita'); v.tick(40,1/30); const H=v.MA.held; o.lleva=H&&v.shVName(H.q); v.maDrop(); v.tick(5,1/30); o.libre=H&&H.q.o.remoteBy===null; v.maSet(false); return o; })()
+}}
