@@ -235,7 +235,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Entrar y ver los cambios** (28-dic, 22:30; Joaquín: «no consigo que se actualice la casa en 3D y entrar»): abriendo el plano desde el inicio o lejos, al cerrarlo volvías a donde estabas y la casa no se veía. Ahora, si has cambiado algo, `azClose` te lleva delante (`azGo(id,1)`). Botón «🚪 Entrar» en el plano (`azEnter`: entras como esté; sin puerta, elige la herramienta y dice qué falta), «Entrar en la casa» junto a la puerta por fuera (`aqDentro`, `azDoors`, `azStepIn`) y «Entrar como está» en la nota. Con el móvil tumbado, plano y 3D salen juntos (`azvLay` reparte el ancho). La preferencia pasa a `vg_azv2`.
 - **Prueba con toques reales**: `tools/test/casas_dedo.py` (390x844 y 844x390; el juego sin pausar).
 - **Prueba**: `steps/casas_fuera.txt` (ms.py a 390x844, 844x390 y 1180x820; `.src` con `mkst.py`).
-- **Publicado**: repo y artefacto de Valdecañas de la tabla (versión 1798493697-2ef9, solo `index.html`; con lo de «Ir al tee» y lo de entrar). joaco.org: PR #86 de `joacoarbona/Master`, fusionado el 28-dic con el sí de Joaquín. Lo de «Ir al tee», PR #87, fusionado también. Lo de entrar, PR #88 (pendiente de su sí).
+- **Publicado**: repo y artefacto de Valdecañas de la tabla (versión 1798493697-2ef9, solo `index.html`; con lo de «Ir al tee» y lo de entrar). joaco.org: PR #86 de `joacoarbona/Master`, fusionado el 28-dic con el sí de Joaquín. Lo de «Ir al tee», PR #87, fusionado también. Lo de entrar, PR #88, fusionado también.
 
 ## Estado a 28 de diciembre de 2026 (AQ3: campo de pruebas, y M2: Magia, segunda parte)
 
