@@ -1,0 +1,16 @@
+# Los edificios en la sala: B supera una prueba, A lo oye y ve su edificio en la isla; lo roto se ignora
+A: (async()=>{ const v=__vg; v.S.name='Ana'; await v.mpJoin('PRUE02'); v.setPaused(true); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.qkGo(); return 1; })()
+B: (async()=>{ const v=__vg; v.S.name='Berto'; await v.mpJoin('PRUE02'); v.setPaused(true); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.qkGo(); return 1; })()
+wait: 3500
+B: (()=>{ const v=__vg; v.tick(5,1/30); v.qkOpen(0); v.qkCardClose(); const A=v.QK.A; '011011111010'.split('').forEach((c,i)=>A.D.c[0][i]=+c); A.D.v=1; v.qkChanged(); v.qkGoTest(); let i=0; while(v.QK.run&&i++<400) v.tick(1,1/30); const r=[v.QK.A.card,v.QK.d.ok.mesa]; v.qkClose(); return r; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(5,1/30); v.aqSheet('sala'); return document.getElementById('mpFeed').innerText.slice(-80); })()
+wait: 1800
+A: (()=>{ const t=document.getElementById('aqBody').innerText.slice(-80); document.querySelector('[data-azp]').click(); return t; })()
+wait: 2000
+A: (()=>{ const v=__vg; v.tick(5,1/30); return [v.AZ.vw&&v.AZ.vw.n,Object.keys(v.AZ.vw.e),v.AZ.vw.u,v.QK.st.map(s=>s.D?1:0).join('')]; })()
+A: (()=>{ const v=__vg, P=v.P, s=v.QK.st[0]; P.x=s.sx; P.z=s.sz+0.8; v.tick(2,1/30); const q=v.qkNear(); v.aqDo(q.k,q.ref); return [q.label,v.AZ.vw,v.QK.st.map(s=>s.D?1:0).join('')]; })()
+B: (()=>{ const v=__vg; v.mpSend({t:'aqd',e:{mesa:{c:['<b>','9999'],x:5},constructor:{c:['1']},zz:1},u:{mesa:99,torre:'x'},p:null,b:7,o:3}); v.mpSend({t:'aqn',k:'q:constructor',s:3}); v.mpSend({t:'aqn',k:'q:torre',s:77}); return 1; })()
+wait: 1200
+A: (()=>{ const v=__vg, q=[...v.AZ.pl.values()][0]; v.tick(3,1/30); return [Object.keys(q.e),q.u,document.getElementById('mpFeed').innerText.slice(-90)]; })()
+

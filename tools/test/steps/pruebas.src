@@ -1,0 +1,76 @@
+js: __vg.startDrop(); __vg.jumpFromPlane(); __vg.landNow()
+{{
+(()=>{ const v=__vg; window.__D=s=>{ const q=s.split('|'); return {c:q[0].split(','),x:q[1].split(','),z:q[2].split(','),o:q[3].split('').map(Number)}; };
+window.__S={mesa:'011011111010|0|0|1000',cargas:'011011010010,011011010010,011011010010|0|0|2100',viento:'112211,111121,111121,111121,111111|002000,002000,002000,002000,000000|0|0100',
+giro:'000000001100,011010000100,011000001110|010001000010,020001000010,000001000010|000110000000,000110000000,000110000000|0100',tienda:'001000220,001000200,001000110,001020210|100100000,000100000,000100000,000000000|200001000,000000000,000000000,000000000|0100',
+blando:'100101102,100101101,100101101,100101101,110101101|010000000,010000200,010000200,010000200,010000200|000212000,000010000,000010000,000010000,000010000|0200',hospital:'010010210101,010010210101,010010110101|0|0|2110',
+torre:'100000021,100000021,100000221,100000021,100000121,100000121,100010121,100000021,100000121,100002111|'+Array(10).fill('010010000')+'|101120000,101120000,001120000,000120000,001120000,000120000,100120000,100120000,100020000,100200000|0201'};
+window.__wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.__set=k=>{ const A=v.QK.A; A.D=v.qkDecode(A.R,__D(__S[k])); v.qkChanged(); return [v.qkCost(A.R,A.D),A.S&&+A.S.use.toFixed(2)]; };
+window.__run=n=>{ let i=0; while(v.QK.run&&i<(n||1500)){ v.tick(1,1/30); i++; } return i; };
+return [v.QK.ok,v.QK.st.length]; })()
+}}
+{{
+(()=>{ const v=__vg, o={}; for(const R of v.QK_R.slice(0,8)){ const D=v.qkDecode(R,__D(__S[R.id])), T=v.qkCheck(R,v.qkModel(R,D)); o[R.id]=[v.qkCost(R,D),R.st.join('/'),T.ok,T.crack,+T.st.use.toFixed(2),T.lim,+T.acw.toFixed(2),+T.acc.toFixed(2),T.runs.map(r=>r.fall&&r.fall.why)]; } return o; })()
+}}
+// el barrio dibujado con las soluciones de casas.src
+{{
+(()=>{ const v=__vg; const SOL={ cabana:[['P',0,0,0,3,2,'s'],['P',0,4,0,5,2,'k'],['P',0,0,3,2,5,'d'],['P',0,3,3,4,4,'b'],['O',0,0,1,1,0],['O',0,4,1,1,1],['O',0,1,3,0,0],['O',0,3,3,0,0],['O',0,1,0,0,3],['O',0,4,0,0,2],['O',0,0,4,1,2]], cinco:[['P',0,5,1,10,4,'s'],['P',0,11,1,14,3,'k'],['P',0,3,5,14,5,'h'],['P',0,1,6,5,8,'d'],['P',0,6,6,8,8,'d'],['P',0,9,6,11,8,'d'],['P',0,12,6,13,7,'b'],['P',0,1,9,2,10,'b'],['O',0,15,5,1,0],['O',0,7,5,0,1],['O',0,11,2,1,1],['O',0,3,6,0,0],['O',0,7,6,0,0],['O',0,10,6,0,0],['O',0,12,6,0,0],['O',0,1,9,0,0],['O',0,6,1,0,3],['O',0,7,1,0,3],['O',0,12,1,0,2],['O',0,1,7,1,2],['O',0,4,9,0,2],['O',0,7,9,0,2],['O',0,10,9,0,2]], abuela:[['P',0,1,5,5,9,'s'],['P',0,6,7,8,9,'k'],['P',0,6,5,9,6,'h'],['P',0,6,1,9,4,'d'],['P',0,10,6,12,8,'d'],['P',0,10,3,12,5,'b'],['O',0,9,7,0,0],['O',0,6,5,1,1],['O',0,6,8,1,1],['O',0,7,5,0,0],['O',0,10,6,1,0],['O',0,10,5,1,0],['O',0,10,3,1,0],['O',0,2,10,0,3],['O',0,3,10,0,3],['O',0,7,10,0,2],['O',0,6,1,0,2],['O',0,8,1,0,2],['O',0,13,7,1,2]], solar:[['P',0,0,10,5,13,'s'],['P',0,0,6,1,9,'h'],['P',0,0,2,5,5,'k'],['P',1,0,10,5,13,'d'],['P',1,0,5,1,9,'h'],['P',1,0,2,5,4,'d'],['P',1,2,5,5,5,'b'],['S',0,9,3],['O',0,1,14,0,0],['O',0,4,14,0,3],['O',0,4,10,0,3],['O',0,1,10,0,0],['O',0,1,6,0,1],['O',0,2,2,0,3],['O',0,4,2,0,2],['O',1,1,10,0,0],['O',1,1,5,0,0],['O',1,2,5,1,0],['O',1,2,14,0,3],['O',1,4,14,0,2],['O',1,2,2,0,2],['O',1,4,2,0,2]], escuela:[['P',0,1,1,7,5,'a'],['P',0,8,1,14,5,'a'],['P',0,1,6,18,7,'h'],['P',0,1,8,7,11,'c'],['P',0,8,8,10,9,'b'],['P',0,11,8,13,9,'b'],['O',0,1,6,1,0],['O',0,19,6,1,0],['O',0,4,6,0,0],['O',0,10,6,0,0],['O',0,4,8,0,0],['O',0,9,8,0,0],['O',0,12,8,0,0],['O',0,3,1,0,3],['O',0,5,1,0,3],['O',0,10,1,0,3],['O',0,12,1,0,3],['O',0,2,12,0,3],['O',0,5,12,0,2]], reforma:[['P',0,9,19,11,21,'d'],['P',0,1,1,2,2,'b'],['O',0,9,19,0,0],['O',0,12,20,1,2],['O',0,3,2,1,0],['O',0,12,14,0,1],['O',0,13,14,0,1]]};  for(const R of v.AZ_R){ const S_=SOL[R.id]; if(!S_) continue; const D=R.base?v.azBase(R):v.azNew(R); for(const a of S_){ if(a[0]==='P') v.azPaint(R,D,a[1],a[2],a[3],a[4],a[5],a[6]); else if(a[0]==='O') D.o.push(a.slice(1)); else D.st=a.slice(1); } v.azNorm(R,D); v.AZ.d.p[R.id]=D; } v.AZ.st.forEach(q=>v.azRaise(q,false)); return Object.keys(v.AZ.d.p); })()
+}}
+js: __vg.setTOD('mediodia'); __vg.qkGo(); __wait(700)
+tick: 20
+// el cartel y su acción
+js: (s=>{ const P=__vg.P; P.x=s.sx; P.z=s.sz+0.8; __vg.tick(3,1/30); const q=__vg.qkNear(); __vg.aqDo(q.k,q.ref); return [q.label,!document.getElementById('qkPlan').hidden,__vg.QK.A.card,document.getElementById('qkCardB').innerText.slice(0,420)]; })(__vg.QK.st[1])
+// dedo: pone un pilar en todas las plantas, lo prohibido avisa, otra vez lo quita
+{{
+(()=>{ const v=__vg, A=v.QK.A, m=()=>document.getElementById('qkMsg').innerText; v.qkCardClose(); v.qkPlot(); const at=(x,z)=>v.qkTap(v.qkHit(A.v.ox+x*A.v.s,A.v.oy+z*A.v.s)), o=[]; at(0,0); o.push(A.D.c.map(c=>c[0]).join(''),m()); at(2,1); o.push(A.D.c.map(c=>c[6]).join(''),m()); at(0,0); o.push(A.D.c.map(c=>c[0]).join('')); v.qkUndo(); o.push(A.D.c.map(c=>c[0]).join('')); document.getElementById('qkAll').click(); document.getElementById('qkUp').click(); A.t='P'; at(3,2); o.push(A.f,A.D.c.map(c=>c[11]).join(''),document.getElementById('qkFn').textContent); A.t='b'; at(3,2); o.push(A.D.c.map(c=>c[11]).join('')); return o; })()
+}}
+// opciones, teclado y mando
+{{
+(()=>{ const v=__vg, A=v.QK.A, K=(c,k)=>window.dispatchEvent(new KeyboardEvent('keydown',{code:c,key:k||c,bubbles:true})), o=[]; K('KeyO','o'); o.push(A.card); document.querySelector('[data-qko="v.2"]').click(); o.push(A.D.v); K('Escape','Escape'); o.push(A.card); A.t='p'; K('ArrowUp'); K('ArrowLeft'); o.push(A.cu.join()); const b=A.D.c.map(c=>c.join('')).join(); K('Enter'); o.push(b!==A.D.c.map(c=>c.join('')).join()); K('KeyT'); o.push(A.t); K('KeyQ'); o.push(A.f); K('KeyZ'); K('Escape','Escape'); o.push(v.QK.A); return o; })()
+}}
+// las ocho pruebas enteras, con su derrumbe la primera vez en «giro»
+js: __vg.qkOpen(0); __vg.qkCardClose(); __set('mesa'); __vg.qkGoTest(); __vg.tick(30,1/30); [__vg.QK.run.ph,document.getElementById('qkPlan').hidden,document.body.classList.contains('qkon')]
+shot: qk_peso
+js: __run(); [__vg.QK.A.card,__vg.QK.d.ok.mesa,document.getElementById('qkCardB').innerText.slice(0,120)]
+js: __vg.qkClose(); __vg.qkOpen(3); __vg.qkCardClose(); (A=>{ for(const a of A.D.c) a.fill(1); A.D.f=1; __vg.qkChanged(); __vg.qkGoTest(); })(__vg.QK.A); (r=>[r.ok,r.runs[0].fall.why,+r.runs[0].fall.t.toFixed(1)])(__vg.QK.run.T)
+js: (()=>{ let i=0; while(__vg.QK.run&&!__vg.QK.run.fall&&i++<600) __vg.tick(1,1/30); return i; })()
+shot: qk_giro
+tick: 24
+shot: qk_cae
+js: [__run(),__vg.QK.A.card,__vg.QK.d.ok.giro,document.getElementById('qkCardB').innerText.slice(0,330)]
+js: (()=>{ const v=__vg, o={}; v.qkClose(); for(let k=1;k<8;k++){ v.qkOpen(k); v.qkCardClose(); __set(v.QK_R[k].id); v.qkGoTest(); __run(); o[v.QK_R[k].id]=[v.QK.A.card,v.QK.d.ok[v.QK_R[k].id]]; v.qkClose(); } return [o,!!v.PRG.tro.pruebas8,JSON.parse(localStorage.getItem('vg_qk')).ok]; })()
+js: __vg.goDrone(); (o=>{ o.t.set(-1212,6,-300); o.r=95; o.yaw=1.2; o.pitch=0.6; })(__vg.orbit)
+tick: 10
+shot: qk_dron
+// el taller, con sus opciones
+js: __vg.qkOpen(8); __vg.qkCardClose(); __vg.qkCard('op'); document.querySelector('[data-qko="s.2"]').click(); document.querySelector('[data-qko="q.3"]').click(); (R=>[R.so,R.q,R.wind,document.getElementById('qkCardB').innerText.slice(0,160)])(__vg.QK_R[8])
+js: __vg.qkClose(); __vg.qkGo(2); __wait(700)
+js: [__vg.S.mode,Math.round(__vg.P.x-__vg.QK.st[2].X),Math.round(__vg.P.z-__vg.QK.st[2].Z)]
+// se choca con los muros y los pilares, y se anda por debajo
+js: (s=>{ const v=__vg, c=v.collide(s.X+5,s.Z+0.1,s.Y,0.35)||[]; return [Math.hypot(c[0]-s.X-5,c[1]-s.Z-0.1)>0.1,v.groundAt(s.X+2.5,s.Z+2,s.Y+0.5).toFixed(2),v.groundAt(s.X+2.5,s.Z+2,s.Y+15.2).toFixed(2)]; })(__vg.QK.st[2])
+// las casas: solar y reforma no aguantan tal cual; con su refuerzo, tres estrellas
+{{
+(()=>{ const v=__vg, o={}, F={solar:'0.2.6.0.2 0.3.6.0.2 0.4.6.0.2 0.5.6.0.2',escuela:'0.8.1.1.1 0.8.2.1.1 0.8.3.1.1 0.8.4.1.1 0.8.5.1.1',reforma:'0.1.3.0.1 0.2.3.0.1 0.11.14.0.2'}; for(let k=0;k<6;k++){ const R=v.AZ_R[k]; v.qkOpenHouse(k); v.qkCardClose(); const a=+v.QK.A.S.use.toFixed(2); v.qkGoTest(); window.__h=(window.__h||[]); o[R.id]=[a,v.QK.A.st]; if(v.QK.run) v.qkSkip(); if(F[R.id]){ v.QK.A.E=v.qkClean(R,v.QK.A.D,{w:F[R.id].split(' ').map(q=>q.split('.').map(Number)),p:[]}); v.qkChanged(); v.qkGoTest(); o[R.id].push(+v.QK.A.S.use.toFixed(2),v.QK.A.st,v.qkCostH(v.QK.A.E)); } v.qkClose(); } return o; })()
+}}
+js: __vg.azGo(); __wait(800)
+{{
+(()=>{ const v=__vg; for(let k=0;k<6;k++){ v.qkOpenHouse(k); v.qkCardClose(); v.qkGoTest(); if(!v.QK.run) return ['sin prueba',k]; __run(); v.qkClose(); } return [v.QK.d.hok,!!v.PRG.tro.casasfirmes]; })()
+}}
+// en la casa se toca un tramo de pared y un pilar
+{{
+(()=>{ const v=__vg; v.qkOpenHouse(4); v.qkCardClose(); v.qkPlot(); const A=v.QK.A, m=()=>document.getElementById('qkMsg').innerText, at=(x,z)=>v.qkTap(v.qkHit(A.v.ox+x*A.v.s,A.v.oy+z*A.v.s)), o=[]; A.E={w:[],p:[]}; v.qkChanged(); at(8,3); o.push(A.E.w.length,m()); at(8,3); o.push(A.E.w.length); at(4.5,1); o.push(m()); A.t='h'; at(1,3); o.push(A.E.w.length,m()); A.t='p'; at(11,4); o.push(A.E.p.length); A.t='b'; at(11,4); o.push(A.E.p.length); v.qkGoTest(); return o; })()
+}}
+js: (()=>{ let i=0; while(__vg.QK.run&&!__vg.QK.run.fall&&i++<200) __vg.tick(1,1/30); __vg.tick(16,1/30); return [i,__vg.QK.run&&__vg.QK.run.fall.why]; })()
+shot: qk_casa
+js: __run(); [__vg.QK.A.card,document.getElementById('qkCardB').innerText.slice(0,260)]
+js: __vg.qkCardClose(); __wait(150)
+shot: qk_casa_plano
+js: __vg.qkClose(); (s=>{ let n=0; s.g.traverse(m=>{ if(m.userData.qk) n++; }); return [n,__vg.QK.deb,document.body.classList.contains('qkon')]; })(__vg.AZ.st[4])
+// textos, mapa y leyenda
+js: ['pruebas','aprende','como'].map(t=>{ __vg.aqSheet(t); const x=document.getElementById('aqBody').innerText; return [t,x.length,/planta blanda/i.test(x),/Campo de pruebas|campo de pruebas/.test(x)]; })
+js: __vg.aqSheet('pruebas'); __wait(100)
+shot: qk_hoja
+js: document.getElementById('aqSheet').hidden=true; __vg.openModal('guia'); (x=>[/Campo de pruebas/.test(x),/undefined|NaN/.test(x)])(document.getElementById('modalBody')?document.getElementById('modalBody').innerText:document.body.innerText)
+// lo que llega roto se ignora
+js: (()=>{ const v=__vg, R=v.QK_R[3], b=[null,5,{c:'x'},{c:['9'.repeat(400),{}],x:[null],o:[9,-4,'a',{}]},{c:[['1']],z:['222222222222']}]; return b.map(q=>{ const D=v.qkDecode(R,q); return [v.qkCost(R,D),D.v,D.f]; }).concat([v.qkClean(v.AZ_R[4],v.azBase?v.AZ.d.p.escuela:null,{w:[[0,1,2],[9,9,9,9,9],['a',1,1,1,1],null],p:[[0,-4,3],[0,3,3]]})]); })()

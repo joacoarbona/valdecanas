@@ -1,0 +1,17 @@
+# Campo de pruebas en el móvil (390x844 y 844x390): plano, fichas y prueba sin salirse; botones de 36 px o más y texto sin cortar
+{{
+(()=>{ __vg.setPaused(true); window.$$=i=>document.getElementById(i); window.__m=()=>{ const o=[]; for(const e of document.querySelectorAll('#qkPlan *,#qkCard *,#qkHud *')){ if(!e.getClientRects().length||getComputedStyle(e).visibility==='hidden') continue; const r=e.getBoundingClientRect(); if(r.right>innerWidth+1||r.left<-1) o.push((e.id||e.tagName)+' '+Math.round(r.left)+'-'+Math.round(r.right)); if(e.tagName==='BUTTON'){ if(r.height<36) o.push('bajo '+(e.id||e.textContent)+' '+Math.round(r.height)); if(e.scrollWidth>e.clientWidth+1) o.push('cortado '+(e.id||e.textContent)); if(!e.closest('#qkCard')&&r.bottom>innerHeight+1) o.push('fuera '+(e.id||e.textContent)); } } const c=$$('qkC').getBoundingClientRect(), F=$$('qkF'), A=__vg.QK.A; return {mal:o,plano:[Math.round(c.width),Math.round(c.height)],vano:A&&A.v&&Math.round(A.v.s),rueda:F.scrollHeight>F.clientHeight+1}; }; window.__run=n=>{ let i=0; while(__vg.QK.run&&i<(n||1500)){ __vg.tick(1,1/30); i++; } return i; }; __vg.startDrop(); __vg.jumpFromPlane(); __vg.landNow(); __vg.setTOD('mediodia'); __vg.qkGo(); return new Promise(r=>setTimeout(()=>{ __vg.tick(20,1/30); __vg.qkOpen(7); __vg.qkPlot(); r(__m()); },800)); })()
+}}
+shot: qkm_idea
+js: (()=>{ const v=__vg; v.qkCardClose(); const A=v.QK.A; A.D.c.forEach(c=>c.fill(1)); A.D.x.forEach(c=>c[0]=1); A.D.z.forEach(c=>c[1]=2); A.D.f=2; v.qkChanged(); v.qkPlot(); return __m(); })()
+shot: qkm_plano
+js: __vg.qkCard('op'); __m()
+shot: qkm_op
+js: __vg.qkCardClose(); __vg.qkGoTest(); __vg.tick(100,1/30); [__m(),__vg.QK.run&&__vg.QK.run.ph]
+shot: qkm_prueba
+js: __run(); [__vg.QK.A.card,__m()]
+shot: qkm_nota
+js: __vg.qkClose(); __vg.qkOpenHouse(5); __vg.qkCardClose(); __vg.qkPlot(); __m()
+shot: qkm_casa
+js: __vg.qkClose(); __vg.aqSheet('pruebas'); (b=>[...b.querySelectorAll('button')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.textContent))(document.getElementById('aqBody'))
+shot: qkm_hoja
