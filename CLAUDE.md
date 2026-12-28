@@ -236,7 +236,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Límites**: 20 casas a la vez entre todos; no dibujan dos el mismo plano a la vez; al salir de la sala, las casas de los demás dejan de verse (cada uno guarda las suyas). La parcela libre del barrio (`mia`) y los encargos siguen viéndose en «Obras de la sala», un amigo cada vez. Sin probar con niños ni en un móvil de verdad.
 - **Rendimiento**: 20 casas de dos plantas, 173.000 triángulos, unos 23 ms por casa al levantarla; los muebles no se dibujan a más de 95 m.
 - **Pruebas**: `steps/parcelas.txt` (ms.py), `steps/parcelas_movil.txt` (390x844 y 844x390) y `steps/mp_parcelas.txt` (mp2.py). Los tres en `.src` con `mkst.py`.
-- **Publicado** (28-dic): repo y artefacto de Valdecañas de la tabla (versión 1798495428-9cc0, solo `index.html`). joaco.org: PR #89 de `joacoarbona/Master` (rama `valdecanas-parcelas`), pendiente de su sí.
+- **Publicado** (28-dic): repo y artefacto de Valdecañas de la tabla (versión 1798495428-9cc0, solo `index.html`). joaco.org: PR #89 de `joacoarbona/Master` (rama `valdecanas-parcelas`), fusionado el 28-dic con el sí de Joaquín (Vercel `success`).
 
 ## Arreglo del 28-dic (noche): salir del plano de una casa y verla por fuera
 
