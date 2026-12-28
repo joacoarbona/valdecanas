@@ -127,7 +127,7 @@ function sunNow(date){ // low-precision solar ephemeris (good to a fraction of a
   const E=-Math.cos(dec)*Math.sin(H), N=Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(H), U=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H);
   return {elev:Math.asin(Math.max(-1,Math.min(1,U)))/rad, dir:new V3(E,U,-N).normalize()};
 }
-const TOD_PRESETS={manana:[22,112],mediodia:[41,190],tarde:[11,252],puesta:[3.5,250,{sun:0.79,hemi:0.75}],noche:[-26,300]};
+const TOD_PRESETS={manana:[22,112],mediodia:[41,190],tarde:[11,252],azdia:[34,205],puesta:[3.5,250,{sun:0.79,hemi:0.75}],noche:[-26,300]};
 const TODK=[-18,-8,-2,3,10,25,60];
 const TODC={
   zen:['#050b18','#0d1931','#2a3e66','#4c76ab','#5d90c4','#6b9dcc','#6b9dcc'],

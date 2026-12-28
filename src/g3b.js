@@ -572,6 +572,7 @@ function thirdPerson(dist,pitch,height,shoulder){
   camT.pos.set(px,py,pz); camT.look.set(tx+f[0]*2.5,ty+0.1,tz+f[1]*2.5);
 }
 function updateCamera(dt){
+  if(azvOn()&&azvCam(dt)) return;   // el plano de una casa abierto, con la casa vista por fuera
   if(S.mode==='menu'||S.mode==='drone'||S.mode==='view'||S.mode==='photo'){
     if(orbit.tT){ orbit.t.lerp(orbit.tT,1-Math.exp(-dt*2.2)); orbit.r+=(orbit.tR-orbit.r)*(1-Math.exp(-dt*2.2)); if(orbit.t.distanceTo(orbit.tT)<1&&Math.abs(orbit.r-orbit.tR)<2) orbit.tT=null; }
     if(orbit.auto && !reduceMotion) orbit.th+=dt*(S.mode==='menu'?0.035:0.05);
