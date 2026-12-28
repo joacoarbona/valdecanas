@@ -19,7 +19,7 @@ function nvFlakesBuild(){ const N=2400, pos=new Float32Array(N*3), sp=new Float3
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
   const tex=canvasTex(32,32,(c,w,h)=>{ const gr=c.createRadialGradient(16,16,0,16,16,16); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(0.45,'rgba(255,255,255,0.75)'); gr.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=gr; c.fillRect(0,0,w,h); });
   const P0=new THREE.Points(geo,new THREE.PointsMaterial({size:0.16,map:tex,transparent:true,depthWrite:false,color:Cc('#ffffff'),opacity:0.95})); P0.frustumCulled=false; NV.grp.add(P0); NV.fl={P:P0,pos,sp,N,cx:0,cy:0,cz:0}; }
-function nvFlakesTick(dt,T){ const F=NV.fl; if(!F) return; const c=camera.position, on=NV.snow>0.05&&!S.interior; F.P.visible=on; if(!on) return; const p=F.pos;
+function nvFlakesTick(dt,T){ const F=NV.fl; if(!F) return; const c=camera.position, on=NV.snow>0.05&&!S.interior&&!AZ.in; F.P.visible=on; if(!on) return; const p=F.pos;
   for(let i=0;i<F.N;i++){ const j=i*3; p[j+1]-=F.sp[i]*dt; p[j]+=Math.sin(T*0.6+i*1.7)*0.35*dt; p[j+2]+=Math.cos(T*0.5+i*2.3)*0.3*dt;
     let dx=p[j]-c.x; if(dx>35) p[j]-=70; else if(dx<-35) p[j]+=70; let dz=p[j+2]-c.z; if(dz>35) p[j+2]-=70; else if(dz<-35) p[j+2]+=70; let dy=p[j+1]-c.y; if(dy<-18) p[j+1]+=36; else if(dy>18) p[j+1]-=36; }
   F.P.geometry.attributes.position.needsUpdate=true; F.P.material.opacity=0.95*Math.min(1,NV.snow*1.5); }

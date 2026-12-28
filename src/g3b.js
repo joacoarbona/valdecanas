@@ -731,8 +731,8 @@ function computeAction(){
     if(!k && !P.swim){ const sb=scNear(); if(sb){ k='enterHouse'; ref=sb; label=scSpec(sb).ent; } }
     if(!k && !P.swim&&HR.ok){ const q=hrNear(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
     if(!k && !P.swim){ const vb=villaNear(P.x,P.z); if(vb){ k='enterHouse'; ref=vb; label=csIs(vb)?'Entrar en casa':'Entrar'; } }
-    if(!k && !svOn() && !bqAct() && g.hole>=0 && g.ballVisible){ k='goBall'; label=goLabel(k,'Ir a la bola'); }
-    if(!k && !svOn() && !bqAct() && g.hole<0 && g.next>=0){ k='goTee'; ref=g.next; label=goLabel(k,'Ir al tee '+W.HOLES[g.next].n); }
+    if(!k && !svOn() && !bqAct() && !AZ.in && g.hole>=0 && g.ballVisible){ k='goBall'; label=goLabel(k,'Ir a la bola'); }
+    if(!k && !svOn() && !bqAct() && !AZ.in && g.hole<0 && g.next>=0){ k='goTee'; ref=g.next; label=goLabel(k,'Ir al tee '+W.HOLES[g.next].n); }
   }
   actKind=k; actRef=ref; const b=$('bAct'); b.hidden=!k; if(k && b.textContent!==label) b.textContent=label;
   const arm=!!k&&GOB.k===k&&GOB.arm>performance.now(); if(b.classList.contains('confirm')!==arm) b.classList.toggle('confirm',arm);
@@ -783,6 +783,7 @@ function statusText(){
     else if(S.interior&&S.interior.school){ t=scIsGr(S.interior.b)?'Casterton Grange':'Colegio · '+(WP.school.n||''); s=interiorRoomName()+' · planta baja · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te deja en la entrada'; }
     else if(S.interior&&S.interior.casa){ t='Nuestra casa · CB26'; s=interiorRoomName()+' · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te deja en la puerta'; }
     else if(S.interior){ t=WP.T.House+' · '+S.interior.th.n; s=interiorRoomName()+' · '+Math.round(S.interior.b.area)+' m² · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te devuelve al jardín'; }
+    else if(AZ.rm){ t=AZ_TX[AZ.rm.s.R.id].n; s=azRoomTxt(); }
     else if(luInfoNow()){ const b=LUI.b; t=luIcon(b)+' '+luInfoName(b); s=luInfoLine(b); }
     else { const C=W.COURSES[S.course]||W.COURSES[0], played=playedIn(C); s=played?('Tarjeta'+(W.MULTI?' '+C.short:'')+': '+played+' de '+C.holes.length+' hoyos'):(W.MULTI?C.name+' · ':'')+'Ve a un tee para jugar o busca las bolas doradas'; if(P.swim) s='Nadando · Saltar para impulsarte'; } }
   $('stTitle').textContent=t; $('stSub').textContent=s; $('stGold').textContent='Bolas doradas '+S.gold.size+'/'+GOLD.length;

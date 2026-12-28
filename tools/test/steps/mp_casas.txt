@@ -1,0 +1,27 @@
+# Las obras de la sala: B termina un encargo, A lo oye, ve sus casas y sus retos en la isla, entra en una, aplaude y vuelve a las suyas
+A: (async()=>{ const v=__vg; v.S.name='Ana'; await v.mpJoin('CASA02'); v.setPaused(true); v.azGo(); return 1; })()
+B: (async()=>{ const v=__vg; v.S.name='Berto'; await v.mpJoin('CASA02'); v.setPaused(true); return 1; })()
+wait: 3500
+B: (()=>{ const v=__vg,R=v.AZ_R[0],D=v.azNew(R),P=(...a)=>v.azPaint(R,D,...a); v.tick(5,1/30); P(0,0,0,3,2,'s'); P(0,4,0,5,2,'k'); P(0,0,3,2,5,'d'); P(0,3,3,4,4,'b'); D.o=[[0,0,1,1,0],[0,4,1,1,1],[0,1,3,0,0],[0,3,3,0,0],[0,1,0,0,3],[0,4,0,0,2],[0,0,4,1,2]]; v.azNorm(R,D); v.azOpen(0); v.azCardClose(); v.AZ.A.D=D; v.azChanged(); v.azReview(); const st=v.AZ.A.C.st; v.azClose(); v.aqOpen(0); v.aqCardClose(); v.aqAddBar([0,0],[2,2]); v.aqClose(); return st; })()
+wait: 1500
+A: (()=>{ const v=__vg; v.tick(5,1/30); v.aqSheet('sala'); return [document.getElementById('mpFeed').innerText.slice(-80),document.getElementById('aqBody').innerText.slice(-120)]; })()
+wait: 1800
+shot: A mpz_sala
+A: (()=>{ const t=document.getElementById('aqBody').innerText.slice(-80); document.querySelector('[data-azp]').click(); return t; })()
+wait: 2000
+A: (()=>{ const v=__vg; v.tick(45,1/30); const s=v.AZ.st[0]; return {ve:v.AZ.vw&&v.AZ.vw.n,casa:!!s.g,cinco:!!v.AZ.st[1].g,barras:v.AZ.vw&&Object.keys(v.AZ.vw.b),mias:v.AZ.d.p.cabana?v.AZ.d.p.cabana.r.length:0,hoja:document.getElementById('aqSheet').hidden}; })()
+A: (()=>{ const v=__vg,s=v.AZ.st[0],P=v.P; v.setMode('walk'); P.x=s.X+2; P.z=s.Z+s.R.h+5; P.y=s.Y; P.onGround=true; P.vx=P.vy=P.vz=0; v.camS.yaw=P.yaw=-Math.PI/2; v.camS.pitch=0.05; v.S.snap=true; v.tick(6,1/30); const q=v.azNear(); return q&&[q.k,q.label]; })()
+shot: A mpz_obra
+A: (()=>{ const v=__vg,o=[]; v.doAction(); v.tick(3,1/30); const q=v.azNear(); o.push(q&&q.label); const s=v.AZ.st[0],P=v.P; P.x=s.X+2; P.z=s.Z+1.5; P.y=s.Y+0.1; v.tick(3,1/30); o.push(v.AZ.in); return o; })()
+wait: 1000
+B: (()=>{ __vg.tick(3,1/30); return document.getElementById('toastB').textContent+' · '+document.getElementById('toastS').textContent; })()
+# datos rotos o enormes de un amigo no rompen nada
+B: (()=>{ const v=__vg; v.mpSend({t:'aqd',p:{cabana:{f:['9*99999;',5],r:'zzz',o:7,s:null},cinco:5,nada:1},b:{puente:[[1],['a',0,0,0,0],[0,0,99,99,1]],torre:'x'},o:{cabana:['a',2]},a:{puente:77}}); v.mpSend({t:'aqv',k:'constructor'}); v.mpSend({t:'aqn',k:'__proto__',s:9e9}); return 1; })()
+wait: 1200
+A: (()=>{ const v=__vg; v.tick(10,1/30); return [v.AZ.vw&&v.AZ.vw.n,v.AZ.vw&&Object.keys(v.AZ.vw.p).length,v.AZ.vw&&JSON.stringify(v.AZ.vw.b),!!v.AZ.st[0].g]; })()
+A: (()=>{ const v=__vg; v.azOpen(0); const r=[v.AZ.vw===null,v.AZ.A.D.r.length]; v.azClose(); v.azAsk([...v.MP.peers.keys()][0]); return r; })()
+wait: 1500
+B: (()=>{ __vg.mpLeave(); return 1; })()
+wait: 3500
+A: (()=>{ const v=__vg; v.tick(3,1/30); return [v.AZ.vw===null,document.getElementById('toastB').textContent]; })()
+
