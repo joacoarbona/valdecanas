@@ -1,0 +1,62 @@
+# Las parcelas (PV1): isla, sitios, varias casas, nombre, entrar, guardar, hoja, mapa y textos
+js: localStorage.clear(); 1
+js: __vg.startDrop(); __vg.jumpFromPlane(); __vg.landNow(); 1
+{{
+js: (()=>{ const v=__vg,o=v.UB.o,W=v.W; let agua=1e9; for(let x=o[0]-60;x<=o[0]+60;x+=6) for(let z=o[1]-56;z<=o[1]+56;z+=6) agua=Math.min(agua,-W.terrain(x,z)); const st=v.AZ.st.slice(v.UB_K0); let pisa=0; for(const a of st) for(const b of st) if(a!==b&&a.X<b.X+20&&b.X<a.X+20&&a.Z<b.Z+16&&b.Z<a.Z+16) pisa++; return {parcelas:st.length,fondoMin:+agua.toFixed(1),pisan:pisa,suelo:[...new Set(st.map(s=>+v.groundAt(s.X+9,s.Z+7,20).toFixed(2)))],calle:[...new Set(st.map(s=>+v.groundAt(s.sx,s.sz+1.8,20).toFixed(2)))]}; })()
+}}
+# qué hay del juego dentro del rectángulo de la isla que no sea de la isla
+{{
+js: (()=>{ const v=__vg,o=v.UB.o,L={}; const V=new THREE.Vector3(); v.scene.traverse(m=>{ if(!m.isMesh&&!m.isPoints&&!m.isSprite) return; if(!m.geometry) return; if(!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); const r=m.geometry.boundingSphere.radius; if(!(r<45)) return; V.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld); if(Math.abs(V.x-o[0])<62&&Math.abs(V.z-o[1])<58&&V.y<60){ const k=m.type+' r'+r.toFixed(1)+' y'+V.y.toFixed(0); L[k]=(L[k]||0)+1; } }); return Object.entries(L).slice(0,40); })()
+}}
+js: __vg.ubGo(); new Promise(r=>setTimeout(()=>r(1),900))
+tick: 40
+js: [__vg.S.mode,+__vg.P.x.toFixed(1),+__vg.P.z.toFixed(1),document.getElementById('toastB').textContent]
+shot: pv_llegada
+{{
+js: (()=>{ window.__cas=(k,n,t,seed)=>{ const v=__vg,R=v.AZ_R[v.UB_K0+k],D=v.azNew(R),P=(...a)=>v.azPaint(R,D,...a); v.azOpen(v.UB_K0+k); v.azCardClose(); const w=8+seed%7; P(0,1,1,w,6,'s'); P(0,1,7,5,12,'k'); P(0,6,7,w,9,'h'); P(0,6,10,w,12,'d'); if(seed%2){ P(1,1,1,w,6,'d'); D.st=[2,2,0]; } D.o=[[0,3,1,0,2],[0,5,1,0,3],[0,3,7,0,1],[0,7,7,0,1],[0,8,10,0,0],[0,w,13,0,2],[0,2,13,0,0],[0,3,13,0,2],[1,4,1,0,2],[1,5,1,0,2],[1,6,1,0,2],[1,7,1,0,2],[1,6,7,0,2]]; D.s=[seed%5,seed%3,seed%4]; v.azNorm(R,D); v.AZ.A.D=D; v.azChanged(); if(n) v.ubRename(k,n); const s=v.azSt(v.UB_K0+k); v.azClose(true); return [s.ub,v.AZ.d.p['u'+(k+1)].r.length]; }; return [__cas(7,'Casa de Miguel',0,3),__cas(6,'',0,4),__cas(8,'La cabaña azul',0,5),__cas(2,'Casa del lago',0,7),__cas(12,'<b>Mal</b> nombre "raro" larguísimo',0,8)]; })()
+}}
+tick: 60
+{{
+js: (()=>{ const v=__vg; return v.AZ.st.slice(v.UB_K0).filter(s=>s.ow).map(s=>[s.ub,v.ubName(s.ow),!!s.g,s.wl.length,s.bs===undefined]); })()
+}}
+{{
+js: (()=>{ const v=__vg,s=v.azSt(v.UB_K0+7),P=v.P; v.S.mode==='walk'||v.setMode('walk'); P.x=s.X+22; P.z=s.Z+24; P.y=v.groundAt(P.x,P.z,8); P.vx=P.vy=P.vz=0; P.onGround=true; v.camS.yaw=P.yaw=-2; v.camS.pitch=0.18; v.S.snap=true; v.setTOD('tarde'); v.tick(40,1/30); return 1; })()
+}}
+shot: pv_calle
+# junto a su puerta: entrar; dentro: cambiar el plano; en una libre: construir
+{{
+js: (()=>{ const v=__vg,P=v.P,o=[],put=(x,z)=>{ P.x=x; P.z=z; P.y=v.groundAt(x,z,4.4); P.vx=P.vy=P.vz=0; P.onGround=true; v.tick(4,1/30); }; const s=v.azSt(v.UB_K0+7); put(s.X+2.5,s.Z+14.4); o.push(v.azNear()&&v.azNear().label); put(s.X+2.5,s.Z+11.5); o.push(v.AZ.in,v.azNear()&&v.azNear().label); const f=v.AZ.st[v.UB_K0+13]; put(f.sx,f.sz+1.5); o.push(v.AZ.in,v.azNear()&&v.azNear().label); return o; })()
+}}
+js: __vg.doAction(); [__vg.AZ.A.R.id,document.getElementById('azT').textContent,!!document.getElementById('ubNm')]
+js: (()=>{ const e=document.getElementById('ubNm'); e.focus(); e.value='Mi torre'; e.oninput(); e.dispatchEvent(new KeyboardEvent('keydown',{key:'r',code:'KeyR',bubbles:true})); return [__vg.AZ.A.card,__vg.AZ.d.m[13]]; })()
+shot: pv_ficha
+js: __vg.azCardClose(); document.getElementById('azT').textContent
+js: __vg.azClose(); [__vg.AZ.d.t[13]===undefined,__vg.azSt(__vg.UB_K0+13).ow]
+# revisar: habitable, monedas y trofeo a la quinta
+{{
+js: (()=>{ const v=__vg,r=[]; for(const k of [7,6,8,2,12]){ v.azOpen(v.UB_K0+k); v.azCardClose(); v.azReview(); r.push(v.AZ.A.C.ok?1:v.AZ.A.C.L.filter(e=>!e.ok).map(e=>e.why)); v.azClose(true); } return [r,Object.keys(v.AZ.d.v).length,!!v.PRG.tro.calle]; })()
+}}
+js: __vg.aqSheet('parcelas'); document.getElementById('aqBody').innerText
+shot: pv_hoja
+js: document.querySelector('[data-ubo]').click(); const _r=[__vg.AZ.A.R.id,document.getElementById('aqSheet').hidden]; __vg.azClose(true); _r
+# ¿se sostiene? con una casa de las parcelas
+js: __vg.qkOpenHouse(__vg.UB_K0+7); const _q=[!!__vg.QK.A,document.getElementById('qkPlan').hidden]; __vg.qkClose(); _q
+js: __vg.aqSheet('como'); const _t=document.getElementById('aqBody').innerText; document.getElementById('aqSheet').hidden=true; [_t.includes('Las parcelas'),_t.includes('Trozo de suelo'),_t.includes('casa de un amigo')]
+js: __vg.showMap(); 1
+shot: pv_mapa
+js: __vg.hideMap(); 1
+# los encargos siguen igual
+js: __vg.azOpen(5); __vg.azCardClose(); const _e=[document.getElementById('azT').textContent,__vg.azSt(5).R.id]; __vg.azClose(true); _e
+js: const _g=JSON.parse(localStorage.getItem('valdecanas_vg_az')||localStorage.getItem('vg_az')||Object.entries(localStorage).find(e=>e[0].includes('vg_az')&&e[1][0]==='{')[1]); [Object.keys(_g.p),_g.t&&Object.keys(_g.t),_g.m]
+# cuenta de sitios: la más antigua manda y las demás a la libre más cercana; llena, las que no caben
+{{
+js: (()=>{ const v=__vg,p=v.ubPlace; const a=p([{id:'b',k:3,s:20},{id:'a',k:3,s:10},{id:'a',k:4,s:30}],20,5); const L=[]; for(let i=0;i<23;i++) L.push({id:'z'+i,k:i%7,s:100-i}); const b=p(L,20,5), c=p(L.slice().reverse(),20,5); return [a.at.map((e,i)=>e?i+e.id+e.k:'').filter(Boolean),b.at.filter(Boolean).length,b.hid.length,JSON.stringify(b)===JSON.stringify(c)]; })()
+}}
+# veinte casas a la vez: tiempo de levantarlas y triángulos
+{{
+js: (()=>{ const v=__vg; for(let k=0;k<20;k++) if(!v.AZ.d.p['u'+(k+1)]||!v.AZ.d.p['u'+(k+1)].r.length) __cas(k,'',0,k+3); const t=performance.now(); v.tick(45,1/30); let tri=0,mal=0; for(const s of v.AZ.st.slice(v.UB_K0)){ if(!s.g) mal++; else s.g.traverse(m=>{ if(m.geometry&&m.geometry.index) tri+=m.geometry.index.count/3*(m.count||1); }); } const M=v.AZ.st[v.UB_K0]; const u=performance.now(); for(let i=0;i<10;i++) v.azRaise(M,false); return {ms:Math.round(performance.now()-t),mal,tri:Math.round(tri),una:Math.round((performance.now()-u)/10)}; })()
+}}
+{{
+js: (()=>{ const v=__vg,P=v.P,o=v.UB.o; P.x=o[0]+0.5; P.z=o[1]+44; P.y=v.groundAt(P.x,P.z,8); v.goDrone(); Object.assign(v.orbit,{}); v.setMode('walk'); v.camS.yaw=P.yaw=-Math.PI/2; v.camS.pitch=0.35; v.S.snap=true; v.tick(30,1/30); return 1; })()
+}}
+shot: pv_llena

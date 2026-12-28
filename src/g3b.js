@@ -775,7 +775,7 @@ function statusText(){
     else if(S.interior&&S.interior.magia){ t=S.interior.th.n; s=mcInLine(); }
     else if(S.interior&&S.interior.casa){ t='Nuestra casa · CB26'; s=interiorRoomName()+' · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te deja en la puerta'; }
     else if(S.interior){ t=WP.T.House+' · '+S.interior.th.n; s=interiorRoomName()+' · '+Math.round(S.interior.b.area)+' m² · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te devuelve al jardín'; }
-    else if(AZ.rm){ t=AZ_TX[AZ.rm.s.R.id].n; s=azRoomTxt(); }
+    else if(AZ.rm){ t=(AZ.rm.s.ow?ubName(AZ.rm.s.ow):AZ_TX[AZ.rm.s.R.id].n); s=azRoomTxt(); }
     else if(luInfoNow()){ const b=LUI.b; t=luIcon(b)+' '+luInfoName(b); s=luInfoLine(b); }
     else { const C=W.COURSES[S.course]||W.COURSES[0], played=playedIn(C); s=played?('Tarjeta'+(W.MULTI?' '+C.short:'')+': '+played+' de '+C.holes.length+' hoyos'):(W.MULTI?C.name+' · ':'')+'Ve a un tee para jugar o busca las bolas doradas'; if(P.swim) s='Nadando · Saltar para impulsarte'; } }
   $('stTitle').textContent=t; $('stSub').textContent=s; $('stGold').textContent='Bolas doradas '+S.gold.size+'/'+GOLD.length;

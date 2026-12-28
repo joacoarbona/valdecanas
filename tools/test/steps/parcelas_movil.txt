@@ -1,0 +1,19 @@
+# Las parcelas en el móvil: hoja, ficha con el nombre, plano y botones (390x844 y 844x390)
+js: localStorage.clear(); __vg.startDrop(); __vg.jumpFromPlane(); __vg.landNow(); __vg.setTOD('mediodia'); 1
+js: window.__sale=q=>[...document.querySelectorAll(q)].filter(e=>e.offsetParent&&(r=>r.width&&(r.left<-1||r.right>innerWidth+1))(e.getBoundingClientRect())).map(e=>e.id||e.textContent.slice(0,20)); 1
+js: __vg.ubGo(); new Promise(r=>setTimeout(()=>r(1),900))
+tick: 30
+js: __vg.aqSheet('parcelas'); [__sale('#aqSheet button:not([data-aqt])'),Math.min(...[...document.querySelectorAll('.ubfr button')].map(b=>b.offsetHeight))]
+shot: pvm_hoja
+js: document.querySelector('[data-ubo]').click(); [__sale('#azCard *'),document.getElementById('ubNm').offsetHeight,parseFloat(getComputedStyle(document.getElementById('ubNm')).fontSize)]
+shot: pvm_ficha
+js: js: (()=>{ const v=__vg; v.azCardClose(); v.ubRename(0,'Casa de Joaquín'); v.azPaint(v.AZ.A.R,v.AZ.A.D,0,1,1,9,7,'s'); v.AZ.A.D.o=[[0,3,8,0,0],[0,5,8,0,3],[0,6,8,0,3],[0,4,1,0,2]]; v.azChanged(); return 1; })()
+js: new Promise(r=>setTimeout(()=>r(1),500))
+tick: 30
+js: [__sale('#azPlan button'),document.getElementById('azT').textContent,document.getElementById('azT').scrollWidth<=document.getElementById('azT').clientWidth+1]
+shot: pvm_plano
+js: __vg.azEnter(); new Promise(r=>setTimeout(()=>r(1),900))
+tick: 20
+js: [__vg.AZ.in,__vg.azNear()&&__vg.azNear().label]
+shot: pvm_dentro
+
