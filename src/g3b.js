@@ -498,7 +498,7 @@ function updateWalk(dt){
   if(mag>0.93) P.stickHold+=dt; else P.stickHold=0;
   const sprint=!P.swim && (P.sprintLock||inp.keys.ShiftLeft||inp.keys.ShiftRight||P.stickHold>0.35) && mag>0.3;
   P.sprint=sprint;
-  const speed=(P.swim?3.4:(sprint?10.5:6.8)*Math.min(1,mag*1.15))*(EP.on?epSpeedK(sprint,dt):1);
+  const speed=(P.swim?3.4:(sprint?10.5:6.8)*Math.min(1,mag*1.15))*(EP.on?epSpeedK(sprint,dt):1)*mcSpeedK();
   const tvx=wx/wl*speed*(mag>0.08?1:0), tvz=wz/wl*speed*(mag>0.08?1:0);
   const acc=(P.onGround||P.swim)?38:9; const dvx=tvx-P.vx, dvz=tvz-P.vz, dl=Math.hypot(dvx,dvz), mxd=acc*dt;
   if(dl>mxd){ P.vx+=dvx/dl*mxd; P.vz+=dvz/dl*mxd; } else { P.vx=tvx; P.vz=tvz; }
@@ -584,7 +584,7 @@ function updateCamera(dt){
   else if(S.mode==='glide'){ thirdPerson(8,camS.pitch,1.6,0); k=7; }
   else if(S.mode==='walk'){ if(S.interior&&camS.fp){ const cp=Math.cos(camS.pitch), sp=Math.sin(camS.pitch), ey=P.y+1.6; camT.pos.set(P.x,ey,P.z); camT.look.set(P.x+Math.cos(camS.yaw)*cp*4,ey-sp*4,P.z+Math.sin(camS.yaw)*cp*4); k=30; }
     else if(bqFpOn()){ const cp=Math.cos(camS.pitch), sp=Math.sin(camS.pitch), ey=P.y+(P.swim?1.75:1.62); camT.pos.set(P.x,ey,P.z); camT.look.set(P.x+Math.cos(camS.yaw)*cp*4,ey-sp*4,P.z+Math.sin(camS.yaw)*cp*4); k=1e4; }
-    else if(S.interior){ thirdPerson(3.0,clamp(camS.pitch,0.02,0.55),1.45,0.25); k=12; } else { thirdPerson(camS.dist,camS.pitch,P.swim?1.75:1.55,0.45); k=14; } }
+    else if(S.interior){ thirdPerson(3.0,clamp(camS.pitch,0.02,0.55),1.45,0.25); k=12; } else if(mcDuelOn()){ thirdPerson(4.6,0.17,1.75,viewW()<viewH()?0.7:1.25); k=12; } else if(MC.sc){ thirdPerson(camS.dist*0.42,Math.max(0.1,camS.pitch),0.55,0.12); k=14; } else { thirdPerson(camS.dist,camS.pitch,P.swim?1.75:1.55,0.45); k=14; } }
   else if(S.mode==='racket'){ racketCam(); k=5; }
   else if(S.mode==='replay'){ k=3.2; }
   else if(S.mode==='rround'){ k=2.4; }
@@ -704,7 +704,7 @@ function computeAction(){
   else if(m==='pas'){ k='pasOff'; label='Bajarte'; }
   else if(m==='walk'&&EP.on&&epRacing()){ }
   else if(m==='walk'&&TG.on&&TG.g&&TG.g.phase!=='lobby'&&TG.g.phase!=='end'){ const q=tgAct(); if(q){ k=q.k; ref=q.ref; label=q.label; } }
-  else if(m==='walk'&&S.interior){ const h=S.interior.hotel?hxActIn():S.interior.school?scActIn():null; if(h){ k=h.k; label=h.label; ref=h.ref; } else { k='exitHouse'; label='Salir'; } }
+  else if(m==='walk'&&S.interior){ const h=S.interior.hotel?hxActIn():S.interior.school?scActIn():S.interior.magia?mcActIn():null; if(h){ k=h.k; label=h.label; ref=h.ref; } else { k='exitHouse'; label='Salir'; } }
   else if(m==='walk'&&HX.sit){ k='hxStand'; label='Levantarte'; }
   else if(m==='walk'){
     const g=S.g;
@@ -773,6 +773,7 @@ function statusText(){
   else if(m==='team'){ const q=tqStatus(); t=q[0]; s=q[1]; }
   else if(m==='ox'){ const q=oxStatus(); t=q[0]; s=q[1]; }
   else if(m==='sled'){ const q=snStatus(); t=q[0]; s=q[1]; }
+  else if(m==='pas'&&PAS.kind==='broom'&&PAS.q&&PAS.q.v.drag){ t=mcPasT(); s=mcPasS(); }
   else if(m==='pas'&&PAS.kind==='broom'&&PAS.q){ t='De pasajero · escoba'; s=PAS.name+' vuela · Acción o Saltar: bajarte'+(PAS.q.v.gnd?'':' (en el aire, saltas con planeador)'); }
   else if(m==='pas'&&PAS.kind==='fly'&&PAS.q){ t='De pasajero · '+FL_T[PAS.q.v.type].n; s=PAS.name+' pilota · Acción o Saltar: bajarte'+(PAS.q.v.gnd?'':' (en el aire, saltas con planeador)'); }
   else if(m==='jet'){ const J=P.jet, V=WCR[J&&J.type||'jet']; t=V.n; if(V.sail&&J){ const w=J.wind||lakeWind(); s=fmt(Math.abs(J.v)*3.6)+' km/h · viento '+fmt(w.sp*3.6)+' km/h del '+windFromName(w.a)+' · '+sailName(J.th||0)+(J.type==='kite'?' · Saltar: salto (récord '+fmt(LAKE.rec,1)+' m)':''); } else s=fmt(Math.abs(J?J.v:0)*3.6)+' km/h · Bajar junto al muelle te deja en él; lejos, nadando'; }
@@ -781,6 +782,7 @@ function statusText(){
   else { const g=S.g; if(g.hole>=0){ const H=hole(); t=holeLabel(H)+' · Par '+H.par; s='Golpe '+(g.cur+1)+' · '+fmt(distToPin())+' m de la bola a la bandera'; }
     else if(S.interior&&S.interior.hotel){ t='Hotel '+S.interior.th.n; s=interiorRoomName()+' · planta baja · '+(camS.fp?'1ª persona':'3ª persona')+' (C)'; }
     else if(S.interior&&S.interior.school){ t=scIsGr(S.interior.b)?'Casterton Grange':'Colegio · '+(WP.school.n||''); s=interiorRoomName()+' · planta baja · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te deja en la entrada'; }
+    else if(S.interior&&S.interior.magia){ t=S.interior.th.n; s=mcInLine(); }
     else if(S.interior&&S.interior.casa){ t='Nuestra casa · CB26'; s=interiorRoomName()+' · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te deja en la puerta'; }
     else if(S.interior){ t=WP.T.House+' · '+S.interior.th.n; s=interiorRoomName()+' · '+Math.round(S.interior.b.area)+' m² · '+(camS.fp?'1ª persona':'3ª persona')+' (C) · Salir te devuelve al jardín'; }
     else if(AZ.rm){ t=AZ_TX[AZ.rm.s.R.id].n; s=azRoomTxt(); }
@@ -858,7 +860,7 @@ function legendHTML(layer){
   if(layer==='plano') return '<div class="legend">'+LEG_PLAN.map(([k,n])=>'<div><i style="background:'+MAPCOL[k]+'"></i>'+n+'</div>').join('')+sym+'</div>';
   return '<p class="note" style="margin:6px 0">'+(WP.T.photoSrc||'Fondo: foto aérea real (PNOA, Instituto Geográfico Nacional). ')+WP.T.photoNote+'</p><div class="legend">'+sym+'</div>';
 }
-function setLayer(l){ mapLayer=l; store.set('vg_layer',l); $('lyFoto').classList.toggle('on',l!=='plano'); $('lyPlano').classList.toggle('on',l==='plano'); const inside=!!S.interior; $('mapHead').querySelector('h2').textContent=inside?(S.interior.school?scSpec(S.interior.b).plan:S.interior.hotel?'Plano del hotel (planta baja)':S.interior.casa?'Plano de nuestra casa (CB26)':'Plano de la '+WP.T.house):WP.T.mapTitle+(W.MULTI?' · '+courseOf().name:''); $('mapHead').querySelector('.seg').hidden=inside; $('mapClear').hidden=inside;
+function setLayer(l){ mapLayer=l; store.set('vg_layer',l); $('lyFoto').classList.toggle('on',l!=='plano'); $('lyPlano').classList.toggle('on',l==='plano'); const inside=!!S.interior; $('mapHead').querySelector('h2').textContent=inside?(S.interior.school?scSpec(S.interior.b).plan:S.interior.hotel?'Plano del hotel (planta baja)':S.interior.magia?mcPlanT():S.interior.casa?'Plano de nuestra casa (CB26)':'Plano de la '+WP.T.house):WP.T.mapTitle+(W.MULTI?' · '+courseOf().name:''); $('mapHead').querySelector('.seg').hidden=inside; $('mapClear').hidden=inside;
   $('mapLegend').innerHTML=inside?planLegendHTML():legendHTML(l)+'<p class="note">Toca el mapa para poner una marca naranja; aparece como una luz '+WP.T.where+'. Barra de escala: '+fmt(WP.scaleBar||200)+' m.'+(W.MULTI?' Con números, los tees del recorrido elegido ('+courseOf().name+'); en línea fina, los otros recorridos.':'')+'</p>'; drawBigMap(); }
 function showMap(){ S.overlay=true; $('mapOv').hidden=false; setLayer(mapLayer); }
 function hideMap(){ S.overlay=false; $('mapOv').hidden=true; }

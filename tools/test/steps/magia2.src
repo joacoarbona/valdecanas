@@ -1,0 +1,108 @@
+# M2 (Noche de Magia, solo Valdecañas): el colegio por dentro, ingredientes, caldero y las seis pociones, Tajo (sopa, montar, volar, soplar, bajarse, dos misiones), duelos con los cuatro, hoja, mapa, leyenda, guía y plano
+js: __vg.setPaused(true)
+{{
+(()=>{ window.__w=ms=>new Promise(r=>setTimeout(r,ms)); const v=__vg, $=id=>document.getElementById(id); window.__t=(n)=>v.tick(n,1/30);
+  window.__at=(u,w,U,W_)=>{ const p=v.maW(u,w), q=v.maW(U===undefined?0:U,W_===undefined?-12:W_), P=v.P; P.x=p[0]; P.z=p[1]; P.y=v.S.interior?v.S.interior.floor:v.groundAt(p[0],p[1],v.W.terrain(p[0],p[1])+1.2); P.vx=P.vy=P.vz=0; P.onGround=true; P.swim=false; P.yaw=v.camS.yaw=Math.atan2(q[1]-p[1],q[0]-p[0]); };
+  window.__stirAll=()=>{ let n=0; while(v.MC.ck&&v.MC.ck.st==='mix'&&n<600){ v.MC.ck.ptr=1; v.MC.ck.tg=(v.MC.ck.tg||0)+1.1*6.283/30; if(v.MC.ck.tg>3.1416) v.MC.ck.tg-=6.2832; v.tick(1,1/30); n++; } return n; };
+  v.startDrop(); v.jumpFromPlane(); v.landNow(); v.maGo(); return true; })()
+}}
+js: __w(700)
+js: __t(40)
+js: (()=>{ __at(0,1.2); __t(6); const v=__vg; return {on:v.MA.on,accion:v.maNear(),nodos:v.MC.nodes.reduce((a,n)=>(a[n.k]=(a[n.k]||0)+1,a),{}),casa:v.mcHome(),orillas:v.mcShore().length,cerca:Math.round(v.mcShore()[0][2])}; })()
+shot: m2_puerta
+js: (()=>{ document.getElementById('bAct').click(); return __w(700); })()
+js: (()=>{ __t(10); __vg.interiorEnv&&__vg.interiorEnv(); const v=__vg, I=v.S.interior; return {dentro:!!I,magia:I&&I.magia,salas:I&&I.plan.rooms.map(r=>r.name),muebles:I&&I.FP.length,ing:v.MC.d.ing,estado:document.getElementById('status').innerText}; })()
+shot: m2_vestibulo
+js: (()=>{ __at(-4.6,-6.8,-8.2,-8.9); __t(12); return __vg.mcActIn(); })()
+shot: m2_aula
+js: (()=>{ __at(4.6,-5.4,9.4,-10.5); __t(12); return __vg.mcActIn(); })()
+# el caldero
+js: (()=>{ __at(-8.2,-6.1,-8.2,-8.6); __t(10); const v=__vg, a=v.mcActIn(); document.getElementById('bAct').click(); __t(3); return {a,recetas:document.querySelectorAll('#mcCookB .mcr').length,preparar:document.querySelectorAll('#mcCookB [data-mck]').length,buscar:[...document.querySelectorAll('#mcCookB [data-mcf]')].map(b=>b.textContent)}; })()
+shot: m2_recetas
+js: (()=>{ const v=__vg; document.querySelector('#mcCookB [data-mck="sopa"]').click(); __t(3); const w=v.MC.ck; v.mcDrop('jara'); const mal=[w.i,document.querySelector('.mcs').innerText]; v.mcDrop('agua'); __t(20); return {mal,i:w.i,ing:JSON.stringify(v.MC.d.ing)}; })()
+shot: m2_echar
+js: (()=>{ const v=__vg; v.mcCookClose(); return {devueltos:JSON.stringify(v.MC.d.ing)}; })()
+js: (()=>{ const v=__vg; v.mcCookOpen('sopa'); for(const i of ['agua','seta','jara']) v.mcDrop(i); const K=v.MC.ck; K.ptr=1; K.tg=0; for(let i=0;i<45;i++){ K.tg+=1.1*6.283/30; if(K.tg>3.1416) K.tg-=6.2832; __t(1); } return {st:K.st,w:+K.w.toFixed(2),p:+K.p.toFixed(2),z:K.z}; })()
+shot: m2_remover
+js: (()=>{ const K=__vg.MC.ck, p0=K.p; let sale=0; for(let i=0;i<90;i++){ K.tg+=2.8*6.283/30; while(K.tg>3.1416) K.tg-=6.2832; const p=K.p; __t(1); if(K.p<p-0.1) sale++; } return {rapido_sale:sale,p0:+p0.toFixed(2),p:+K.p.toFixed(2)}; })()
+js: (()=>{ const n=__stirAll(), v=__vg; return {n,st:v.MC.ck.st,pot:v.MC.d.pot,made:v.MC.d.made,mon:v.PRG?v.PRG.coins:null}; })()
+shot: m2_lista
+js: (()=>{ const v=__vg; v.mcCookClose(); for(const k in v.MC_I) v.MC.d.ing[k]=20; const r={}; for(const k of ['salto','veloz','mini','cabezon','invisible']){ v.mcCookOpen(k); for(const i of v.MC_P[k].r) v.mcDrop(i); r[k]=__stirAll(); v.mcCookClose(); } return {r,pot:v.MC.d.pot,trofeo:!!v.PRG.tro.caldero}; })()
+js: (()=>{ document.getElementById('bigMap')&&__vg.showMap&&__vg.showMap(); return document.getElementById('mapHead').innerText.slice(0,60); })()
+shot: m2_plano
+js: (()=>{ __vg.hideMap&&__vg.hideMap(); __at(0,-5); __t(5); const a=__vg.mcActIn(); document.getElementById('bAct').click(); return __w(700).then(()=>{ __t(5); return [a,!!__vg.S.interior,__vg.maL(__vg.P.x,__vg.P.z).map(x=>+x.toFixed(1))]; }); })()
+# los frascos en la pantalla de hechizos y sus efectos
+js: (()=>{ const v=__vg; __at(0,12,0,30); __t(150); v.maDrawOpen(); __t(2); return [...document.querySelectorAll('#mcFl button')].map(b=>b.innerText.replace(/\n/g,' ')); })()
+shot: m2_frascos
+js: (()=>{ const v=__vg; document.querySelector('#mcFl [data-mcb="salto"]').click(); __t(5); const y0=v.P.y; v.inp.jumpQ=true; let m=0; for(let i=0;i<60;i++){ __t(1); m=Math.max(m,v.P.y-y0); } return {fx:v.MC.fx,alto:+m.toFixed(1),abierto:v.MD.open}; })()
+js: (()=>{ const v=__vg, run=()=>{ __at(0,30,0,60); __t(3); v.inp.my=1; __t(25); const s=Math.hypot(v.P.vx,v.P.vz); v.inp.my=0; __t(10); return +s.toFixed(1); }; const a=run(); v.mcDrink('veloz'); const b=run(); return {normal:a,veloz:b}; })()
+js: (()=>{ const v=__vg; __at(-3,20,-20,17); __t(20); v.mcDrink('cabezon'); __t(10); return v.rig.headG.scale.x; })()
+shot: m2_cabezon
+js: (()=>{ const v=__vg; v.mcDrink('mini'); __t(20); return {esc:v.rig.root.scale.y.toFixed(2),fx:Object.keys(v.MC.fx),cam:v.MC.sc}; })()
+shot: m2_mini
+js: (()=>{ const v=__vg; v.mcDrink('invisible'); __t(30); return {bits:v.mcBits(),op:v.rig.headG.children[0].material.opacity}; })()
+shot: m2_invisible
+js: (()=>{ const v=__vg; __t(1300); return {fx:v.MC.fx,esc:v.rig.root.scale.y,cab:v.rig.headG.scale.x,op:v.rig.headG.children[0].material.opacity,pot:v.MC.d.pot}; })()
+# buscar un ingrediente
+js: (()=>{ const v=__vg; v.maSheet('pociones'); return document.getElementById('maBody').innerText.slice(0,500); })()
+shot: m2_hoja_pociones
+js: (()=>{ const v=__vg; document.getElementById('maSheet').hidden=true; v.mcFind('jara'); __t(5); const n=v.maGoal(), h=document.getElementById('maHud').innerText; const a=v.MC.d.ing.jara; v.P.x=n.x+0.5; v.P.z=n.z; v.P.y=n.y+0.1; __t(3); return {h,a,b:v.MC.d.ing.jara,mision:!!v.MA.m,vuelve:n.t}; })()
+# Tajo
+js: (()=>{ const v=__vg; v.MC.d.drag=0; v.maSheet('dragon'); return document.getElementById('maBody').innerText.slice(60,900); })()
+shot: m2_hoja_tajo
+js: (()=>{ const v=__vg; v.mcGoDr(); return __w(1000).then(()=>{ __t(20); return {st:v.MC.dr.st,d:+Math.hypot(v.MC.dr.x-v.P.x,v.MC.dr.z-v.P.z).toFixed(1)}; }); })()
+shot: m2_viene
+js: (()=>{ const v=__vg; let n=0; while(v.MC.dr.st!=='wait'&&n<900){ __t(1); n++; } const A=v.MC.dr; v.camS.yaw=Math.atan2(A.z-v.P.z,A.x-v.P.x); v.camS.pitch=0.12; __t(20); return {n,st:A.st,d:+Math.hypot(A.x-v.P.x,A.z-v.P.z).toFixed(1),accion:v.maNear()}; })()
+shot: m2_tajo_espera
+js: (()=>{ const v=__vg; document.getElementById('bAct').click(); __t(10); const a=v.maNear(); document.getElementById('bAct').click(); __t(15); return {sopa:v.MC.d.pot.sopa,amigo:v.MC.d.drag,a,modo:v.S.mode,escamas:v.MC.d.ing.escama,boton:document.getElementById('bMag').innerText,sub:document.getElementById('bJump').innerText+'/'+document.getElementById('bSprint').innerText,est:document.getElementById('status').innerText}; })()
+shot: m2_montado
+js: (()=>{ const v=__vg; v.inp.my=1; __t(60); const s=Math.hypot(v.P.vx,v.P.vz); return {nada:+(s*3.6).toFixed(0),moja:v.MC.dr.wet}; })()
+shot: m2_nadando
+js: (()=>{ const v=__vg; v.inp.keys.Space=true; __t(50); const y1=v.P.y; v.inp.mx=0.5; __t(30); return {y1:+y1.toFixed(1),y:+v.P.y.toFixed(1),bank:+v.MC.dr.bank.toFixed(2)}; })()
+shot: m2_volando
+js: (()=>{ const v=__vg; v.inp.keys.Space=false; v.inp.mx=0; v.inp.my=0.3; __t(5); v.mcBreath(); __t(9); return {bolas:v.MC.br.length}; })()
+shot: m2_sopla
+js: (()=>{ const v=__vg; v.inp.my=0; __t(60); const y=v.P.y; __t(60); return {quieto:Math.abs(v.P.y-y)<0.2,v:+Math.hypot(v.P.vx,v.P.vz).toFixed(2)}; })()
+js: (()=>{ const v=__vg; document.getElementById('bAct').click(); let n=0; while(v.S.mode==='pow'&&n<900){ __t(1); n++; } __t(5); return {n,modo:v.S.mode,nada:v.P.swim,st:v.MC.dr.st,subir:document.getElementById('bJump').innerText+'/'+document.getElementById('bSprint').innerText,rot:v.rig.root.rotation.order}; })()
+# las dos misiones con un piloto automático que usa el joystick
+{{
+(()=>{ const v=__vg; window.__fly=(max)=>{ let n=0; const A=v.MC.dr; while(v.MA.m&&n<max){ const M=v.MA.m, g=v.maGoal(); if(g){ let tx=g.x,ty=g.y-0.8,tz=g.z; if(M.k==='ronda'){ const c=Math.cos(g.a),s=Math.sin(g.a),d=(A.x-g.x)*c+(A.z-g.z)*s, L=Math.hypot(A.x-g.x,A.z-g.z); if(L>16||d>0){ tx-=c*Math.min(12,L*0.45); tz-=s*Math.min(12,L*0.45); } else { tx+=c*8; tz+=s*8; } } let a=Math.atan2(tz-A.z,tx-A.x)-A.yaw; a=Math.atan2(Math.sin(a),Math.cos(a)); v.inp.mx=Math.max(-1,Math.min(1,a*2.5)); const L=Math.hypot(tx-A.x,tz-A.z); v.inp.my=Math.abs(a)>1.1?0.25:Math.abs(a)>0.5?0.6:1; if(M.k==='fuegos'){ if(L<40) v.inp.my=Math.abs(a)>0.6?0:0.4; if(L<75&&Math.abs(a)<0.5&&A.br<=0) v.mcBreath(); } v.inp.keys.Space=ty>A.y+0.8; v.inp.keys.ShiftLeft=ty<A.y-0.8; } v.tick(1,1/30); n++; if(window.__foto&&M.k===window.__foto[0]&&M.n===window.__foto[1]) break; } v.inp.mx=v.inp.my=0; v.inp.keys={}; return n; }; return true; })()
+}}
+js: (()=>{ const v=__vg; v.mcMisGo('ronda'); return __w(700).then(()=>{ __t(5); window.__foto=['ronda',2]; const n=__fly(3000); return {n,modo:v.S.mode,M:v.MA.m&&[v.MA.m.k,v.MA.m.n],med:v.mcMedals('ronda'),hud:document.getElementById('maHud').innerText}; }); })()
+shot: m2_ronda
+js: (()=>{ window.__foto=null; const n=__fly(6000), v=__vg; return {n,rec:v.MC.d.rec,med:v.mcMedals('ronda')}; })()
+js: (()=>{ const v=__vg; v.mcMisGo('fuegos'); __t(5); window.__foto=['fuegos',2]; const n=__fly(4000); return {n,M:v.MA.m&&[v.MA.m.k,v.MA.m.n]}; })()
+shot: m2_fuegos
+js: (()=>{ window.__foto=null; const n=__fly(6000), v=__vg; return {n,rec:v.MC.d.rec,med:v.mcMedals('fuegos'),trofeo:!!v.PRG.tro.jinete}; })()
+# duelos
+js: (()=>{ const v=__vg; v.S.mode==='pow'&&v.mcDrOff(false); __t(5); v.maSheet('duelos'); return document.getElementById('maBody').innerText.slice(100,1500); })()
+shot: m2_hoja_duelos
+js: (()=>{ const v=__vg; v.MA.d.sp=['chispas','luz']; v.mcDuelGo('bruno'); return __w(700).then(()=>{ __t(20); return {st:v.MC.du.st,arma:v.MD.open}; }); })()
+shot: m2_duelo_cuenta
+js: (()=>{ const v=__vg; __t(75); const D=v.MC.du; D.rnd=()=>0.99; D.ai=99; __t(5); const op=v.MD.open; v.maCast('chispas'); __t(12); return {st:D.st,op,fly:D.fly.length,abierta:v.MD.open,botones:document.querySelectorAll('#maDrawL button').length}; })()
+shot: m2_duelo_ataque
+js: (()=>{ const v=__vg, D=v.MC.du; __t(40); const n1=D.he.n; D.fly.push({k:'rana',from:'he',t:0,T:1.8}); __t(25); return {el:n1,yo:D.me.n,txt:document.getElementById('mcDu').innerText}; })()
+shot: m2_duelo_viene
+js: (()=>{ const v=__vg, D=v.MC.du; __t(40); const r={yo:D.me.n,rana:v.MA.fr>0,dibuja:v.MD.open,puede:v.mcDuelCast('chispas')}; __t(80); r.luego=[v.MA.fr<=0,v.MD.open]; return r; })()
+js: (()=>{ const v=__vg, D=v.MC.du; v.MA.d.sp=v.MA_ORD.slice(); __t(20); v.maCast('escudo'); D.fly.push({k:'chispas',from:'he',t:1.1,T:1.25}); __t(12); const dev=D.fly.some(f=>f.from==='me'), a=D.me.n; __t(40); const b=D.he.n; return {devuelve:dev,yo:a,el:b}; })()
+js: (()=>{ const v=__vg, D=v.MC.du; __t(140); v.maCast('escudo'); __t(30); D.fly.push({k:'rana',from:'he',t:2.3,T:2.4}); __t(5); const para=D.msg; D.fly.push({k:'viento',from:'he',t:1.05,T:1.1}); __t(5); return {para,yo:D.me.n,viento:D.msg,sh:D.me.sh}; })()
+js: (()=>{ const v=__vg, D=v.MC.du; __t(40); v.maCast('levita'); D.fly.push({k:'rana',from:'he',t:1.2,T:1.8}); __t(22); const e=D.msg; D.fly.push({k:'luz',from:'he',t:0.45,T:0.5}); __t(5); return {esquiva:e,yo:D.me.n,luz:D.me.bl>0,flash:document.getElementById('mcFlash').style.opacity}; })()
+js: (()=>{ const v=__vg; let n=0; while(v.MC.du&&n<900){ v.maCast('chispas'); __t(5); n+=5; } const r={n,duel:v.MC.d.duel}; return __w(2000).then(()=>{ r.habla=document.getElementById('maTalkB').innerText; r.sitio=[v.MA.npc.bruno.x|0,v.MA.npc.bruno.z|0]; return r; }); })()
+shot: m2_duelo_final
+# partidas enteras: jugador que solo ataca y jugador que además se cubre, contra los cuatro
+{{
+(()=>{ const v=__vg; window.__duel=(k,mode)=>{ v.maTalkClose&&v.maTalkClose(); v.mcDuelGo(k); return __w(500).then(()=>{ const D=v.MC.du; let s=7; D.rnd=()=>{ s=(s*16807)%2147483647; return s/2147483647; }; let T=0, wait=1; while(v.MC.du&&T<4200){ v.tick(1,1/30); T++; if(D.st!=='on') continue; wait-=1/30; const inn=D.fly.find(f=>f.from==='he'&&(f.k==='chispas'||f.k==='rana')&&!f.vi); if(mode==='bueno'&&inn&&inn.t>0.6){ inn.vi=true; v.mcDuelCast(D.me.sc>0?'levita':'escudo'); wait=Math.max(wait,0.8); } if(wait<=0){ v.mcDuelCast(D.he.sh>0.6?'viento':'chispas'); wait=mode==='bueno'?2.7:2.5; } } return [k,mode,D.me.n,D.he.n,Math.round(T/30)]; }); }; return true; })()
+}}
+js: (async()=>{ const r=[]; for(const k of ['bruno','tomas','nela','avellana']) for(const m of ['solo','bueno']) r.push(await __duel(k,m)); return {r,duel:__vg.MC.d.duel,trofeo:!!__vg.PRG.tro.duelista}; })()
+js: (()=>{ const v=__vg; document.getElementById('maTalk').hidden=true; v.mcDuelGo('nela'); return __w(500).then(()=>{ __t(100); document.getElementById('maDrawX').click(); const a=document.getElementById('mcDu').innerText.slice(-50), b=!!v.MC.du; document.getElementById('maDrawX').click(); __t(3); return {a,b,fin:!v.MC.du,limpio:!document.body.classList.contains('mcdu')&&!v.MD.open}; }); })()
+# apagar desde dentro y desde el dragón
+js: (()=>{ const v=__vg; v.mcGoIn('salto'); return __w(1200).then(()=>{ __t(5); const a=[!!v.S.interior,!!v.MC.ck]; v.maSet(false); __t(5); return {a,b:[!!v.S.interior,!!v.MC.ck,v.MA.on],dragon:v.MC.dr.g.visible}; }); })()
+js: (()=>{ const v=__vg; v.MC.d.drag=1; v.mcMisGo('fuegos'); return __w(700).then(()=>{ __t(20); const a=v.S.mode; v.maSet(false); __t(5); return {a,b:v.S.mode,m:!!v.MA.m,nada:v.P.swim}; }); })()
+# guía, glosario, leyenda y mapa
+js: (()=>{ const v=__vg; v.maGo(); return __w(700).then(()=>{ __t(60); v.maSheet('ayuda'); const t=document.getElementById('maBody').innerText; v.showMap(); return ['Pociones','Tajo','Duelos','Jara','Fuego fatuo','Ingredientes'].map(q=>[q,t.includes(q)]).concat([['leyenda',document.getElementById('mapOv').innerText.includes('Tajo, el dragón')]]); }); })()
+shot: m2_mapa
+# mando falso y teclado: remover con el stick y con las flechas, soplar con L1 y Z, elegir y beber un frasco con R1 y △
+js: (()=>{ const v=__vg; v.hideMap(); document.getElementById('maSheet').hidden=true; v.mcGoIn('salto'); return __w(1300).then(()=>{ __t(5); if(v.MC.ck.st==='list'){ v.MC.d.ing={bellota:5,jara:5,pluma:5}; v.mcCookOpen('salto'); } for(const i of v.MC_P.salto.r) v.mcDrop(i); const K=v.MC.ck; const seq=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']; for(let i=0;i<60;i++){ if(i%7===0) for(const c of seq) window.dispatchEvent(new KeyboardEvent(c===seq[(i/7)%4]?'keydown':'keyup',{code:c,key:c})); __t(1); } const p=K.p; for(const c of seq) window.dispatchEvent(new KeyboardEvent('keyup',{code:c,key:c})); return {teclas:+p.toFixed(2),st:K.st}; }); })()
+js: (()=>{ const v=__vg; const pad={id:'DualSense',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}; window.__pad=pad; navigator.getGamepads=()=>[pad]; window.__bt=(i)=>{ pad.buttons[i]={pressed:true,value:1}; __t(2); pad.buttons[i]={pressed:false,value:0}; __t(2); }; __t(3); const K=v.MC.ck, p0=K.p; let a=0; for(let i=0;i<60;i++){ a+=1.1*6.283/30; pad.axes[0]=Math.cos(a); pad.axes[1]=Math.sin(a); __t(1); } pad.axes[0]=pad.axes[1]=0; const r={p0:+p0.toFixed(2),p:+K.p.toFixed(2),st:K.st}; if(v.MC.ck&&v.MC.ck.st==='mix') __bt(1); r.cerrado=!v.MC.ck; return r; })()
+js: (()=>{ const v=__vg; v.mcCookClose(); __at(0,-4.6); __t(3); document.getElementById('bAct').click(); return __w(800).then(()=>{ __t(5); __at(0,14,0,30); v.MC.d.pot={salto:1,veloz:1}; __t(5); __bt(4); const op=v.MD.open; __bt(5); const sel=v.MC.sel; __bt(3); __t(3); return {op,sel,fx:Object.keys(v.MC.fx),cerrada:!v.MD.open}; }); })()
+js: (()=>{ const v=__vg; v.mcMisGo('fuegos'); return __w(800).then(()=>{ __t(10); __bt(4); const a=v.MC.br.length; __t(40); window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyZ',key:'z'})); __t(2); return {a,b:v.MC.br.length,modo:v.S.mode}; }); })()

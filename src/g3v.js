@@ -114,9 +114,9 @@ function pasSeatTaken(p){ for(const o of MP.peers.values()) if(o!==p&&o.out&&o.o
 // the nearest friend's vehicle we can get on (walk or swim up to it)
 function pasNear(){ if(!MP.code||S.mode!=='walk'||S.interior) return null; let best=null, bd=1e9;
   for(const p of MP.peers.values()){ const q=pasPeerVeh(p); if(!q||(q.kind==='drive'&&q.cp)||(q.kind==='broom'&&(!q.v.gnd||Math.abs(P.y-q.v.y)>2.5))||(q.kind==='fly'?(!q.v.gnd||flFreeSeat(p)<0||Math.abs(P.y-q.v.y)>3):pasSeatTaken(p))) continue;
-    const lim=q.kind==='broom'?3.2:q.kind==='fly'?FL_T[q.v.type].r+2.6:q.kind==='jet'?(q.v.type==='boat'?7:5):q.kind==='ride'?3.6:4.5; const d=Math.hypot(P.x-q.v.x,P.z-q.v.z); if(d<lim&&d<bd){ bd=d; best={p,q}; } }
+    const lim=q.kind==='broom'?(q.v.drag?10:3.2):q.kind==='fly'?FL_T[q.v.type].r+2.6:q.kind==='jet'?(q.v.type==='boat'?7:5):q.kind==='ride'?3.6:4.5; const d=Math.hypot(P.x-q.v.x,P.z-q.v.z); if(d<lim&&d<bd){ bd=d; best={p,q}; } }
   if(!best) return null; const n=best.p.n||'tu amigo';
-  best.label=best.q.kind==='jet'&&best.q.v.type==='boat'?'Lancha de '+n:best.q.kind==='broom'?'Subir a la escoba de '+n:'Subir con '+n; return best; }
+  best.label=best.q.kind==='jet'&&best.q.v.type==='boat'?'Lancha de '+n:best.q.kind==='broom'?(best.q.v.drag?mcPasL(n):'Subir a la escoba de '+n):'Subir con '+n; return best; }
 function pasBoard(b){ if(!b) return; if(b.q.kind==='jet'&&b.q.v.type==='boat'&&SKI.skis){ pasAsk(b); return; } pasStart(b.p,b.q.kind); }
 function pasAsk(b){ PAS.ask=b; const n=esc(b.p.n||'Tu amigo'); $('pasPromptTxt').innerHTML='<b>'+n+'</b> va en lancha. ¿Te subes con él o esquías detrás?'; $('pasPrompt').hidden=false; }
 function pasAskClose(){ PAS.ask=null; $('pasPrompt').hidden=true; }
@@ -124,7 +124,7 @@ $('pasRide').onclick=()=>{ const b=PAS.ask; pasAskClose(); if(b&&MP.peers.get(b.
 $('pasSki').onclick=()=>{ const b=PAS.ask; pasAskClose(); if(b&&MP.peers.get(b.p.id)) skiTowStart(b.p); };
 $('pasNo').onclick=pasAskClose;
 function pasStart(p,kind){ PAS.seat=kind==='fly'?Math.max(0,flFreeSeat(p)):0; PAS.pid=p.id; PAS.kind=kind; PAS.name=p.n||'Tu amigo'; PAS.q=null; P.swim=false; P.vx=P.vy=P.vz=0; setMode('pas'); S.snap=true;
-  const what=kind==='broom'?'detrás en la escoba de '+PAS.name:kind==='fly'?'en su '+(pasPeerVeh(p)?.v.type==='heli'?'helicóptero':'coche volador'):kind==='ride'?'a la grupa de su caballo':kind==='jet'?'en su '+(pasPeerVeh(p)?.v.type==='boat'?'lancha':'moto de agua'):'en su '+(pasPeerVeh(p)?.v.type?'coche':'buggy');
+  const what=kind==='broom'?(pasPeerVeh(p)?.v.drag?mcPasW():'detrás en la escoba de '+PAS.name):kind==='fly'?'en su '+(pasPeerVeh(p)?.v.type==='heli'?'helicóptero':'coche volador'):kind==='ride'?'a la grupa de su caballo':kind==='jet'?'en su '+(pasPeerVeh(p)?.v.type==='boat'?'lancha':'moto de agua'):'en su '+(pasPeerVeh(p)?.v.type?'coche':'buggy');
   tip('Vas '+what+': '+PAS.name+' conduce y tú miras. Arrastra para mirar; Acción o Saltar para bajarte',5200); }
 function pasStep(dt){ const p=MP.peers.get(PAS.pid); if(!p||!MP.code){ pasOff(PAS.name+' ya no está en la sala'); return; }
   mpInterp(p,Date.now()); const q=pasPeerVeh(p); if(!q||q.kind!==PAS.kind){ pasOff(PAS.name+' se ha bajado'); return; }

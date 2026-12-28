@@ -262,7 +262,7 @@ function mpFrame(dt){
     if(p.trail){ if(!s.f) p.trailT-=dt; p.trail.visible=inWorld&&p.trailT>0; }
     // name tag
     if(!p.tag){ p.tag=document.createElement('div'); p.tag.className='ptag'; p.tag.hidden=true; $('labels').appendChild(p.tag); }
-    if(inWorld&&cd<3000&&!tgTagHide(p,s)){ const hy=s.m==='plane'?s.y+5.5:(s.m==='drive'?s.y+2.7:(s.sw?s.y+1.2:s.y+2.3))+shTagUp(s); const q=project(s.x,hy,s.z);
+    if(inWorld&&cd<3000&&!tgTagHide(p,s)&&!mcHid(s)){ const hy=s.m==='plane'?s.y+5.5:(s.m==='drive'?s.y+2.7:(s.sw?s.y+1.2:s.y+2.3))+shTagUp(s); const q=project(s.x,hy,s.z);
       if(q&&q[2]){ p.tag.hidden=false; p.tag.style.transform='translate('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px) translate(-50%,-100%)';
         const talk=p.level>0.035; const txt=(tdFace(p)||'<i style="background:'+pSkin(p).shirt+'"></i>')+esc(p.n||'…')+shTagIc(s)+(p.dist>25?' <small>'+fmt(p.dist)+' m</small>':'')+(p.mic?' <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>':'');
         if(txt!==p.tagTxt){ p.tag.innerHTML=txt; p.tagTxt=txt; } p.tag.classList.toggle('talk',talk); p.tag.style.opacity=cd>700?0.78:1; }

@@ -1,0 +1,22 @@
+# M2 en el móvil (390x844 y 844x390): caldero, frascos, dragón, duelo y hojas; __bx() dice qué botones o recuadros se pisan o se salen
+js: __vg.setPaused(true)
+js: (()=>{ window.__w=ms=>new Promise(r=>setTimeout(r,ms)); const v=__vg, $=id=>document.getElementById(id); window.__t=(n)=>v.tick(n,1/30); window.__bx=(ids)=>{ const L=[], bad=[]; for(const s of ids) for(const e of document.querySelectorAll(s)){ const r=e.getBoundingClientRect(); if(!r.width||getComputedStyle(e).visibility==='hidden'||getComputedStyle(e).display==='none') continue; const n=(e.id||e.textContent.trim().slice(0,14)); if(r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1) bad.push('fuera '+n+' '+[r.left,r.top,r.right,r.bottom].map(Math.round)); if(e.scrollWidth>e.clientWidth+2&&e.tagName==='BUTTON') bad.push('corta '+n); L.push([n,r]); } for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const a=L[i][1], b=L[j][1]; const x=Math.min(a.right,b.right)-Math.max(a.left,b.left), y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top); if(x>4&&y>4) bad.push(L[i][0]+' × '+L[j][0]+' '+Math.round(x)+'x'+Math.round(y)); } return bad.length?bad:'bien'; }; v.startDrop(); v.jumpFromPlane(); v.landNow(); v.maGo(); return true; })()
+js: __w(700)
+js: (()=>{ __t(150); __vg.mcGoIn('sopa'); return __w(1300); })()
+js: (()=>{ __t(20); return {st:__vg.MC.ck.st,caja:__bx(['#mcCook']),botones:__bx(['#mcCook button'])}; })()
+shot: m2m_echar
+js: (()=>{ const v=__vg; for(const i of ['agua','seta','jara']) v.mcDrop(i); __t(5); const c=document.getElementById('mcC').getBoundingClientRect(), cx=c.left+c.width/2, cy=c.top+c.height/2, f=(t,a)=>document.getElementById('mcC').dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:5,pointerType:'touch',clientX:cx+Math.cos(a)*60,clientY:cy+Math.sin(a)*60})); f('pointerdown',0); let a=0,n=0; for(;n<60;n++){ a+=1.1*6.283/30; f('pointermove',a); __t(1); } window.__fin=()=>{ while(v.MC.ck.st==='mix'&&n<500){ a+=1.1*6.283/30; f('pointermove',a); __t(1); n++; } return n; }; const e=document.getElementById('mcCook'); return {p:+v.MC.ck.p.toFixed(2),caja:__bx(['#mcCook']),scroll:e.scrollHeight-e.clientHeight,botones:__bx(['#mcCook button'])}; })()
+shot: m2m_remover
+js: (()=>{ const n=__fin(); return {n,st:__vg.MC.ck.st,botones:__bx(['#mcCook button'])}; })()
+shot: m2m_lista
+js: (()=>{ const v=__vg; v.mcCookClose(); v.MC.d.pot={salto:2,veloz:1,mini:3,cabezon:1,invisible:2,sopa:1}; __w(1); document.getElementById('mcCook').hidden=true; v.maSet(false); v.maGo(); return __w(800).then(()=>{ __t(160); v.MA.d.sp=v.MA_ORD.slice(); v.maDrawOpen(); __t(2); return __bx(['#maDrawL button','#mcFl button','#maDrawX','#maDrawT']); }); })()
+shot: m2m_frascos
+js: (()=>{ const v=__vg; v.maDrawClose(); v.MC.d.drag=1; v.mcMisGo('ronda'); return __w(800).then(()=>{ __t(20); return __bx(['#btns button','#maHud','#mapBox','#bAct']); }); })()
+shot: m2m_dragon
+js: (()=>{ const v=__vg; v.maQuit(true); v.mcDrOff(false); __t(5); v.mcDuelGo('tomas'); return __w(500).then(()=>{ __t(100); const D=v.MC.du; D.rnd=()=>0.99; D.ai=99; D.fly.push({k:'chispas',from:'he',t:0,T:1.7}); __t(15); return __bx(['#maDrawL button','#maDrawX','#mcDu']); }); })()
+shot: m2m_duelo
+js: (()=>{ const v=__vg; v.mcDuelEnd('dejo'); __t(3); const r={}; for(const t of ['pociones','dragon','duelos','ayuda']){ v.maSheet(t); const e=document.getElementById('maSheet'); r[t]=[e.scrollWidth-e.clientWidth,__bx(['#maSheet'])]; } return r; })()
+shot: m2m_ayuda
+js: (()=>{ __vg.maSheet('duelos'); return true; })()
+shot: m2m_duelos
+

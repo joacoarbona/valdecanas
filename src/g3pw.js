@@ -93,7 +93,7 @@ function pwPress(){ if(shOn()){ shPress(); return; } ensureAudio(); const c=pwCo
   else if(c==='esqueleto') pwBonesStart(); else if(c==='calabaza') pwRollStart(); else if(c==='pirata') pwCannonStart(); else if(c==='lobo') pwWolfStart(); else if(c==='arana') pwSpiderStart();
   if(typeof mtSupOn==='function') mtSupOn(); }
 // the same button while the power is on
-function pwAgain(){ const k=PW.k; if(k&&k.startsWith('sh')){ if(k==='shfly') shFlyPress(); else shPowEnd(); return; }
+function pwAgain(){ const k=PW.k; if(k==='mcdrag'){ mcDrOff(true); return; } if(k&&k.startsWith('sh')){ if(k==='shfly') shFlyPress(); else shPowEnd(); return; }
   if(k==='venda') pwVendaRelease(); else if(k==='vuelo'){ if(PW.cos==='momia'&&PW.from==='venda') pwVendaThrow(); else if(PW.from==='arana'){ const w=pwSpWall(2.3); if(w) pwClimbStart(w); else pwGlideNow(); } else pwGlideNow(); }
   else if(k==='escoba') pwBroomOff(true); else if(k==='bat') pwBatEnd(); else if(k==='cape'){ if(PW.cd>0) pwTip('El murciélago se recarga… '+Math.ceil(PW.cd)+' s'); else pwBatStart(); }
   else if(k==='ghost') pwGhostEnd(); else if(k==='roll') pwRollEnd(); else if(k==='cannon') pwFire(); else if(k==='wolf') pwWolfEnd(); else if(k==='climb'||k==='hilo') pwSpOff(); }
@@ -518,13 +518,13 @@ function pwH3Tick(dt,on){ const M=PW.M; pwMoonTick(dt);
   else if(M.thread) M.thread.visible=false; }
 
 /* ================= every frame ================= */
-function pwStep(dt){ const k=PW.k; if(!k){ setMode('walk'); return; } if(k.startsWith('sh')){ shStep(dt); return; }
+function pwStep(dt){ const k=PW.k; if(!k){ setMode('walk'); return; } if(k==='mcdrag'){ mcDrStep(dt); return; } if(k.startsWith('sh')){ shStep(dt); return; }
   if(k==='venda') pwVendaStep(dt); else if(k==='vuelo') pwVueloStep(dt); else if(k==='escoba') pwBroomStep(dt); else if(k==='bat') pwBatStep(dt); else if(k==='cape') pwCapeStep(dt);
   else if(k==='ghost') pwGhostStep(dt); else if(k==='bones') pwBonesStep(dt); else if(k==='roll') pwRollStep(dt); else if(k==='cannon') pwCannonStep(dt); else if(k==='wolf') pwWolfStep(dt); else if(k==='climb') pwClimbStep(dt); else if(k==='hilo') pwHiloStep(dt); }
 // the camera for each power
 function pwCamFree(dist,pitch,height){ const f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], cp=Math.cos(pitch), sp=Math.sin(pitch), tx=P.x, ty=P.y+height, tz=P.z;
   camT.pos.set(tx-f[0]*dist*cp,ty+dist*sp,tz-f[1]*dist*cp); camT.look.set(tx+f[0]*2.5,ty+0.1,tz+f[1]*2.5); }
-function pwCam(){ const k=PW.k, pt=camS.pitch; if(k&&k.startsWith('sh')) return shCam();
+function pwCam(){ const k=PW.k, pt=camS.pitch; if(k==='mcdrag'){ thirdPerson(12.5,Math.max(0.16,pt),2.6,0); return 7; } if(k&&k.startsWith('sh')) return shCam();
   if(k==='venda'){ thirdPerson(8,Math.max(0.12,pt),1.6,0); return 8; } if(k==='vuelo'){ thirdPerson(PW.from==='cannon'?10:8,Math.max(0.1,pt),1.2,0); return 7; }
   if(k==='escoba'){ thirdPerson(7,Math.max(0.12,pt),1.7,0); return 7; } if(k==='bat'){ thirdPerson(7.5,Math.max(0.36,pt),1.0,0); return 8; } if(k==='cape'){ thirdPerson(7.5,pt,1.4,0); return 7; }
   if(k==='ghost'){ const p=Math.max(0.05,pt), c=Math.cos(p), f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], B=PW.inB; let d=Math.max(4,camS.dist); if(B){ while(d>0.7&&!inBld(B,P.x-f[0]*d*c,P.z-f[1]*d*c)) d-=0.3; } pwCamFree(d,p,B?1.4:1.55); return B?16:10; } if(k==='bones'){ thirdPerson(10,Math.max(0.3,pt),1.0,0); return 7; } if(k==='roll'){ thirdPerson(6.5,Math.max(0.18,pt),0.9,0); return 8; }
@@ -532,7 +532,7 @@ function pwCam(){ const k=PW.k, pt=camS.pitch; if(k&&k.startsWith('sh')) return 
   if(k==='cannon'&&PW.cn){ const C=PW.cn, f=[Math.cos(camS.yaw),Math.sin(camS.yaw)], cy=camS.yaw+0.5, g=[Math.cos(cy),Math.sin(cy)], p=Math.max(0.42,pt); camT.pos.set(C.x-g[0]*15*Math.cos(p),C.y+2+15*Math.sin(p),C.z-g[1]*15*Math.cos(p)); camT.look.set(C.x+f[0]*34,C.y+6,C.z+f[1]*34); return 6; }
   thirdPerson(camS.dist,pt,1.55,0.45); return 10; }
 // the rig on top of the normal pose (called from step in g3c.js)
-function pwRider(R){ const k=PW.k; if(!k) return; if(k.startsWith('sh')){ shRider(R); return; }
+function pwRider(R){ const k=PW.k; if(!k) return; if(k==='mcdrag'){ if(MC.dr) mcDrRider(R,MC.dr); P.anim='drive'; return; } if(k.startsWith('sh')){ shRider(R); return; }
   if(k==='venda'){ poseRig(R,'glide',T,0); P.anim='glide'; }
   else if(k==='vuelo'){ if(PW.from==='cannon'){ const vh=Math.hypot(P.vx,P.vz), e=Math.atan2(P.vy,Math.max(0.1,vh)); poseRig(R,'glide',T,0); R.root.rotation.order='YXZ'; R.root.rotation.set(0,-P.yaw,-(Math.PI/2-e)); P.anim='glide'; } else { poseRig(R,'air',T,0); P.anim='air'; } }
   else if(k==='escoba'&&PW.br){ const A=PW.br; pwBroomPose(R,A.bank,A.pitch,A.yaw); R.root.position.set(A.x,A.y,A.z); P.anim='drive'; }
@@ -574,12 +574,12 @@ function pwUI(){ const b=$('bPow'); if(!b) return; const D=pwDef(), show=pwShown
   if(bj.textContent!==J) bj.textContent=J; if(bj.hidden) bj.hidden=false; if(bs.hidden!==!Sp) bs.hidden=!Sp; if(Sp&&bs.textContent!==Sp) bs.textContent=Sp;
   const ab=$('altBox'), fl=k==='escoba'||k==='bat'||k==='vuelo'||k==='cape'||k==='climb'||k==='hilo'||k==='shfly'||k==='shbomb'; if(ab.hidden===fl) ab.hidden=!fl; if(fl){ const gnd=Math.max(W.waterLevel(P.x,P.z),groundAt(P.x,P.z,9999)), v=fmt(Math.max(0,P.y-gnd)); if($('altV').textContent!==v) $('altV').textContent=v; } }
 // Acción while the power is on
-function pwAct(){ const k=PW.k; if(k&&k.startsWith('sh')) return shAct(); if(k==='escoba'&&PW.br){ const A=PW.br; return A.gnd?{k:'pwOff',label:'Bajar de la escoba'}:{k:'pwLand',label:A.auto?'Seguir volando':'Aterrizar'}; }
+function pwAct(){ const k=PW.k; if(k==='mcdrag'&&MC.dr){ const A=MC.dr; return {k:'pwMcOff',label:A.gnd?'Bajar de Tajo':A.auto?'Seguir volando':'Bajar'}; } if(k&&k.startsWith('sh')) return shAct(); if(k==='escoba'&&PW.br){ const A=PW.br; return A.gnd?{k:'pwOff',label:'Bajar de la escoba'}:{k:'pwLand',label:A.auto?'Seguir volando':'Aterrizar'}; }
   if(k==='cannon') return {k:'pwFire',label:'Disparar'}; if(k==='venda') return {k:'pwRel',label:'Soltarte'}; if(k==='bat') return {k:'pwBack',label:'Volver a ser Drácula'}; if(k==='ghost') return {k:'pwBack',label:'Volver'}; if(k==='roll') return {k:'pwBack',label:'Parar'};
   if(k==='wolf'&&PW.wf) return {k:'pwHowl',label:PW.wf.howlT>0?'Aullando…':'Aullar'}; if(k==='climb') return {k:'pwSpOff',label:'Soltarte de la pared'}; if(k==='hilo') return {k:'pwSpOff',label:'Soltarte del hilo'}; return null; }
-function pwDo(k){ if(k.startsWith('pwSh')){ shDo(k); return; } if(k==='pwOff') pwBroomOff(false); else if(k==='pwLand'){ const A=PW.br; if(!A) return; A.auto=!A.auto; A.off=false; if(A.auto) tip('Aterrizaje automático: frena y baja en vertical. Mueve el joystick para cancelarlo',3000); }
+function pwDo(k){ if(k.startsWith('pwSh')){ shDo(k); return; } if(k==='pwMcOff'){ const A=MC.dr; if(A&&A.auto) A.auto=A.off=false; else mcDrOff(true); return; } if(k==='pwOff') pwBroomOff(false); else if(k==='pwLand'){ const A=PW.br; if(!A) return; A.auto=!A.auto; A.off=false; if(A.auto) tip('Aterrizaje automático: frena y baja en vertical. Mueve el joystick para cancelarlo',3000); }
   else if(k==='pwFire') pwFire(); else if(k==='pwRel') pwVendaRelease(); else if(k==='pwBack') pwAgain(); else if(k==='pwHowl') pwHowl(); else if(k==='pwSpOff') pwSpOff(); }
-function pwStatus(){ if(PW.k&&PW.k.startsWith('sh')) return shStatus(); const k=PW.k, kmh=fmt(Math.hypot(P.vx,P.vz)*3.6)+' km/h', left=PW.dur?' · quedan '+Math.max(0,Math.ceil(PW.dur-PW.t))+' s':'';
+function pwStatus(){ if(PW.k==='mcdrag') return mcDrStatus(); if(PW.k&&PW.k.startsWith('sh')) return shStatus(); const k=PW.k, kmh=fmt(Math.hypot(P.vx,P.vz)*3.6)+' km/h', left=PW.dur?' · quedan '+Math.max(0,Math.ceil(PW.dur-PW.t))+' s':'';
   if(k==='venda') return ['Momia · colgada de la venda','Joystick: columpiarte · mantén Saltar: recoger la venda y subir · Poder: soltarte con impulso'];
   if(k==='vuelo'&&PW.from==='arana') return ['Araña · por el aire','Poder cerca de una pared: agarrarte otra vez · Saltar: abrir el planeador'];
   if(k==='wolf'&&PW.wf){ const A=PW.wf; return ['Hombre lobo · lobo',kmh+left+(A.swim?' · nadando':'')+' · Saltar: salto largo · Acción: aullar · Poder: volver']; }
@@ -598,7 +598,7 @@ function pwStatus(){ if(PW.k&&PW.k.startsWith('sh')) return shStatus(); const k=
 
 /* ================= with the room: the state (pw), what friends see and riding behind a friend's broom ================= */
 const PW_CODE={venda:1,escoba:2,bat:3,ghost:4,bones:5,roll:6,cannon:7,cape:8,wolf:11,climb:12,hilo:13};
-function pwNetState(o){ shNetState(o); if(S.mode!=='pow'||!PW.k) return; if(PW.k.startsWith('sh')){ shPwNet(o); return; } const r2=x=>Math.round(x*100)/100, k=PW.k;
+function pwNetState(o){ shNetState(o); if(S.mode!=='pow'||!PW.k) return; if(PW.k==='mcdrag'){ const A=MC.dr; if(A) o.pw=[40,Math.round(A.bank*100)/100,Math.round(A.pitch*100)/100,(A.gnd?1:0)|(A.br>0?2:0)]; return; } if(PW.k.startsWith('sh')){ shPwNet(o); return; } const r2=x=>Math.round(x*100)/100, k=PW.k;
   if(k==='venda'&&PW.a) o.pw=[1,r2(PW.a.x),r2(PW.a.y),r2(PW.a.z)]; else if(k==='vuelo') o.pw=[PW.from==='cannon'?10:9,r2(Math.atan2(P.vy,Math.max(0.1,Math.hypot(P.vx,P.vz)))),0,0];
   else if(k==='escoba'&&PW.br) o.pw=[2,r2(PW.br.bank),r2(PW.br.pitch),PW.br.gnd?1:0]; else if(k==='bat'&&PW.bt) o.pw=[3,r2(PW.bt.bank),r2(PW.bt.pitch),0];
   else if(k==='bones'&&PW.bn) o.pw=[5,r2(PW.bn.t),r2(PW.bn.yaw),0]; else if(k==='roll'&&PW.rl) o.pw=[6,r2(PW.rl.vx),r2(PW.rl.vz),0];
@@ -627,9 +627,9 @@ function pwPeer(p,s,R,inWorld,showRig,dt){ shPeer(p,s,R,inWorld,showRig,dt); if(
   else if(c===11) pwPeerWolf(p,s,R,V,q,dt); else if(c===12&&showRig) pwClimbPose(R,V.ph*7,q[1]?1:0);
   else if(c===13){ pwRopeSet(pwPeerMesh(V,'thread'),s.x,s.y+PW_HAND,s.z,+q[1],+q[2],+q[3]); if(showRig) pwHangPose(R,0); } }
 // riding behind a friend's broom (the passenger side lives in g3v.js; these are the broom's parts)
-function pwPeerBroom(s){ if(s&&s.m==='pow'&&Array.isArray(s.pw)&&s.pw[0]===2) return {kind:'broom',v:{x:s.x,y:s.y,z:s.z,yaw:s.yaw,bank:+s.pw[1]||0,pitch:+s.pw[2]||0,gnd:!!s.pw[3]}}; return null; }
-function pwMyBroom(){ return S.mode==='pow'&&PW.k==='escoba'&&PW.br?{kind:'broom',v:PW.br}:null; }
-function pwBroomSeat(v){ const c=Math.cos(v.yaw), s=Math.sin(v.yaw); return [v.x-c*0.72,v.y+0.03,v.z-s*0.72]; }
+function pwPeerBroom(s){ if(s&&s.m==='pow'&&Array.isArray(s.pw)&&s.pw[0]===40) return {kind:'broom',v:{x:s.x,y:s.y,z:s.z,yaw:s.yaw,bank:+s.pw[1]||0,pitch:+s.pw[2]||0,gnd:!!(s.pw[3]&1),drag:true}}; if(s&&s.m==='pow'&&Array.isArray(s.pw)&&s.pw[0]===2) return {kind:'broom',v:{x:s.x,y:s.y,z:s.z,yaw:s.yaw,bank:+s.pw[1]||0,pitch:+s.pw[2]||0,gnd:!!s.pw[3]}}; return null; }
+function pwMyBroom(){ if(S.mode==='pow'&&PW.k==='mcdrag'&&MC.dr){ MC.dr.drag=true; return {kind:'broom',v:MC.dr}; } return S.mode==='pow'&&PW.k==='escoba'&&PW.br?{kind:'broom',v:PW.br}:null; }
+function pwBroomSeat(v){ const c=Math.cos(v.yaw), s=Math.sin(v.yaw); if(v.drag) return [v.x-c*1.15,v.y+0.5,v.z-s*1.15]; return [v.x-c*0.72,v.y+0.03,v.z-s*0.72]; }
 // a passenger who jumps off in the air falls with the glider
 function pwPasBail(){ const q=PAS.q; if(!q||q.kind!=='broom') return false; const A=q.v, g=Math.max(terrainAt(A.x,A.z),W.waterLevel(A.x,A.z)); if(A.gnd||A.y-g<4) return false;
   PAS.pid=null; PAS.q=null; P.y-=1; P.vx=P.vz=0; P.vy=-3; P.onGround=false; rig.root.visible=true; setMode('fall'); blip('jump'); tip('¡Has saltado de la escoba! El planeador se abre solo',2600); return true; }
