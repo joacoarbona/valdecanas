@@ -241,7 +241,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
   - Menos carga: con el plano a pantalla completa no se pinta la isla (`planCovers`), con la casa al lado solo se pinta su hueco (`azvRect`, visor y recorte en `ppRender`), y la resolución automática no cambia con un plano abierto ni sube antes de un minuto tras bajar.
 - **Mando**: en el plano de una casa, el cursor de puertas y ventanas va de pared en pared (`azCurWall`), Create entra en la casa y Options abre la ayuda.
 - **Pruebas**: `steps/construir_mando.txt` (ms.py a 1180x820, 390x844 y 844x390; `.src` con `mkst.py`; los dos `PAGEERROR` son a propósito). Sin probar con un mando ni un iPad de verdad.
-- **Publicado** (29-dic): repo y artefacto de Valdecañas de la tabla (versión 1798502037-d885, solo `index.html`). joaco.org: PR #90 de `joacoarbona/Master` (rama `valdecanas-mando`), pendiente de su sí.
+- **Publicado** (29-dic): repo y artefacto de Valdecañas de la tabla (versión 1798502037-d885, solo `index.html`). joaco.org: PR #90 de `joacoarbona/Master` (rama `valdecanas-mando`), fusionado el 29-dic con el sí de Joaquín (Vercel `success`).
 
 ## Estado a 28 de diciembre de 2026 (PV1: las parcelas)
 
