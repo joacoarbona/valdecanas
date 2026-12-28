@@ -237,7 +237,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Límites**: en la sala cada uno llama a su propio Tajo; las misiones son de cada uno; quien está dentro del colegio no sale dibujado como dentro para los demás. Sin probar en un móvil de verdad ni con un mando real.
 - **Pruebas**: `steps/pruebas.txt`, `pruebas_movil.txt` y `mp_pruebas.txt` (AQ3); `steps/magia2.txt` (unos 5 min), `magia2_movil.txt` y `mp_magia2.txt` (M2). Todos en `.src` con `mkst.py`.
 - **Siguiente** (sin pedir): AQ4 (sol, temperatura y grandes edificios; 3 · 5).
-- **Publicado** (28-dic): repo y artefacto de Valdecañas de la tabla (versión 1798480353-24ce, solo `index.html`). joaco.org: PR #85 de `joacoarbona/Master` (rama `valdecanas-casas`) con AQ2, AQ3 y M2 juntos, pendiente del sí de Joaquín.
+- **Publicado** (28-dic): repo y artefacto de Valdecañas de la tabla (versión 1798480353-24ce, solo `index.html`). joaco.org: PR #85 de `joacoarbona/Master` (rama `valdecanas-casas`) con AQ2, AQ3 y M2 juntos, fusionado el 28-dic con el sí de Joaquín (Vercel `success`).
 
 ## Estado a 28 de diciembre de 2026 (AQ2: casas con cliente)
 
@@ -246,7 +246,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Premios**: 10 monedas + 5 por estrella, trofeos `casas6` y `casasoro`.
 - **Límites**: precios inventados; si la casa se sostiene se ve en AQ3; no se calcula el sol por horas (AQ4); no se construye a la vez con un amigo, solo se ven sus obras; en la sala se ven las obras, pero no dónde está cada amigo dentro de tu casa si tenéis planos distintos. Sin probar con niños ni en un móvil de verdad.
 - **Pruebas**: `steps/casas.txt` (ms.py; `.src` con `mkst.py`; lleva la solución de tres estrellas de cada encargo), `steps/casas_movil.txt` (390x844 y 844x390) y `steps/mp_casas.txt` (mp2.py). Además se probaron 160 planos al azar sin fallos.
-- **Publicado** (28-dic): repo y artefacto de Valdecañas de la tabla (versión 1798476471-43a2, solo `index.html`). joaco.org: PR #85 de `joacoarbona/master` (rama `valdecanas-casas`), pendiente del sí de Joaquín.
+- **Publicado** (28-dic): repo y artefacto de Valdecañas de la tabla (versión 1798476471-43a2, solo `index.html`). joaco.org: PR #85 de `joacoarbona/master` (rama `valdecanas-casas`), fusionado el 28-dic con el sí de Joaquín (Vercel `success`).
 
 ## Estado a 23 de diciembre de 2026 (AQ1: isla del arquitecto)
 
