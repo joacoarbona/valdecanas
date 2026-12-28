@@ -84,10 +84,7 @@ shot: lv_giganton
 {{
 (()=>{ const v=__vg,o={}; const q=v.SH.held; if(!q) return 'nada'; v.computeAction(); o.accion=$$('bAct').textContent; v.doAction(); v.tick(70,1/30); o.suelta=!v.SH.held; o.enSuelo=q.o.remoteBy===null; v.shPowEnd(); v.tick(20,1/30); v.setMode('walk'); v.shSet(''); return o; })()
 }}
-# helicóptero con Titán y árbol con Alzavuelo
+# helicóptero con Titán (el árbol con Alzavuelo se fue con la Noche de Magia, 29-dic)
 {{
 (()=>{ const v=__vg,o={}; const A=v.FL.list.find(a=>a.type==='heli'); v.shSet('papa'); v.P.x=A.x+3; v.P.z=A.z; v.P.y=v.groundAt(v.P.x,v.P.z,A.y+2); v.P.yaw=v.camS.yaw=Math.PI; v.P.vx=v.P.vz=0; v.PW.cd=0; v.tick(3,1/30); v.pwPress(); v.tick(10,1/30); v.computeAction(); o.accion=$$('bAct').textContent; v.doAction(); v.tick(60,1/30); o.lleva=v.SH.held&&v.shVName(v.SH.held); o.alto=+(A.g.position.y-v.P.y).toFixed(1); v.computeAction(); v.doAction(); v.tick(60,1/30); o.libre=[A.lv,A.remoteBy,A.gnd]; v.shPowEnd(); v.setMode('walk'); v.shSet(''); v.tick(3,1/30); return o; })()
-}}
-{{
-(()=>{ const v=__vg,o={}; const i=__pk(130), t=v.TREEL[i]; v.shSet(''); v.maSet(true,{}); o.sabe=(v.MA.d.sp.includes('levita')||v.MA.d.sp.push('levita')); v.MA.cd=0; v.P.x=t.x+3; v.P.z=t.z; v.P.y=v.groundAt(v.P.x,v.P.z,t.g+2); v.P.yaw=v.camS.yaw=Math.PI; v.P.vx=v.P.vz=0; v.tick(5,1/30); v.maCast('levita'); v.tick(40,1/30); const H=v.MA.held; o.lleva=H&&v.shVName(H.q); v.maDrop(); v.tick(5,1/30); o.libre=H&&H.q.o.remoteBy===null; v.maSet(false); return o; })()
 }}

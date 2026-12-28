@@ -102,5 +102,10 @@
  "Has dejado la regata": "You have left the regatta",
  "🐴 Caballos, rutas y lugares": "🐴 Horses, routes and places",
  "Héroe: ": "Hero: ",
- "Superhéroes": "Superheroes"
+ "Superhéroes": "Superheroes",
+ "Algo falla y el juego no puede seguir": "Something is failing and the game can't go on",
+ "Recarga la página. Lo que has construido está guardado.": "Reload the page. Your progress is saved.",
+ "La imagen se ha parado": "The picture has stopped",
+ "La tableta o el móvil se ha quedado sin memoria. Un momento…": "The tablet or phone has run out of memory. One moment…",
+ "No vuelve sola. Recarga la página: lo que has construido está guardado.": "It isn't coming back on its own. Reload the page: your progress is saved."
 }

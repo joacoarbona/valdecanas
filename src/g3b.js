@@ -748,7 +748,7 @@ function doAction(){
   else if(actKind==='shot') enterAim(false);
   else if(actKind==='goBall'||actKind==='goTee')goPlay(actKind);
 }
-function fadeTo(fn){ const f=$('fade'); f.style.opacity=1; setTimeout(()=>{ fn(); S.snap=true; setTimeout(()=>{ f.style.opacity=0; },60); },260); }
+function fadeTo(fn){ const f=$('fade'); f.style.opacity=1; setTimeout(()=>{ try{ fn(); } finally{ S.snap=true; setTimeout(()=>{ f.style.opacity=0; },60); } },260); }
 function statusText(){
   const m=S.mode; let t=WP.zoneTitle||WP.title, s='';
   if(m==='plane'){ t='En la avioneta'; s='Elige dónde caer y pulsa SALTAR'; }

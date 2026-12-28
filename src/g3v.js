@@ -3,7 +3,7 @@
 // Each station is a short chord loop plus voices built from oscillators and noise, scheduled a quarter of a second ahead.
 // It goes through the master gain, so «Sonido: no» silences it too.
 const MUS={st:store.get('vg_mus')||'off',vol:clamp(+(store.get('vg_musv')||60),0,100),g:null,next:0,step:0,timer:null};
-const MUS_ST=[['off','No','Sin música'],['paseo','Paseo','Paseo tranquilo'],['guitarra','Guitarra','Guitarra española'],['arcade','Arcade','Arcade'],['noche','Noche','Noche'],['miedo','Halloween','Halloween: miedo suave'],['navidad','Navidad','Navidad: villancicos propios'],['magia','Magia','Noche de Magia']];
+const MUS_ST=[['off','No','Sin música'],['paseo','Paseo','Paseo tranquilo'],['guitarra','Guitarra','Guitarra española'],['arcade','Arcade','Arcade'],['noche','Noche','Noche'],['miedo','Halloween','Halloween: miedo suave'],['navidad','Navidad','Navidad: villancicos propios']].concat(WP.magia?[['magia','Magia','Noche de Magia']]:[]);
 if(!MUS_ST.some(s=>s[0]===MUS.st)) MUS.st='off';
 function musF(m){ return 440*Math.pow(2,(m-69)/12); }
 function musOut(){ return MUS.g; }

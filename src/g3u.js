@@ -65,7 +65,7 @@ function gpNavDir(g,padOnly){ const st=!padOnly; const d=g.held(GPB.UP)||(st&&g.
 function gpApply(g){
   const m=S.mode, L=['walk','drive','fall','glide','plane','wait','ride','jet','ski','bike','fly','pas','pow','sled','team','sx','deck'];
   // windows first (g3gp.js): the start screen, the menu, the sheets and the notices take the d-pad, ✕, ○, L1/R1 and Options
-  if(aqGamepad(g)) return;
+  if(aqGamepad(g)){ GP.idle=0; if(GP.moving){ GP.moving=false; keyMove(); } return; }
   const ui=gpUI(g);
   if(ui==='heavy'){ if(GP.moving){ GP.moving=false; keyMove(); } return; }
   if(ui==='light'){ const g0=g, mk=[GPB.A,GPB.B,GPB.UP,GPB.DOWN,GPB.LEFT,GPB.RIGHT]; g=Object.assign({},g0,{down:i=>!mk.includes(i)&&g0.down(i),up:i=>!mk.includes(i)&&g0.up(i),held:i=>!mk.includes(i)&&g0.held(i)}); }
@@ -137,6 +137,7 @@ function gpLegendHTML(){ const r=(k,a,ps,xb)=>'<tr><td>'+(ps||gpChip(k,'ps'))+'<
     (WP.navidad?r('LB','Con la Navidad encendida y a pie: lanzar una bola de nieve (el botón ❄ de la pantalla). En el trineo, el stick izquierdo gira y frena, y ✕ / A bota'):'')+
     (WP.heroes?r('','<b>Superhéroes:</b> L1 / LB (o ✕ / A dos veces) echa a volar o aterriza; △ / Y usa el primer poder y R1 / RB el segundo; volando, ✕ / A sube y L2 / LT baja; de gigante, □ / X levanta y deja coches y lanchas, y de mini, monta en el perro; ○ / B lo termina',t('Héroes'),t('Héroes')):'')+
     (WP.cuentas?r('','<b>Cuentas:</b> con un disfraz puesto y a pie, pulsar el stick derecho pone una cuenta que <b>supercarga</b> el poder (botón ⚡). En la tarjeta de cuentas, la cruceta mueve el foco por el teclado de números, ✕ / A pulsa la tecla y ○ / B la cierra (en modo deberes no se puede cerrar)',t('R3'),t('RS')):'')+
+    pdLegend(r,t)+
     r('BACK','<b>Desatascar</b>: saca el coche, el kart, el caballo o la bici (o a ti) al sitio libre más cercano, mirando hacia fuera')+
     r('START','Abrir el menú')+
     '</tbody></table>'+

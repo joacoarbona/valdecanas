@@ -12,7 +12,7 @@ function gpClick(id){ const e=document.getElementById(id); if(gpVis(e)){ e.click
 // light: a notice (an invitation, the copilot question) you answer with the d-pad and ✕ / ○ while the sticks keep driving
 const GP_MOVE=['walk','drive','ride','jet','ski','bike','pas','glide','fall','deck'];
 function gpRoot(){ const q=id=>document.getElementById(id), mv=GP_MOVE.includes(S.mode);
-  const L=[['qkHud',0,()=>qkSkip(),()=>'Saltar'],['qkCard',0,()=>qkCardClose()],['qkPlan',0,()=>qkBack()],['azCard',0,()=>azCardClose()],['azPlan',0,()=>azBack()],['aqCard',0,()=>aqCardClose()],['aqPlan',0,()=>aqBack()],['aqSheet',0,()=>gpClick('aqShX')||(q('aqSheet').hidden=true)],['znPick',0,()=>q('znPickNo').click(),()=>'Cancelar'],['mtCard',0,()=>mtBack(),()=>MT.q&&MT.q.hw&&MT.q.st!=='end'?'':MT.q&&MT.q.st==='offer'?'Ahora no':'Cerrar'],['mtSheet',0,()=>gpClick('mtClose')||(q('mtSheet').hidden=true)],['mpPrompt',1,()=>q('mpPromptNo').click(),()=>q('mpPromptNo').textContent],['hlAsk',1,()=>q('hlTrato').click(),()=>'Trato'],['carPrompt',1,()=>q('carNo').click(),()=>q('carNo').textContent],['pasPrompt',1,()=>q('pasNo').click(),()=>q('pasNo').textContent],
+  const L=[['pdCard',0,()=>pdClose()],['fzBox',0,null],['qkHud',0,()=>qkSkip(),()=>'Saltar'],['qkCard',0,()=>qkCardClose()],['qkPlan',0,()=>qkBack()],['azCard',0,()=>azCardClose()],['azPlan',0,()=>azBack()],['aqCard',0,()=>aqCardClose()],['aqPlan',0,()=>aqBack()],['aqSheet',0,()=>gpClick('aqShX')||(q('aqSheet').hidden=true)],['znPick',0,()=>q('znPickNo').click(),()=>'Cancelar'],['mtCard',0,()=>mtBack(),()=>MT.q&&MT.q.hw&&MT.q.st!=='end'?'':MT.q&&MT.q.st==='offer'?'Ahora no':'Cerrar'],['mtSheet',0,()=>gpClick('mtClose')||(q('mtSheet').hidden=true)],['mpPrompt',1,()=>q('mpPromptNo').click(),()=>q('mpPromptNo').textContent],['hlAsk',1,()=>q('hlTrato').click(),()=>'Trato'],['carPrompt',1,()=>q('carNo').click(),()=>q('carNo').textContent],['pasPrompt',1,()=>q('pasNo').click(),()=>q('pasNo').textContent],
     ['photoOv',0,()=>gpClick('phClose')||(q('photoOv').hidden=true)],['avEd',0,()=>{ q('avEd').hidden=true; S.overlay=false; }],['modal',0,closeModal],['mapOv',0,hideMap],
     ['hotelSheet',0,()=>gpClick('hotelClose')||(q('hotelSheet').hidden=true)],['kartSheet',0,()=>gpClick('kgBack')||gpClick('kartClose')||kartSheetClose(),()=>gpVis(q('kgBack'))?'Volver':'Cerrar'],
     ['bkSheet',0,()=>gpClick('bkClose')||(q('bkSheet').hidden=true)],['flSheet',0,()=>gpClick('flClose')||(q('flSheet').hidden=true)],['tdSheet',0,()=>gpClick('tdClose')||(q('tdSheet').hidden=true)],['sxSheet',0,()=>gpClick('sxClose')||(q('sxSheet').hidden=true)],['lkSheet',0,()=>gpClick('lkClose')||(q('lkSheet').hidden=true)],['tqSheet',0,()=>gpClick('tqClose')||(q('tqSheet').hidden=true)],['hlSheet',0,()=>gpClick('hlClose')||(q('hlSheet').hidden=true)],['kdSheet',0,()=>gpClick('kdClose')||(q('kdSheet').hidden=true)],['fgSheet',0,()=>gpClick('fgClose')||(q('fgSheet').hidden=true)],['hrSheet',0,()=>gpClick('hrClose')||(q('hrSheet').hidden=true)],['bqSheet',0,()=>gpClick('bqClose')||(q('bqSheet').hidden=true)],['mcCook',0,()=>mcCookClose()],['maTalk',0,()=>maTalkClose()],['maSheet',0,()=>gpClick('maClose')||(q('maSheet').hidden=true)],['nvSheet',0,()=>gpClick('nvClose')||(q('nvSheet').hidden=true)],['tgSheet',0,()=>gpClick('tgClose')||(q('tgSheet').hidden=true)],['shSheet',0,()=>gpClick('shClose')||(q('shSheet').hidden=true)],['cirSheet',0,()=>gpClick('cirClose')||(q('cirSheet').hidden=true)],
@@ -66,7 +66,8 @@ function gpTab(R,s){ const T=R.el.querySelector('.tabs'); if(!T) return false; c
   let i=B.findIndex(b=>b.classList.contains('on')); i=((i<0?0:i+s)%B.length+B.length)%B.length; const k=B[i].dataset.k; B[i].click(); GPN.key=k?'[data-k="'+k+'"]':''; GPN.el=null;
   const nb=gpFind(R.el,GPN.key,gpList(R.el)); if(nb){ gpSet(nb,true); try{ nb.scrollIntoView({block:'nearest',inline:'center'}); }catch(_){ } } return true; }
 // the help bar along the bottom, with the symbols of the pad you have; only while a pad is in use and a window is open
-function gpBarSet(R){ const bar=$('gpBar'); if(!bar) return; const on=!!R&&GPN.pad>=GPN.ptr&&GP.known.size>0;
+function gpBarSet(R){ const bar=$('gpBar'); if(!bar) return; if(!R&&PDM.bar) return; if(R&&PDM.bar){ PDM.bar=''; bar.classList.remove('pdl'); document.body.classList.remove('pdbq'); }   // en un plano o en los bloques la escribe g3pd.js
+  const on=!!R&&GPN.pad>=GPN.ptr&&GP.known.size>0;
   const tabs=on&&!R.light&&!!R.el.querySelector('.tabs button'), sc=on&&!R.light&&!!gpScrollBox(R);
   const k=on?[R.id,R.light,GPN.kind,tabs,sc,R.bt].join('|'):''; if(k===GPN.bar) return; GPN.bar=k;
   bar.hidden=!on; document.body.classList.toggle('gpbar',on); if(!on){ bar.innerHTML=''; return; }
@@ -74,7 +75,7 @@ function gpBarSet(R){ const bar=$('gpBar'); if(!bar) return; const on=!!R&&GPN.p
   if(R.back) it.push('<span>'+gpChip('B')+' '+esc(R.bt)+'</span>');
   if(tabs) it.push('<span>'+gpChip('LB')+gpChip('RB')+' Pestañas</span>');
   if(sc) it.push('<span><b class="gpk">R</b> Desplazar</span>');
-  if(!R.light) it.push('<span>'+gpChip('START')+' '+(R.id==='modal'?'Cerrar el menú':R.id==='intro'?'Cómo se juega':'Menú')+'</span>');
+  if(!R.light) it.push('<span>'+gpChip('START')+' '+(R.id==='modal'?'Cerrar el menú':R.id==='pdCard'?'Cerrar':R.id==='intro'?'Cómo se juega':'Menú')+'</span>');
   bar.innerHTML=it.join(''); bar.setAttribute('aria-label','Mando: '+bar.textContent);
   // the windows above leave room for the bar, however many lines it takes on a narrow screen
   document.body.style.setProperty('--gpbh',Math.ceil(bar.offsetHeight+14)+'px'); }
@@ -88,7 +89,7 @@ function gpUI(g){ const R=gpRoot(); if(!R){ if(GPN.rootId) gpDrop(); gpBarSet(nu
   if(g.down(GPB.A)&&cur){ ensureAudio(); gpPress(cur); }
   else if((g.down(GPB.B)||(R.id==='mapOv'&&g.down(GPB.Y)))&&R.back) R.back();
   else if(!R.light&&(g.down(GPB.LB)||g.down(GPB.RB))) gpTab(R,g.down(GPB.RB)?1:-1);
-  else if(!R.light&&g.down(GPB.START)){ if(R.id==='modal') closeModal(); else openModal('guia'); }
+  else if(!R.light&&g.down(GPB.START)){ if(R.id==='modal') closeModal(); else if(R.id==='pdCard') pdClose(); else if(R.id!=='fzBox') openModal('guia'); }
   if(!R.light&&(g.rx||g.ry)){ const sb=gpScrollBox(R); if(sb&&g.ry) sb.scrollTop+=g.ry*g.dt*1100; else if(R.id==='intro'){ orbit.th+=g.rx*g.dt*0.9; orbit.ph=clamp(orbit.ph-g.ry*g.dt*0.6,0.12,1.48); } }
   gpBarSet(gpRoot()); return R.light?'light':'heavy'; }
 // touching the screen or using the mouse hides the focus ring and the bar until the pad is used again

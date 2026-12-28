@@ -13,6 +13,7 @@ También están publicados como artefactos de claude.ai:
 | Qué | Enlace |
 | --- | --- |
 | Isla de Valdecañas | https://claude.ai/artifact/VPJjk2oZbbgTSJfEzQ8uCo |
+| Isla de Valdecañas, versión guardada con la Noche de Magia (28-dic; privada, no se toca) | https://claude.ai/artifact/TsXKFgjZYPtpd53beQz88C (slug d99b79cb-a585-4c78-8c59-c6d1ca744695, con `downloads`) |
 | Golf en Madrid | https://claude.ai/artifact/Q74wFpBvL8aDKZnCvd9SWK |
 | Casterton y los Lagos (privado; también en joaco.org/sedberghprep) | https://claude.ai/artifact/KjX6js8npoXRG3NBjugyag (slug 97b4488a-07b8-4f5b-88ea-7db0a950ea19, con `downloads`) |
 | Casterton: diseño y plan (doc) | https://claude.ai/artifact/BSPXGjWYAVv6AYmycKrpVF |
@@ -31,7 +32,7 @@ Los artefactos antiguos se quedaron en versiones anteriores: AeJ4a1YaoW9iw2fML7U
 ## Estructura
 
 - `src/` es la fuente de verdad.
-  - **Motor**: módulos `g3*.js` concatenados en un solo IIFE, en el orden de `ENGINE` en `src/build_pages.py`: a, f, b, d, e, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, wb, x, y, z, bk, fl, ds, gp, hl, pw, ez, dg, mg, ox, an, ts, nv, sn, tg, mt, me, of, cs, lu, fg, sc, hr, dr, td, tq, hs, ck, at, ep, zn, lk, sh, sv, sk, sb, hd, ma, mb, mc, md, lv, bq, aq, az, ay, ub, qk, ql, c. Un módulo nuevo va antes de `g3c.js`, que arranca el juego y define `window.__vg` (la API de pruebas).
+  - **Motor**: módulos `g3*.js` concatenados en un solo IIFE, en el orden de `ENGINE` en `src/build_pages.py`: a, f, b, d, e, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, wb, x, y, z, bk, fl, ds, gp, hl, pw, ez, dg, mg, ox, an, ts, nv, sn, tg, mt, me, of, cs, lu, fg, sc, hr, dr, td, tq, hs, ck, at, ep, zn, lk, sh, sv, sk, sb, hd, ma, mb, mc, md, lv, bq, aq, az, ay, ub, qk, ql, pd, c. Un módulo nuevo va antes de `g3c.js`, que arranca el juego y define `window.__vg` (la API de pruebas).
 
     | Módulo | Contenido |
     | --- | --- |
@@ -110,6 +111,7 @@ Los artefactos antiguos se quedaron en versiones anteriores: AeJ4a1YaoW9iw2fML7U
     | ub | las parcelas (PV1, `WP.bloques.parcelas` = centro de la isla): 20 solares de 18 × 14 m que son sitios de `AZ.st` (desde `UB_K0`, con `s.ub` = número y `s.ow` = casa que sale en él) y entradas de `AZ_R` sin cliente (`R.u`), así que usan el plano y el 3D de `az` y `ay`. `azSt(k)` da el sitio donde está la casa `k` (usa siempre esto, no `AZ.st[k]`). Qué casa sale en cada parcela lo calcula cada dispositivo igual (`ubPlace`, puro entre `/*UBCORE*/`: manda la más antigua y las demás van a la libre más cercana; si no caben, `UB.hid`). `ubTick` manda los cambios cada 0,5 s y levanta las casas de una en una. Sala: `aqh` una casa, `aqk` lista cada 25 s, `aqg` pide lo que falta, `aqi` invita, `ubHello` manda todo a quien entra. Guardado en `vg_az` (`p`, `t` fecha, `m` nombre, `v` habitable). Pestaña Parcelas de `aqSheet` (`ubTabHTML`), carteles `ubSign`, mapa, guía y glosario |
     | qk | campo de pruebas (AQ3, `WP.bloques.pruebas` = centro de la isla): cálculo puro entre `/*QKCORE*/` y `/*QKCORE_END*/` (Node): `qkStatic` (peso: parrilla de vigas, Cholesky por bandas), `qkSim` y `qkQuake` (viento y terremoto: plantas rígidas con tres movimientos y Newmark a 0,01 s; torsión, resonancia, vuelco, aisladores y amortiguador), `qkHouse` (casas de `g3az.js` por tiras de 1 m con refuerzos), retos `QK_R` (estrellas `st` por coste), `qkCheck`. Estado `QK` (`vg_qk`); edificio en 3D `qkRaise` con el movimiento en el sombreador, `qkPlay`, caída `qkFallGo`, choques `qkSite` |
     | ql | campo de pruebas, segunda parte: textos y motivos `QK_TX`, `QK_WHY`, plano `#qkPlan` (`qkOpen`, `qkOpenHouse`), fichas `#qkCard`, marcador `#qkHud`, `qkGoTest`, teclado, mando, pestaña Pruebas de `aqSheet`, sala (`qkPack` en `aqd`), mapa, guía y glosario |
+    | pd | construir con el mando (29-dic): tira de botones según lo que haces (`pdCtx`, `pdItems`, `pdBar`, escribe en `#gpBar`), ficha con todos los botones (`pdCard`, `#pdCard`, tablas `PD_T`; se abre con Options dentro de un plano) y dos lecciones (`PD_L.casa` y `PD_L.bloques`: cada paso con su texto y cuándo está hecho; `pdLesson`, `pdTick`, `pdNext`). Empiezan solas la primera vez que se usa el mando en una parcela vacía o en la isla de construir (`vg_pd`) |
     | c | guía, menú, entrada y arranque |
 
   - **Mundos y páginas**: `template3.html` es el HTML y el CSS. `world_common.js`, `world_valdecanas.js`, `world_madrid.js` y `world_casterton.js` llevan los datos y textos de cada mundo; cada uno activa sus partes con claves como `nautica`, `horses`, `pier` o `ruins`. `card/` es la tarjeta en directo. `card/g2.js` (G2: distancias por palo, «juega como», palo y plan del hoyo) va en la tarjeta (marca `/*G2*/` de `card.js`) y también en el motor, entre `g3r.js` y `g3s.js`, porque «Ver hoyos» lo usa.
@@ -128,7 +130,7 @@ Los artefactos antiguos se quedaron en versiones anteriores: AeJ4a1YaoW9iw2fML7U
 
 - Casterton sale en **inglés** y se cambia a español con «🌐 English / Español» del inicio (`#langRow`) o el botón del menú (`mLang`, `langSet`, que guarda `vg_lang` y recarga). Valdecañas y Madrid siguen solo en español (`VG_EN=false`). Lo activa `lang='en'` del mundo en `WORLDS` de `build_pages.py`.
 - **Cómo funciona**: el código se escribe en español. Al compilar, `i18n_js` (con `src/i18n/i18n.mjs` y acorn) cambia cada texto que tenga traducción por `(VG_EN?"English":'Español')`; las plantillas usan `${0}` para cada hueco. El HTML (`template3.html`) se escribe en inglés al compilar (`i18n_html`) y `VG_DOMES` lo devuelve al español al cargar si `vg_lang` es `es` (`g3a.js`). Los datos de `course.json` se traducen con `WP.dataEn` (`enData` de `world_common.js`).
-- **Diccionario**: `src/i18n/en_<módulo>.json` (y `en_00_base.json`, `en_template.json`, `en_world.json`, `en_card_g2.json`). Clave = el texto en español exacto. Una clave `g3fl.js|Subir` gana dentro de ese módulo (palabras que cambian según el sitio: Subir, Salir, Media…); `tpl|…` vale solo para el HTML. Los módulos solo de Valdecañas o Madrid (q, x, dg, mg, ox, an, ts, nv, sn, tg, cs, sh, sv, sk, sb, hd, ma, mb, mc, md, lv, bq, aq, az, ay, ub, qk, ql) no se traducen (`of` sí, desde que Casterton funciona sin conexión).
+- **Diccionario**: `src/i18n/en_<módulo>.json` (y `en_00_base.json`, `en_template.json`, `en_world.json`, `en_card_g2.json`). Clave = el texto en español exacto. Una clave `g3fl.js|Subir` gana dentro de ese módulo (palabras que cambian según el sitio: Subir, Salir, Media…); `tpl|…` vale solo para el HTML. Los módulos solo de Valdecañas o Madrid (q, x, dg, mg, ox, an, ts, nv, sn, tg, cs, sh, sv, sk, sb, hd, ma, mb, mc, md, lv, bq, aq, az, ay, ub, qk, ql, pd) no se traducen (`of` sí, desde que Casterton funciona sin conexión).
 - **Texto nuevo**: escríbelo en español y añade su traducción. Para ver lo que falta: concatena el motor en el orden de `ENGINE` con los rangos de cada módulo (`[[módulo, inicio, fin]]`, sin los módulos de arriba) y ejecuta `node src/i18n/i18n.mjs extract eng.js --mods rangos.json` (devuelve `[{m, k}]`, lo que falta; tiene que salir vacío). No uses `VG_EN?'…':'…'` a mano salvo cuando cambia el orden de las palabras (por ejemplo `luCentury`).
 - **Pruebas**: ms.py y mp2.py ponen `vg_lang` en `es` (las pruebas comprueban textos en español); con `VG_LANG=en` se prueban en inglés.
 
@@ -229,6 +231,17 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
    - **Artefacto nuevo sin subir los datos** (16-nov): `publish_files` solo con `index.html` envuelto y luego `copy_file` de cada `data/…` desde el artefacto anterior (`from_slug`), encadenando `base_version`; después `read_declaration` y `declare_capabilities` con `{"downloads": {}}`.
    - **Con `publish_files`** (12-nov): la página debe empezar por `<!DOCTYPE html>`, y `build/publish_<mundo>/index.html` no lo lleva. Envuélvela con `full()` de `build_pages.py` en `build/art_<mundo>/index.html` (no en `/tmp`: no se adjunta) y pasa en `files` ese `index.html` más cada fichero de `build/publish_<mundo>/data/` con su ruta (`as`: `data/…`). Después, `declare_capabilities` con `{"downloads": {}}`.
 
+## Estado a 29 de diciembre de 2026 (sin magia, el plano no se para y lecciones con el mando)
+
+- **Noche de Magia quitada** (lo pidió Joaquín; solo estaba en Valdecañas): se ha quitado la línea `magia:{…}` de `world_valdecanas.js` y, sin ella, los módulos `ma`, `mb`, `mc` y `md` no hacen nada (siguen en el código). Para que vuelva basta esa línea. La versión con magia se guarda en la rama `version-con-magia` (commit ed72550) y en el artefacto privado de la tabla, que se puede jugar. Las pruebas `magia*.txt` y `mp_magia*.txt` solo valen con la línea puesta. No la propongas ni la vuelvas a poner sin que lo pida.
+- **«A veces se queda parado»** (con el plano y el 3D): no se ha podido reproducir un bloqueo (5.400 toques al azar en los tres planos y 400 casas al azar con el jugador dentro), pero había cuatro cosas que lo podían causar, arregladas:
+  - Cada cambio del plano paraba el juego un momento: muebles (`azFurnish`, con caché `AZ_FC` y rejillas) y tejado. En las pruebas, una casa grande pasa de 89 a unos 30 ms por cambio; las casas salen idénticas (100 planos al azar).
+  - Un fallo suelto paraba para siempre el bucle del juego o el del plano. Ahora el siguiente fotograma se pide lo primero (`frame`, `azFrame`, `aqFrame`, `qkFrame`) y el fallo va a `fzFail` (lo vuelve a lanzar para que salga como `PAGEERROR` y guarda el último en `vg_fallo`). `fadeTo` ya no deja la pantalla tapada si algo falla.
+  - Si el dispositivo se queda sin la imagen 3D (contexto WebGL perdido, típico del iPad sin memoria), antes se quedaba congelado: ahora sale `#fzBox`, se recupera solo o, a los 4 s, ofrece recargar y vuelve al mismo plano (`fzReload`, `fzBack`, `vg_vuelta`).
+  - Menos carga: con el plano a pantalla completa no se pinta la isla (`planCovers`), con la casa al lado solo se pinta su hueco (`azvRect`, visor y recorte en `ppRender`), y la resolución automática no cambia con un plano abierto ni sube antes de un minuto tras bajar.
+- **Mando**: en el plano de una casa, el cursor de puertas y ventanas va de pared en pared (`azCurWall`), Create entra en la casa y Options abre la ayuda.
+- **Pruebas**: `steps/construir_mando.txt` (ms.py a 1180x820, 390x844 y 844x390; `.src` con `mkst.py`; los dos `PAGEERROR` son a propósito). Sin probar con un mando ni un iPad de verdad.
+
 ## Estado a 28 de diciembre de 2026 (PV1: las parcelas)
 
 - **Pedido por Joaquín** («¿se pueden ver jugando varios? ¿Puedes hacer varias zonas para construir varias casas?»); solo Valdecañas; módulo nuevo `g3ub.js`.
@@ -304,7 +317,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 - **Pruebas**: `steps/bloques.txt` (ms.py), `steps/bloques_movil.txt` (390x844 y 844x390) y `steps/mp_bloques.txt` (mp2.py); los tres en `.src` con `mkst.py`.
 - **Publicado** (23-dic): repo y artefacto de Valdecañas de la tabla (versión 1798032204-b2e6, solo `index.html`). joaco.org: PR #83 de `joacoarbona/master` (rama `valdecanas-bloques`, con HD1), fusionado el 23-dic con el sí de Joaquín.
 
-## Estado a 22 de diciembre de 2026 (M1: Noche de Magia)
+## Estado a 22 de diciembre de 2026 (M1: Noche de Magia; quitada el 29-dic)
 
 - **Hecho**: la noche, el Colegio de la Niebla por fuera (loma del centro, 35, −255), Bruno, Nela, Tomás con Murete, la maestra Avellana y la loba Niebla, los seis hechizos (Chispero zigzag, Farolazo raya arriba, Alzavuelo círculo, Ventolera raya de lado, Croac espiral, Broquel uve), cuatro misiones cortas, trofeo `magia`, avatares, sala, mando (L1), tecla Z, móvil, mapa, guía y glosario. Convive con la Navidad; Halloween la apaga.
 - **Límites**: las misiones son de cada uno, no de la sala; el colegio no se abre por dentro (M2); no está probado con niños ni en un móvil de verdad.

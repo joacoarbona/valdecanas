@@ -38,7 +38,7 @@ const WP={
   // SH: superhéroes (Llamarada, Turbo, Escarcha y Gigantón; g3sh.js)
   heroes:{},
   // M1: Noche de Magia (g3ma.js y g3mb.js): sitio del Colegio de la Niebla en la loma del centro (p: centro, a: giro; la fachada mira al sur)
-  magia:{p:[35,-255],a:0.6},
+  // Noche de Magia: quitada el 29-dic (Joaquín). Para que vuelva basta esta línea: magia:{p:[35,-255],a:0.6},
   // BQ1 (g3bq.js): centro de la isla de bloques, en el embalse frente al hotel (64 x 64 m); q: centro de la isla de construir (96 x 96 m); arq: centro de la isla del arquitecto (100 x 80 m, g3aq.js); casas: barrio (90 x 66 m, g3az.js); pruebas: campo de pruebas (90 x 64 m, g3qk.js); parcelas: isla de las parcelas (116 x 108 m, g3ub.js)
   bloques:{p:[-1120,-40],q:[-1212,-40],arq:[-1212,-150],casas:[-1212,-233],pruebas:[-1212,-303],parcelas:[-1092,-250]},
   // LV1 (g3lv.js): lo que levantan los poderes además de los vehículos: todos los árboles y n objetos alrededor del punto c

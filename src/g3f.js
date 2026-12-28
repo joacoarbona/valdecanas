@@ -74,13 +74,15 @@ function ppPass(mat,target,clear){ PP.quad.material=mat; renderer.setRenderTarge
 function ppWantExpo(){ return PPK.expo*(S.interior?1.55-0.12*TOD.night:1+1.25*TOD.night); }
 function ppSnapExposure(){ PP.expo=ppWantExpo(); }
 function ppRender(dt){
-  if(!FXQ){ renderer.render(scene,camera); return; }
+  if(!FXQ){ const q=azvRect(); if(q){ renderer.setViewport(...q); renderer.setScissor(...q); renderer.setScissorTest(true); } renderer.render(scene,camera); if(q){ renderer.setScissorTest(false); renderer.setViewport(0,0,viewW(),viewH()); } return; }
   ppInit(); ppSetup();
+  // con el plano al lado solo se pinta el hueco de la casa (azvCam ha recortado la cámara a ese hueco)
+  const hole=azvRect(); { const v=PP.rt.viewport, c=PP.rt.scissor; if(hole){ const k=PP.w/viewW(); v.set(hole[0]*k,hole[1]*k,hole[2]*k,hole[3]*k); } else v.set(0,0,PP.w,PP.h); c.copy(v); PP.rt.scissorTest=!!hole; }
   renderer.setRenderTarget(PP.rt); renderer.render(scene,camera);
   // exposure: the eye adapts indoors
   PP.expo+=(ppWantExpo()-PP.expo)*(1-Math.exp(-(dt||0.016)*2.5));
   let aoTex=PP.white;
-  if(FXQ===2&&PPK.ao>0){
+  if(FXQ===2&&PPK.ao>0&&!hole){
     if(PP.icN!==scene.children.length){ PP.icN=scene.children.length; ppInstanceColors(); }
     const au=renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate=false; camera.layers.set(0); scene.overrideMaterial=PP.depthMat;
     renderer.setRenderTarget(PP.dRT); renderer.render(scene,camera); scene.overrideMaterial=null; camera.layers.enable(1); renderer.shadowMap.autoUpdate=au;
