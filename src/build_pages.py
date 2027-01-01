@@ -97,7 +97,7 @@ def page(w,cfg):
     world=''.join(open(os.path.join(E,f)).read() for f in W['world'])
     eng=ENGINE; pre='var VG_EN=false,VG_LANGS=false,VG_DOMES=null;\n'
     if W.get('hd'):   # the module of the HD look goes just before g3c.js, which starts the game
-        c=open(os.path.join(E,'g3c.js')).read(); assert eng.endswith(c); eng=eng[:-len(c)]+open(os.path.join(E,'g3rx.js')).read()+c; world+='\nWP.pwa.url=VG_CFG.site;\n'
+        c=open(os.path.join(E,'g3c.js')).read(); assert eng.endswith(c); eng=eng[:-len(c)]+open(os.path.join(E,'g3rx.js')).read()+open(os.path.join(E,'g3ry.js')).read()+c; world+='\nWP.pwa.url=VG_CFG.site;\n'
     if W.get('lang'):
         t,rev=i18n_html(t); world=i18n_js(world); eng=i18n_js(ENGINE,engine_ranges())
         pre=("var VG_LANGS=true,VG_EN=(function(){var l;try{l=localStorage.getItem('vg_lang')}catch(e){}return (l||'"+W['lang']+"')==='en'})(),VG_DOMES="

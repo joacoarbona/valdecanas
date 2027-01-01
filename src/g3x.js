@@ -66,6 +66,7 @@ function buildHotel(){ const F=hxFrame(); if(!F) return; const a=F.a, y=F.deckY,
     canvas:IM({color:'#f2ead9',roughness:0.95,side:THREE.DoubleSide}),corten:IM({map:hxCorten(),roughness:0.85,metalness:0.25}),pot:IM({color:'#b9b2a6',roughness:0.85}),soil:IM({color:'#4a3a2c',roughness:1}),olive:IM({map:leafTex(),alphaTest:0.5,roughness:0.7,color:'#9fb48a'}),trunk:IM({color:'#6b5a46',roughness:0.9}),
     sign:IM({map:hxSign('ter',[['BAR · TERRAZA','700 46px Figtree, sans-serif','#f4efe6',0.5]],{w:512,h:96,bg:'#2b2d2f'}),roughness:0.5}),
     signN:IM({map:hxSign('vin',[['VINCCI VALDECAÑAS GOLF','800 64px Figtree, sans-serif','#f6f2ea',0.42],['HOTEL ★★★★ · CASA CLUB','600 30px Figtree, sans-serif','#e7c9a9',0.8]],{w:1024,h:160,bg:'#3a2418'}),roughness:0.6})};
+  if(RXON) ryTerrace(M);
   HX.glow=GLOW(1.6,1.2,0.7); HX.bulb=GLOW(1.8,1.5,0.9); M.glow=HX.glow; M.bulb=HX.bulb;
   const G={}; for(const k in M) G[k]=new IB(k==='tile'?0.5:1.2);
   const P=(s,t)=>hxW(s,t), L=s1-s0, cs=(s0+s1)/2, ct=T0+DT/2, pc=P(cs,ct);
@@ -109,7 +110,9 @@ function buildHotel(){ const F=hxFrame(); if(!F) return; const a=F.a, y=F.deckY,
   { const tO=F.tO, dp=P(HXL.doorN,tO-0.04), gy=W.terrain(dp[0],dp[1]); const gy0=Math.max(gy,F.hb.floorY-0.2); HX.doorN={x:dp[0],z:dp[1],y:gy0};
     for(const ox of [-1.55,1.55]){ const q=P(HXL.doorN+ox,tO-0.06); G.dark.bx(q[0],gy0,q[1],0.1,2.8,0.12,a); } G.dark.bx(dp[0],gy0+2.7,dp[1],3.2,0.12,0.12,a); const gg=P(HXL.doorN,tO-0.1); G.glass.bx(gg[0],gy0+0.05,gg[1],3.0,2.65,0.02,a);
     const cp=P(HXL.doorN,tO-1.6); G.corten.bx(cp[0],gy0+3.3,cp[1],5.6,0.5,3.2,a); for(const ox of [-2.6,2.6]){ const q=P(HXL.doorN+ox,tO-3.0); G.corten.bx(q[0],W.terrain(q[0],q[1])-0.2,q[1],0.3,gy0+3.5-W.terrain(q[0],q[1]),0.3,a); const pl=addPlat(q[0],q[1],a,0.3,0.3,gy0+3.4,4); pl.nostep=true; }
+    if(RXON) for(const ox of [-1.3,1.3]){ const q=P(HXL.doorN+ox,tO-1.5); ryLamp(q[0],gy0+3.1,q[1],0.85); }
     const fs=P(HXL.doorN,tO-3.21); G.signN.quad([fs[0]+F.u[0]*2.5,gy0+3.33,fs[1]+F.u[1]*2.5],[fs[0]-F.u[0]*2.5,gy0+3.33,fs[1]-F.u[1]*2.5],[fs[0]-F.u[0]*2.5,gy0+3.76,fs[1]-F.u[1]*2.5],[fs[0]+F.u[0]*2.5,gy0+3.76,fs[1]+F.u[1]*2.5],[-F.v[0],0,-F.v[1]]); }
+  if(RXON) for(let s=s0+1.5;s<s1;s+=3.4) if(s<st0-0.3||s>st1+0.3){ const p=P(s,tE-0.2); ryLamp(p[0],y+2.0,p[1],0.42); }
   HX.doorT={x:P(HXL.doorT,F.tT)[0],z:P(HXL.doorT,F.tT)[1]};
   for(const k in G){ const m=G[k].mesh(M[k],grp,k!=='glass'&&k!=='glow'&&k!=='bulb'); if(m&&(k==='glass')) m.renderOrder=2; }
   // two guests chatting at the far table of the back row

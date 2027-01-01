@@ -162,10 +162,10 @@ function hlPick(){ const vs=BLD.filter(b=>b.kind==='villa'&&b.ring); HL.villas=v
 function hlBuild(){ if(HL.built) return; HL.built=true; const T=hlTex(); HL.houses=hlPick(); const grp=new THREE.Group(); grp.visible=false; scene.add(grp); HL.grp=grp;
   const pk=[], gl=[], wood=hlMat('#4a2c1a'), gold=hlMat('#d9b23a',{emissive:Cc('#3a2a05')}), warm=new THREE.MeshBasicMaterial({color:Cc('#ffb45a'),side:THREE.DoubleSide}), web=new THREE.MeshBasicMaterial({map:T.web,transparent:true,depthWrite:false,side:THREE.DoubleSide});
   const dG=Box(0.07,2.15,1.04), kG=new THREE.TorusGeometry(0.06,0.012,6,14), hG=new THREE.SphereGeometry(0.03,8,6), wG=new THREE.PlaneGeometry(1,2.1), webG=new THREE.PlaneGeometry(0.85,0.85);
-  for(const h of HL.houses){ const tx=-h.nz, tz=h.nx; h.yaw=-Math.atan2(h.nz,h.nx); h.y=W.terrain(h.mx+h.nx*0.3,h.mz+h.nz*0.3); h.open=0;
-    const piv=new THREE.Group(); piv.position.set(h.mx+h.nx*0.05-tx*0.52,h.y,h.mz+h.nz*0.05-tz*0.52); piv.rotation.y=h.yaw; grp.add(piv); h.piv=piv;
+  for(const h of HL.houses){ const tx=-h.nz, tz=h.nx; h.yaw=-Math.atan2(h.nz,h.nx); h.y=W.terrain(h.mx+h.nx*0.3,h.mz+h.nz*0.3); h.open=0; const up=RXON&&h.b.ryD?h.b.ryD.y-h.y:0; // in HD the door has a step
+    const piv=new THREE.Group(); piv.position.set(h.mx+h.nx*0.05-tx*0.52,h.y+up,h.mz+h.nz*0.05-tz*0.52); piv.rotation.y=h.yaw; grp.add(piv); h.piv=piv;
     const d=new THREE.Mesh(dG,wood); d.position.set(0.035,1.075,0.52); d.castShadow=true; piv.add(d); const k=new THREE.Mesh(kG,gold); k.position.set(0.075,1.3,0.52); k.rotation.y=Math.PI/2; piv.add(k); const hd=new THREE.Mesh(hG,gold); hd.position.set(0.08,1.0,0.9); piv.add(hd);
-    const w=new THREE.Mesh(wG,warm); w.position.set(h.mx+h.nx*0.02,h.y+1.05,h.mz+h.nz*0.02); w.rotation.y=Math.atan2(h.nx,h.nz); grp.add(w);
+    const w=new THREE.Mesh(wG,warm); w.position.set(h.mx+h.nx*0.02,h.y+up+1.05,h.mz+h.nz*0.02); w.rotation.y=Math.atan2(h.nx,h.nz); grp.add(w);
     const wb=new THREE.Mesh(webG,web); wb.position.set(h.mx+h.nx*0.04+tx*0.75,h.y+2.25,h.mz+h.nz*0.04+tz*0.75); wb.rotation.y=Math.atan2(h.nx,h.nz); grp.add(wb);
     for(const [a,b,s] of [[0.98,0.6,0.42],[-1.3,0.45,0.27]]){ const x=h.mx+tx*a+h.nx*b, z=h.mz+tz*a+h.nz*b, y=W.terrain(x,z)+s*0.62; pk.push([x,y,z,h.yaw+(s<0.3?0.35:-0.2),s]); gl.push([x,y+s*0.15,z,s*5.2,1]); }
     gl.push([h.mx+h.nx*0.35+tx*0.62,h.y+2.35,h.mz+h.nz*0.35+tz*0.62,1.5,0]); }

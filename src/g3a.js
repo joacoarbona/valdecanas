@@ -495,7 +495,7 @@ function buildBuildings(){
   if(WP.bstyle==='madrid') return buildBuildingsMadrid();
   if(WP.bstyle==='lune') return luBuildings();
   const M=(o)=>new THREE.MeshLambertMaterial(o);
-  const gWall=new GB(true), gHotel=new GB(true), gRoof=new GB(true), gRoof2=new GB(true), gPlain=new GB(false), gCorten=new GB(false), gGlass=new GB(false), gDark=new GB(false);
+  const gWall=new GB(true), gHotel=new GB(true), gRoof=new GB(true), gRoof2=new GB(true), gPlain=RXON?ryPen('stucco','wall'):new GB(false), gCorten=RXON?ryPen('corten','corten'):new GB(false), gGlass=new GB(false), gDark=new GB(false);
   for(const b of W.BUILDINGS){
     b.solid=false; b.walkY=undefined;
     if(b.f<1||b.ext.length<3) continue;
@@ -507,7 +507,8 @@ function buildBuildings(){
     const floorY=gmin+0.15+Math.max(0,(gmax-gmin)*0.35);
     let H=kind==='hotel'?b.f*3.4+0.9:kind==='villa'?3.45+R()*0.9+Math.min(1.6,b.area/500):kind==='porch'?3.3:kind==='pergola'?2.7:2.6;
     const top=floorY+H, y0=gmin-1.2;
-    b.kind=kind; b.ring=ext; b.holesO=holes; b.floorY=floorY; b.top=top; b.base=y0;
+    b.kind=kind; b.ring=ext; b.holesO=holes; b.floorY=floorY; b.top=top; b.base=y0; if(RXON) gPlain.f0=floorY;
+    if(RXON&&kind==='pergola'){ ryPergola(b,ext,top,gmin,floorY); b.walkY=top; continue; }
     if(kind==='porch'||kind==='pergola'){
       const th=kind==='porch'?0.55:0.1, gb=kind==='porch'?gPlain:gDark;
       const tris=THREE.ShapeUtils.triangulateShape(ext.map(p=>new THREE.Vector2(p[0],p[1])),[]);
@@ -517,15 +518,15 @@ function buildBuildings(){
         gb.quad([a[0],top-th,a[1]],[c[0],top-th,c[1]],[c[0],top,c[1]],[a[0],top,a[1]],n); }
       const inset=insetRing(ext,kind==='porch'?0.25:0.12), ps=kind==='porch'?0.42:0.12;
       for(const p of inset){ gb.box(p[0],gmin-0.3,p[1],ps,top-th-gmin+0.3,ps,0); }
-      b.walkY=top; continue;
+      if(RXON) ryPorch(b,ext,top,th,gmin,floorY); b.walkY=top; continue;
     }
     // walls
     const wallsFor=(ring)=>{ for(let i=0;i<ring.length;i++){ const a=ring[i], c=ring[(i+1)%ring.length]; const dx=c[0]-a[0], dz=c[1]-a[1], L=Math.hypot(dx,dz); if(L<0.05) continue; const n=[dz/L,0,-dx/L];
-      if(kind==='hotel'){ const v0=(y0-floorY)/6.8, v1=(top-floorY)/6.8; gHotel.quad([a[0],y0,a[1]],[c[0],y0,c[1]],[c[0],top,c[1]],[a[0],top,a[1]],n,[0,v0],[L/6.4,v0],[L/6.4,v1],[0,v1]); continue; }
-      const np=Math.max(1,Math.round(L/3)); for(let k=0;k<np;k++){ const t0=k/np, t1=(k+1)/np; const p0=[a[0]+dx*t0,a[1]+dz*t0], p1=[a[0]+dx*t1,a[1]+dz*t1];
+      if(RXON&&kind==='hotel'){ ryEdge(b,ring,a,c,L,n); continue; } if(kind==='hotel'){ const v0=(y0-floorY)/6.8, v1=(top-floorY)/6.8; gHotel.quad([a[0],y0,a[1]],[c[0],y0,c[1]],[c[0],top,c[1]],[a[0],top,a[1]],n,[0,v0],[L/6.4,v0],[L/6.4,v1],[0,v1]); continue; }
+      const np=Math.max(1,Math.round(L/3)), ed=RXON?ryEdge(b,ring,a,c,L,n):null; for(let k=0;k<np;k++){ const t0=k/np, t1=(k+1)/np; const p0=[a[0]+dx*t0,a[1]+dz*t0], p1=[a[0]+dx*t1,a[1]+dz*t1];
         let ty=0, nc=0; if(kind==='villa'&&L/np>1.8){ const r=R(); ty=r<0.42?0:r<0.66?1:r<0.86?2:3; if(csK) [ty,nc]=csPanelTy(p0,p1); }
         const cellI=ty+(ty>0&&occ&&R()<0.75?4:0); const u0=(cellI+0.04)/8, u1=(cellI+0.96)/8, v0=(y0-floorY)/6, v1=(top-floorY)/6;
-        if(kind==='villa') (b.panels||(b.panels=[])).push({p0,p1,ty,n,nc});
+        if(kind==='villa') (b.panels||(b.panels=[])).push({p0,p1,ty,n,nc}); if(ed){ if(kind==='villa') ed.ps.push([t0*L,{p0,p1,ty,nc,lt:cellI>3}]); continue; }
         gWall.quad([p0[0],y0,p0[1]],[p1[0],y0,p1[1]],[p1[0],top,p1[1]],[p0[0],top,p0[1]],n,[u0,v0],[u1,v0],[u1,v1],[u0,v1]); } } };
     wallsFor(ext); holes.forEach(wallsFor);
     // parapet, inner parapet faces and the gravel roof
@@ -544,17 +545,17 @@ function buildBuildings(){
     if(kind==='hotel'){ for(let k=0;k<4;k++){ const p=I2[(R()*I2.length)|0], q=b.c; const t=0.3+R()*0.5; const sx=p[0]+(q[0]-p[0])*t, sz=p[1]+(q[1]-p[1])*t; if(W.pointInPoly(sx,sz,extI)) gPlain.box(sx,roofY,sz,2.2+R()*2,1.4,1.6+R(),R()*3); } }
     b.solid=true; b.walkY=roofY; BLD.push(b);
   }
-  const atlas=villaAtlas(), hf=hotelFacade();
+  if(!RXON){ const atlas=villaAtlas(), hf=hotelFacade();
   let wm, hm;
   if(FXQ){ const vo=villaORM(), ho=hotelORM(); vo.encoding=ho.encoding=THREE.LinearEncoding;
     wm=envMat(new THREE.MeshStandardMaterial({color:new THREE.Color(0.86,0.82,0.76),map:atlas.map,emissiveMap:atlas.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0,roughnessMap:vo,metalnessMap:vo,roughness:1,metalness:1}),0.75);
     hm=envMat(new THREE.MeshStandardMaterial({map:hf.map,emissiveMap:hf.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0,roughnessMap:ho,metalnessMap:ho,roughness:1,metalness:1}),1.0); }
   else { wm=M({map:atlas.map,emissiveMap:atlas.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0}); hm=M({map:hf.map,emissiveMap:hf.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0}); }
-  if(RXON){ rxWall(wm,{h:6}); rxWall(hm,{h:6.8}); }
   wm.userData.nightK=1.0; hm.userData.nightK=0.85; NIGHTMATS.push(wm,hm);
-  BLDMESH.push(gWall.mesh(wm)); BLDHIDE.push(gHotel.mesh(hm));
+  BLDMESH.push(gWall.mesh(wm)); BLDHIDE.push(gHotel.mesh(hm)); }
   { const r1=M({map:gravelTex('#8a5a44',51)}), r2=M({map:gravelTex('#9a958c',52)}); if(RXON){ r1.color.setRGB(1.25,1.42,1.55); for(const r of [r1,r2]) rxPlain(r,{l:RXL.stone,s:1.1,a:0.016,d:0.30}); } ROOFMATS.push(r1,r2); BLDHIDE.push(gRoof.mesh(r1,false),gRoof2.mesh(r2,false)); }
-  { const pm=M({color:Cc('#d4b884')}); if(RXON){ pm.color.multiply(new THREE.Color(0.88,0.84,0.78)); rxPlain(pm); } BLDMESH.push(gPlain.mesh(pm),gCorten.mesh(M({color:Cc('#7a3f22')}))); } BLDHIDE.push(gGlass.mesh(FXQ?envMat(new THREE.MeshStandardMaterial({color:Cc('#1d2a33'),roughness:0.06,metalness:0.6}),1.2):M({color:Cc('#22303a'),emissive:Cc('#0c151b')}),false)); BLDMESH.push(gDark.mesh(M({color:Cc('#5b4733')}))); for(let i=BLDMESH.length-1;i>=0;i--) if(!BLDMESH[i]) BLDMESH.splice(i,1);
+  if(!RXON) BLDMESH.push(gPlain.mesh(M({color:Cc('#d4b884')})),gCorten.mesh(M({color:Cc('#7a3f22')}))); BLDHIDE.push(gGlass.mesh(FXQ?envMat(new THREE.MeshStandardMaterial({color:Cc('#1d2a33'),roughness:0.06,metalness:0.6}),1.2):M({color:Cc('#22303a'),emissive:Cc('#0c151b')}),false)); BLDMESH.push(gDark.mesh(M({color:Cc('#5b4733')}))); for(let i=BLDMESH.length-1;i>=0;i--) if(!BLDMESH[i]) BLDMESH.splice(i,1);
+  if(RXON) ryBuild();
 }
 
 /* ================= Madrid buildings: stucco chalets with tiled hip roofs, brick or plaster blocks; grouped in 400 m

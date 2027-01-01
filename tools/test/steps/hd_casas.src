@@ -1,0 +1,39 @@
+# Casas con volumen de la versión HD (ms.py valdecanas-hd; se escribe en .src y se une con mkst.py). Cada comprobación que falla lanza un error (FAIL).
+{{
+(()=>{ const v=__vg; v.setPaused(true); if(v.NV&&v.NV.on) v.nvSet(false); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(5,1/30); v.setTOD('manana');
+window.__si=(c,t)=>{ if(!c) throw new Error('NO: '+t); return t; };
+window.__ver=(x,z,h,tx,tz,ty)=>{ if(v.S.mode!=='walk') v.setMode('walk'); v.P.x=x; v.P.z=z; v.P.y=v.W.terrain(x,z); v.P.vx=v.P.vz=0; v.S.snap=true; v.tick(14,1/30); const c=v.camera; v.rig.root.visible=false; c.position.set(x,v.W.terrain(x,z)+h,z); c.lookAt(tx,ty,tz); c.updateMatrixWorld(true); v.rxTreesTick(true); v.ryAll(); v.ryTick(0); v.ryPlantsTick(true); };
+window.__casa=(u,w,h,tu,tw,th)=>{ const a=v.csW(u,w), b=v.csW(tu,tw); __ver(a[0],a[1],h,b[0],b[1],v.csB().floorY+th); };
+const V=v.RY.V, vi=V.filter(b=>b.kind==='villa'), ho=V.filter(b=>b.kind==='hotel'); let op=0; for(const b of V) for(const e of b.ryE) op+=e.ops.filter(o=>o.ty!==5).length;
+return [__si(vi.length===215,'215 villas'),__si(ho.length===7,'7 cuerpos del hotel'),__si(v.RY.glass.geometry.attributes.position.count===op*4,'un cristal por hueco: '+op),__si(vi.filter(b=>b.ryD).length>100,'puertas de entrada: '+vi.filter(b=>b.ryD).length),__si(v.RY.lp.length>100,'focos: '+v.RY.lp.length),__si(v.RY.pl.n>2000,'plantas: '+v.RY.pl.n),'ms al cargar: '+v.RY.ms]; })()
+}}
+{{
+(()=>{ const v=__vg, b=v.csB(); let n=0, m=0; for(const e of b.ryE) for(const o of e.ops) if(o.ty===1||o.ty===2) n++; for(const p of b.panels) if(p.ty===1||p.ty===2) m++;
+let plan=0, dentro=0; for(const a of v.RY.pc.values()) for(const p of a){ for(const q of v.RY.pave) if(v.W.pointInPoly(p.x,p.z,q[0])) plan++; for(const c of v.RY.V) if(v.inBld(c,p.x,p.z)) dentro++; }
+return [__si(n>=m-1,'huecos de nuestra casa: '+n+' de '+m),__si(b.ryD,'puerta de nuestra casa'),__si(b.ryOn,'luz en casa'),__si(!plan,'ninguna planta en una terraza'),__si(!dentro,'ninguna planta dentro de una casa')]; })()
+}}
+js: (__casa(-5.5,7.5,1.7,-2.2,0,1.3),[__si([...__vg.RY.near.keys()].some(q=>q.b===__vg.csB()),'detalle de cerca'),__si(__vg.RY.U.uLp.value[0].w===0,'focos apagados de día'),__vg.RY.near.size])
+shot: hdc_casa_sur
+js: (__casa(4.6,-20,1.7,1.6,-15,1.3),1)
+shot: hdc_casa_puerta
+{{
+(()=>{ const v=__vg, b=v.csB(), R=b.ryR, at=b.ryB.mesh.geometry.attributes.position.array, gl=v.RY.glass.geometry.attributes.position.array; window.__an=[Array.from(at.slice(R[0]*3,R[1]*3)),Array.from(gl.slice(R[2]*3,R[3]*3))]; v.rig.root.visible=true; v.csGo();
+return new Promise(r=>setTimeout(()=>{ v.tick(6,1/30); const near=[...v.RY.near].find(q=>q[0].b===b); r([__si(v.S.interior&&v.S.interior.casa,'dentro de casa'),__si(v.RY.inB===b,'huecos recogidos'),__si(at.slice(R[0]*3,R[1]*3).every(x=>x===0)&&gl.slice(R[2]*3,R[3]*3).every(x=>x===0),'jambas y cristales fuera'),__si(!near||near[1].geometry.drawRange.count===near[1].userData.i1,'marcos fuera')]); },1500)); })()
+}}
+{{
+(()=>{ const v=__vg, b=v.csB(), R=b.ryR; v.exitVilla?v.exitVilla():v.doAction&&v.doAction(); return new Promise(r=>setTimeout(()=>{ v.tick(6,1/30); const at=b.ryB.mesh.geometry.attributes.position.array, gl=v.RY.glass.geometry.attributes.position.array; r([__si(!v.S.interior,'fuera'),__si(!v.RY.inB,'nadie dentro'),__si(__an[0].every((x,i)=>x===at[R[0]*3+i])&&__an[1].every((x,i)=>x===gl[R[2]*3+i]),'todo como estaba')]); },1500)); })()
+}}
+js: (__vg.setTOD('noche'),__casa(-5.5,7.5,1.7,-2.2,0,1.3),[__si(__vg.RY.U.uLp.value[0].w>0,'focos encendidos de noche'),__si(__vg.RY.U.uNight.value===1,'noche')])
+shot: hdc_casa_noche
+{{
+(()=>{ const v=__vg, H=v.RY.V.filter(b=>b.kind==='hotel'); let t=0,d=0,w=0; for(const b of H) for(const e of b.ryE) for(const o of e.ops){ o.door?d++:o.bal?t++:w++; } const a=v.hxW(4,24), c=v.hxW(-8,3); v.setTOD('manana'); __ver(a[0],a[1],2.2,c[0],c[1],25);
+return [__si(t>40,'terrazas del hotel: '+t),__si(v.RY.rail.geometry.index.count/6===t,'una barandilla por terraza'),__si(d===2,'dos puertas'),__si(w>60,'ventanas: '+w)]; })()
+}}
+shot: hdc_hotel_sur
+js: (()=>{ const v=__vg, a=v.hxW(13.5,-27), c=v.hxW(9.6,-16); __ver(a[0],a[1],1.8,c[0],c[1],23); return 1; })()
+shot: hdc_hotel_norte
+js: (()=>{ const v=__vg, D=v.RY.V.filter(b=>b.ryD&&b.kind==='villa')[30], d=D.ryD, e=d.e, P=(u,k)=>[e.a[0]+e.T[0]*u+e.n[0]*k,e.a[1]+e.T[1]*u+e.n[2]*k], a=P(d.u-2,5.5), c=P(d.u,0); __ver(a[0],a[1],1.7,c[0],c[1],d.y+1.1); return D.id; })()
+shot: hdc_villa_puerta
+js: (()=>{ const v=__vg; v.nvSet(true); v.NV.auto=false; v.tick(80,1/30); v.setTOD('manana'); __casa(-5.5,7.5,1.7,-2.2,0,1.3); return v.SNOWU?v.SNOWU.value:1; })()
+shot: hdc_casa_nieve
+js: (()=>{ const v=__vg; v.nvSet(false); v.setTOD('manana'); return v.guideText?1:0; })()

@@ -269,7 +269,7 @@ function csLight(I,n){ const M=I.mats; if(M.csShade&&M.csShade.emissive) M.csSha
 function csBuildOut(){ const b=csB(); if(!b||CS.out) return; const g=new THREE.Group(); CS.out=g; scene.add(g); const fl=interiorFloor(b);
   const M=(o)=>IM(o); const gravel=M({map:gravelTex('#6c5650',11),roughness:1}), rock=M({map:csRockTex(),roughness:0.85}), dark=M({color:'#2b2d2f',roughness:0.4,metalness:0.6}),
     glass=M({color:'#dfe9ee',transparent:true,opacity:0.16,roughness:0.03}), cushion=M({color:'#b9b6ae',roughness:1}), iron=M({color:'#2c3a33',roughness:0.5,metalness:0.4}), leaf=M({color:'#4f6f3a',roughness:0.9});
-  const W2=(u,v)=>csW(u,v); const box=(mat,u,v,y0,sx,sy,sz,a)=>{ const p=W2(u,v); const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat); m.position.set(p[0],y0+sy/2,p[1]); m.rotation.y=-(a===undefined?Math.atan2(WP.casa.u[1],WP.casa.u[0]):a); m.castShadow=m.receiveShadow=true; g.add(m); return m; };
+  if(RXON){ dark.color.copy(Cc('#413d39')); iron.color.copy(Cc('#4a4640')); dark.metalness=iron.metalness=0.3; for(const m of [dark,iron,rock,cushion,gravel]) envMat(m,0.75); } const W2=(u,v)=>csW(u,v); const box=(mat,u,v,y0,sx,sy,sz,a)=>{ const p=W2(u,v); const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat); m.position.set(p[0],y0+sy/2,p[1]); m.rotation.y=-(a===undefined?Math.atan2(WP.casa.u[1],WP.casa.u[0]):a); m.castShadow=m.receiveShadow=true; g.add(m); return m; };
   // gravel of the patio, a little below the floor
   { const pts=[[-2.12,-8.29],[1.45,-8.3],[1.87,-4.93],[-2.11,-4.9]].map(q=>W2(q[0],q[1]));
     const tris=THREE.ShapeUtils.triangulateShape(pts.map(p=>new THREE.Vector2(p[0],p[1])),[]); const pos=[], uv=[]; for(const t of tris) for(const k of t){ pos.push(pts[k][0],fl-0.1,pts[k][1]); uv.push(pts[k][0]/1.6,pts[k][1]/1.6); }
@@ -286,11 +286,11 @@ function csBuildOut(){ const b=csB(); if(!b||CS.out) return; const g=new THREE.G
     for(const t of [0,0.5,1]) box(dark,-0.02+1.92*t,-4.89,fl-0.12,0.06,H+0.12,0.08); box(dark,0.94,-4.89,fl+H-0.06,L,0.08,0.08); box(dark,0.94,-4.89,fl-0.12,L,0.06,0.08);
     const gm=new THREE.Mesh(new THREE.PlaneGeometry(L,H),glass); gm.position.set(mx,fl+H/2-0.06,mz); gm.rotation.y=-an; g.add(gm); const p=addPlat(mx,mz,an,L,0.14,fl+H,H+0.3); p.wall=true; }
   // under the porch by the living room: the outdoor sofa and its table
-  { const o=W2(-3.0,0.62), a=-Math.atan2(WP.casa.u[1],WP.casa.u[0]); const t=W.terrain(o[0],o[1]);
+  if(RXON) ryCasa(g,fl); else { const o=W2(-3.0,0.62), a=-Math.atan2(WP.casa.u[1],WP.casa.u[0]); const t=W.terrain(o[0],o[1]);
     box(cushion,-3.0,0.62,t,2.0,0.42,0.8); box(cushion,-3.0,0.28,t+0.42,2.0,0.42,0.16); for(const sd of [-1,1]) box(cushion,-3.0+sd*0.92,0.62,t+0.42,0.16,0.22,0.8);
     box(dark,-3.0,1.6,t,0.9,0.38,0.55); }
   // the kitchen porch: table and four iron chairs, and a lantern on the wall
-  { const t=W.terrain(...W2(-11.3,-8.75)); box(iron,-11.3,-8.75,t+0.72,0.8,0.04,1.2); for(const [du,dv] of [[-0.35,-0.55],[0.35,-0.55],[-0.35,0.55],[0.35,0.55]]) box(iron,-11.3+du,-8.75+dv,t,0.04,0.72,0.04);
+  if(!RXON){ const t=W.terrain(...W2(-11.3,-8.75)); box(iron,-11.3,-8.75,t+0.72,0.8,0.04,1.2); for(const [du,dv] of [[-0.35,-0.55],[0.35,-0.55],[-0.35,0.55],[0.35,0.55]]) box(iron,-11.3+du,-8.75+dv,t,0.04,0.72,0.04);
     for(const [du,dv] of [[-0.75,-0.3],[-0.75,0.3],[0.72,-0.3],[0.72,0.3]]){ box(iron,-11.3+du,-8.75+dv,t+0.42,0.42,0.04,0.42); box(iron,-11.3+du+(du<0?-0.19:0.19),-8.75+dv,t+0.42,0.03,0.5,0.42); for(const sx of [-0.18,0.18]) for(const sz of [-0.18,0.18]) box(iron,-11.3+du+sx,-8.75+dv+sz,t,0.025,0.44,0.025); }
     box(dark,-10.12,-7.6,fl+1.9,0.12,0.36,0.14); }
   // plaque and number by the front door
