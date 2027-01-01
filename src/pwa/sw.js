@@ -5,7 +5,7 @@
      y el juego enseña «Versión nueva lista · Actualizar» (mensaje skip).
    - La tarjeta en directo va primero por la red (para tener siempre la última) y, sin conexión o si tarda, sale de la copia.
    - Lo demás (salas por MQTT, la nube del grupo en Supabase, el viento) va por la red como siempre. */
-const V='__V__', PRE='__PRE__', CACHE=PRE+V, SCOPE='__SCOPE__', CORE=__CORE__, OPT=__OPT__, FONTS=__FONTS__, MB=__MB__;
+const V='__V__', PRE='__PRE__', CACHE=PRE+V, SCOPE='__SCOPE__', DATA='__DATA__', CORE=__CORE__, OPT=__OPT__, FONTS=__FONTS__, MB=__MB__;
 const HK='x-vg-h';
 function say(m){ return self.clients.matchAll({includeUncontrolled:true,type:'window'}).then(cs=>cs.forEach(c=>c.postMessage(m))).catch(()=>{}); }
 async function getOne(u,h,c,old){
@@ -29,7 +29,7 @@ function fromCache(req,ign){ return caches.open(CACHE).then(c=>c.match(req,{igno
 function store(req,res){ if(res&&res.ok&&(res.type==='basic'||res.type==='cors')){ const cp=res.clone(); caches.open(CACHE).then(c=>c.put(req,cp)).catch(()=>{}); } return res; }
 self.addEventListener('fetch',e=>{
   const q=e.request; if(q.method!=='GET') return; const u=new URL(q.url), same=u.origin===self.location.origin;
-  if(same&&!u.pathname.startsWith(SCOPE)) return;
+  if(same&&!u.pathname.startsWith(SCOPE)&&!u.pathname.startsWith(DATA)) return;   // DATA: los datos pueden ser los de otra dirección (la versión HD usa los de /valdecanas/)
   if(q.mode==='navigate'&&same){
     if(u.pathname.startsWith(SCOPE+'tarjeta')){ const key=SCOPE+'tarjeta/';
       e.respondWith(new Promise(res=>{ let done=false; const fb=()=>fromCache(key).then(r=>{ if(!done&&r){ done=true; res(r); } });
@@ -38,5 +38,5 @@ self.addEventListener('fetch',e=>{
     if(u.pathname===SCOPE||u.pathname===SCOPE+'index.html'){ e.respondWith(fromCache(SCOPE).then(r=>r||fetch(q))); return; }
     return; }
   if(same||/(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname)){
-    e.respondWith(fromCache(q,same&&u.pathname.startsWith(SCOPE+'data/')).then(r=>r||fetch(q).then(x=>/fonts\./.test(u.hostname)?store(q,x):x))); }
+    e.respondWith(fromCache(q,same&&u.pathname.startsWith(DATA)).then(r=>r||fetch(q).then(x=>/fonts\./.test(u.hostname)?store(q,x):x))); }
 });

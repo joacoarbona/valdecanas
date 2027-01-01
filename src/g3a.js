@@ -27,6 +27,8 @@ const VIEW={w:0,h:0}; function measureView(){ const de=document.documentElement;
 function viewW(){ return VIEW.w||innerWidth; } function viewH(){ return VIEW.h||innerHeight; }
 // FXQ: 2 = full HDR pipeline (MSAA, ambient occlusion, bloom), 1 = HDR + bloom, 0 = direct rendering with ACES tone mapping
 const FXQ=(()=>{ if(/[?&]nofx=1/.test(location.search)) return 0; try{ const gl=document.createElement('canvas').getContext('webgl2'); if(!gl||!gl.getExtension('EXT_color_buffer_float')) return 0; const lc=gl.getExtension('WEBGL_lose_context'); if(lc) lc.loseContext(); return HIGH?2:1; }catch(e){ return 0; } })();
+// RXON: the «HD» look (g3rx.js), only in the pages built with VG_CFG.hd; every hook of that module is behind it
+const RXON=!!(FXQ&&(window.VG_CFG||{}).hd&&!/[?&]hd=0/.test(location.search));
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!FXQ,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, FXQ?(HIGH?1.75:1.25):(HIGH?2:1.5)));
 renderer.setSize(viewW(),viewH(),false);
@@ -43,7 +45,7 @@ camera.position.set(900,600,900);
 const sunDir=new V3(-0.42,0.74,0.53).normalize();
 const hemi=new THREE.HemisphereLight(Cc('#e3edf5'),Cc('#7d6f4d'),0.55); scene.add(hemi);
 const sun=new THREE.DirectionalLight(Cc('#fff1da'),0.82); scene.add(sun); scene.add(sun.target);
-sun.castShadow=true; sun.shadow.mapSize.set(FXQ===2?4096:HIGH?2048:1024,FXQ===2?4096:HIGH?2048:1024);
+sun.castShadow=true; { const ms=FXQ===2?4096:HIGH||RXON?2048:1024; sun.shadow.mapSize.set(ms,ms); }
 Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:1200});
 sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.35;
 
@@ -138,6 +140,7 @@ const TODC={
   deep:['#07121a','#0b1b24','#1f3a45','#284e59','#2d5a66','#2e5c68','#2e5c68']};
 const TODI={sun:[0.42,0.38,0.24,0.54,0.78,0.84,0.86],hemi:[0.3,0.3,0.36,0.56,0.63,0.6,0.6]};
 const LIGHTK=FXQ?{sun:1.18,hemi:0.74}:{sun:1.12,hemi:0.85};
+if(RXON){ TODC.zen.splice(0,2,'#0c1729','#17263f'); TODC.hor.splice(0,2,'#1a2c44','#26395a'); TODC.hsky.splice(0,2,'#35476a','#40527a'); TODC.zen.splice(4,3,'#3f7fc8','#2f78cf','#2a75d0'); TODC.hor.splice(4,3,'#e4c9ae','#bcd6ee','#b8d4ee'); TODC.hgnd=['#20242c','#282b33','#5d4e40','#94805f','#a8956f','#b3a07a','#b8a680']; LIGHTK.sun=1.30; LIGHTK.hemi=1.08; }
 const _tc=new THREE.Color(), _tc2=new THREE.Color();
 function keyAt(el){ let i=0; while(i<TODK.length-2&&el>TODK[i+1]) i++; const t=Math.max(0,Math.min(1,(el-TODK[i])/(TODK[i+1]-TODK[i]))); return [i,t]; }
 function colAt(arr,el,out){ const [i,t]=keyAt(el); out.copy(Cc(arr[i])).lerp(_tc2.copy(Cc(arr[i+1])),t); return out; }
@@ -146,7 +149,7 @@ function applyTOD(el,dir,mul){
   TOD.elev=el; const night=1-sstep(-10,-1,el); TOD.night=night;
   const moon=dirFromElAz(38,150); const k=sstep(-7,-1,el); sunDir.copy(moon).lerp(dir,k).normalize(); if(sunDir.y<0.08&&el>-1){ sunDir.y=Math.max(sunDir.y,0.08); sunDir.normalize(); }
   colAt(TODC.sunc,el,sun.color); sun.intensity=numAt(TODI.sun,el)*LIGHTK.sun*(mul&&mul.sun||1);
-  colAt(TODC.hsky,el,hemi.color); colAt(TODC.hgnd,el,hemi.groundColor); hemi.intensity=numAt(TODI.hemi,el)*LIGHTK.hemi*(mul&&mul.hemi||1);
+  colAt(TODC.hsky,el,hemi.color); colAt(TODC.hgnd,el,hemi.groundColor); hemi.intensity=numAt(TODI.hemi,el)*LIGHTK.hemi*(mul&&mul.hemi||1); if(RXON) hemi.intensity*=1+0.25*night+0.22*sstep(11,3,el)*(1-night);
   const hor=colAt(TODC.hor,el,new THREE.Color()), zen=colAt(TODC.zen,el,new THREE.Color());
   scene.fog.color.copy(hor); scene.background.copy(hor);
   const su=sky.material.uniforms; su.uHor.value.copy(hor); su.uZen.value.copy(zen);
@@ -165,7 +168,7 @@ function applyTOD(el,dir,mul){
 // indoors: the sun keeps its strength (it enters through the real openings and draws its patches), the sky fill drops
 // to what the windows let in, lamps and daylight fills take over, and the room's own reflection map adds the bounce
 function interiorLight(){ const I=S.interior; if(!I) return; const n=TOD.night, day=1-n;
-  hemi.intensity*=FXQ?0.42:0.7; hemi.groundColor.copy(Cc('#8f867a')).lerp(_tc.copy(Cc(I.th.fc)),0.25).multiplyScalar(0.6+0.3*day);
+  hemi.intensity*=(FXQ?0.42:0.7)*(RXON?0.685+0.295*n:1); hemi.groundColor.copy(Cc('#8f867a')).lerp(_tc.copy(Cc(I.th.fc)),0.25).multiplyScalar(0.6+0.3*day);
   const lampK=FXQ?(0.07+1.45*n):(0.25+0.9*n);
   for(const l of intLights) l.intensity=l.userData.on?lampK:0;
   for(const l of winLights){ l.intensity=l.userData.on?0.85*day*Math.min(1,Math.max(0,(TOD.elev+2)/10)):0; if(l.userData.on) l.color.copy(hemi.color).lerp(_tc.copy(sun.color),0.35); }
@@ -231,7 +234,7 @@ function outerColor(x,z,h){
    when you are near, a sharper photo tile of its own (worlds that ship them) */
 const CT={tiles:[],mat:null,det:null,surfB:null,ts:0,photo:null,lastX:1e9,lastZ:1e9,lastY:1e9,tick:0};
 function coreMaterial(tex,x0,z0,size){
-  const mat=new THREE.MeshLambertMaterial({map:tex}); mat.userData.mapB=new V3(x0,z0,size);
+  const mat=new THREE.MeshLambertMaterial({map:tex}); mat.userData.mapB=new V3(x0,z0,size); if(RXON) return rxGround(mat);
   mat.onBeforeCompile=function(sh){ injectWP(sh); sh.uniforms.tSurf={value:surfTex}; sh.uniforms.tDet={value:CT.det}; sh.uniforms.uSurfB={value:CT.surfB}; sh.uniforms.uMapB={value:this.userData.mapB};
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;\nuniform sampler2D tSurf; uniform sampler2D tDet; uniform vec3 uSurfB; uniform vec3 uMapB; uniform float uSnow;\n'+NOISE_GLSL)
       .replace('#include <map_fragment>','{ vec2 muv=(vWP.xz-uMapB.xy)/uMapB.z; vec4 texelColor=texture2D(map,vec2(muv.x,1.0-muv.y)); texelColor=mapTexelToLinear(texelColor); diffuseColor*=texelColor; }\n'+CORE_FRAG+SNOW_GLSL); sh.uniforms.uSnow=SNOWU; };
@@ -370,7 +373,7 @@ function numberAtlas(){ const c=document.createElement('canvas'); c.width=384; c
   for(let n=1;n<=18;n++){ const i=(n-1)%6, j=Math.floor((n-1)/6); g.fillText(String(n),i*64+32,j*64+35); }
   const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=Math.min(4,MAXANI); return t; }
 function buildGolf(){
-  const teeMat=new THREE.MeshLambertMaterial({color:Cc('#74b552'),side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,transparent:true,opacity:0.45});
+  const teeMat=new THREE.MeshLambertMaterial({color:Cc('#74b552'),side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,transparent:true,opacity:0.45}); if(RXON){ teeMat.color.copy(Cc('#6d9a4c')); teeMat.opacity=0.36; rxPlain(teeMat,{l:RXL.turf,s:1.35,a:0.010,d:0.10,sn:1}); }
   const gTee=new GB(false), gWood=new GB(false), gNum=new GB(true), gCup=new GB(false);
   const marks=new THREE.InstancedMesh(new THREE.SphereGeometry(0.22,10,8),new THREE.MeshLambertMaterial({color:Cc('#2f6bd6')}),W.HOLES.length*2);
   const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035,0.035,2.6,6),new THREE.MeshLambertMaterial({color:Cc('#ffffff')}),W.HOLES.length);
@@ -547,10 +550,11 @@ function buildBuildings(){
     wm=envMat(new THREE.MeshStandardMaterial({color:new THREE.Color(0.86,0.82,0.76),map:atlas.map,emissiveMap:atlas.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0,roughnessMap:vo,metalnessMap:vo,roughness:1,metalness:1}),0.75);
     hm=envMat(new THREE.MeshStandardMaterial({map:hf.map,emissiveMap:hf.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0,roughnessMap:ho,metalnessMap:ho,roughness:1,metalness:1}),1.0); }
   else { wm=M({map:atlas.map,emissiveMap:atlas.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0}); hm=M({map:hf.map,emissiveMap:hf.em,emissive:new THREE.Color(1,1,1),emissiveIntensity:0}); }
+  if(RXON){ rxWall(wm,{h:6}); rxWall(hm,{h:6.8}); }
   wm.userData.nightK=1.0; hm.userData.nightK=0.85; NIGHTMATS.push(wm,hm);
   BLDMESH.push(gWall.mesh(wm)); BLDHIDE.push(gHotel.mesh(hm));
-  { const r1=M({map:gravelTex('#8a5a44',51)}), r2=M({map:gravelTex('#9a958c',52)}); ROOFMATS.push(r1,r2); BLDHIDE.push(gRoof.mesh(r1,false),gRoof2.mesh(r2,false)); }
-  BLDMESH.push(gPlain.mesh(M({color:Cc('#d4b884')})),gCorten.mesh(M({color:Cc('#7a3f22')}))); BLDHIDE.push(gGlass.mesh(FXQ?envMat(new THREE.MeshStandardMaterial({color:Cc('#1d2a33'),roughness:0.06,metalness:0.6}),1.2):M({color:Cc('#22303a'),emissive:Cc('#0c151b')}),false)); BLDMESH.push(gDark.mesh(M({color:Cc('#5b4733')}))); for(let i=BLDMESH.length-1;i>=0;i--) if(!BLDMESH[i]) BLDMESH.splice(i,1);
+  { const r1=M({map:gravelTex('#8a5a44',51)}), r2=M({map:gravelTex('#9a958c',52)}); if(RXON){ r1.color.setRGB(1.25,1.42,1.55); for(const r of [r1,r2]) rxPlain(r,{l:RXL.stone,s:1.1,a:0.016,d:0.30}); } ROOFMATS.push(r1,r2); BLDHIDE.push(gRoof.mesh(r1,false),gRoof2.mesh(r2,false)); }
+  { const pm=M({color:Cc('#d4b884')}); if(RXON){ pm.color.multiply(new THREE.Color(0.88,0.84,0.78)); rxPlain(pm); } BLDMESH.push(gPlain.mesh(pm),gCorten.mesh(M({color:Cc('#7a3f22')}))); } BLDHIDE.push(gGlass.mesh(FXQ?envMat(new THREE.MeshStandardMaterial({color:Cc('#1d2a33'),roughness:0.06,metalness:0.6}),1.2):M({color:Cc('#22303a'),emissive:Cc('#0c151b')}),false)); BLDMESH.push(gDark.mesh(M({color:Cc('#5b4733')}))); for(let i=BLDMESH.length-1;i>=0;i--) if(!BLDMESH[i]) BLDMESH.splice(i,1);
 }
 
 /* ================= Madrid buildings: stucco chalets with tiled hip roofs, brick or plaster blocks; grouped in 400 m
@@ -656,7 +660,8 @@ function buildRuins(){
     const c=Math.cos(a), s=Math.sin(a);
     for(const lx of [-5.6,0,5.6]) for(const lz of [-4.6,4.6]){ gC.box(x+lx*c-lz*s,g0+0.25,z+lx*s+lz*c,0.35,fl*3.1-0.3,0.35,a); }
     if(R()<0.6){ const lz=R()<0.5?-4.7:4.7; gB.box(x-lz*s,g0+0.25,z+lz*c,sx*0.8,2.4,0.25,a); } }
-  gC.mesh(new THREE.MeshLambertMaterial({color:Cc('#a8a6a0')})); gB.mesh(new THREE.MeshLambertMaterial({color:Cc('#b0775c')}));
+  const cm=new THREE.MeshLambertMaterial({color:Cc('#a8a6a0')}), bm=new THREE.MeshLambertMaterial({color:Cc('#b0775c')}); if(RXON){ rxPlain(cm,{d:0.5,a:0.016,s:3.1}); rxPlain(bm,{d:0.4,a:0.016}); }
+  gC.mesh(cm); gB.mesh(bm);
 }
 
 /* ================= pier and marina ================= */
@@ -731,10 +736,10 @@ function buildTrees(){
     poplar:{hi:shade(lumpy(new THREE.SphereGeometry(1,9,7),0.08,9),0.6),lo:shade(new THREE.SphereGeometry(1,6,4),0.6),cols:['#b5a148','#c4b05a','#a39a3f','#8d9e49','#b9a04a']},
     spruce:{hi:shade(lumpy(new THREE.ConeGeometry(1,2,10,3),0.06,7),0.55),lo:shade(new THREE.ConeGeometry(1,2,6,1),0.55),cols:['#2c4a2e','#345536','#29432a','#3a5a38']}   // conifer plantations (WP.pineAs, Casterton)
   };
-  const trunkHi=new THREE.CylinderGeometry(0.7,1,1,6,1,true).translate(0,0.5,0);
+  const trunkHi=RXON?rxTrunkGeo():new THREE.CylinderGeometry(0.7,1,1,6,1,true).translate(0,0.5,0);
   const sphere=new THREE.Sphere(new V3(0,30,0),375);
   for(const k in TYPES){ TYPES[k].hi.boundingSphere=sphere; TYPES[k].lo.boundingSphere=sphere; } trunkHi.boundingSphere=sphere;
-  const canMat=leafyCanopy(new THREE.MeshLambertMaterial({vertexColors:true})), trunkMat=new THREE.MeshLambertMaterial({color:Cc('#5b5045')});
+  const canMat=leafyCanopy(new THREE.MeshLambertMaterial({vertexColors:true})), trunkMat=new THREE.MeshLambertMaterial({color:Cc('#5b5045')}), trunkBy={};
   const CH=WP.treeChunk||512, chunks=new Map(), OX=W.CORE[0], OZ=W.CORE[1];
   for(const t of W.TREES){
     const x=t.x, z=t.z; const g=W.terrain(x,z); if(W.SEA&&g<0.3) continue; const code=W.surfAt(x,z); if(code===0||code>=20||(code>=3&&code<=7)||code===9||code===11) continue;
@@ -753,11 +758,11 @@ function buildTrees(){
     const cy=g+th+Ry*(type==='pine'?0.55:type==='oak'?0.78:0.92);
     if(inPlayLine(x,z,R,Ry,cy)){ PLAYC.cut++; continue; }
     const ck=Math.floor((x-OX)/CH)+','+Math.floor((z-OZ)/CH); let C=chunks.get(ck); if(!C){ C={cx:OX+(Math.floor((x-OX)/CH)+0.5)*CH,cz:OZ+(Math.floor((z-OZ)/CH)+0.5)*CH,types:{}}; chunks.set(ck,C); }
-    const tt={x,z,g,R,Ry,th,tr,cy,ci:(r2*TYPES[type].cols.length)|0,k:0.88+r*0.24,type}; (C.types[type]||(C.types[type]=[])).push(tt); tt.e=addTreeGrid(x,z,cy,R,Ry,tr+0.15); if(WP.lift) TREEL.push(tt);
+    const tt={x,z,g,R,Ry,th,tr,cy,ci:(r2*TYPES[type].cols.length)|0,k:0.88+r*0.24,type}; (C.types[type]||(C.types[type]=[])).push(tt); tt.e=addTreeGrid(x,z,cy,R,Ry,tr+0.15); if(WP.lift) TREEL.push(tt); if(RXON) rxTreeAdd(tt);
   }
   TREEM={T:TYPES,trunk:trunkHi}; const dm=new THREE.Object3D(), col=new THREE.Color();
   for(const C of chunks.values()){ for(const type in C.types){ const arr=C.types[type], T=TYPES[type];
-    const can=new THREE.InstancedMesh(T.hi,canMat,arr.length), trk=new THREE.InstancedMesh(trunkHi,trunkMat,arr.length);
+    const can=new THREE.InstancedMesh(T.hi,canMat,arr.length), trk=new THREE.InstancedMesh(trunkHi,RXON?trunkBy[type]||(trunkBy[type]=rxTrunk(type)):trunkMat,arr.length);
     can.position.set(C.cx,0,C.cz); trk.position.set(C.cx,0,C.cz);
     arr.forEach((t,i)=>{ t.can=can; t.trk=trk; t.i=i; dm.position.set(t.x-C.cx,t.cy,t.z-C.cz); dm.scale.set(t.R,t.Ry,t.R); dm.rotation.set(0,(t.x*13.1+t.z*7.7)%6.28,0); dm.updateMatrix(); can.setMatrixAt(i,dm.matrix);
       col.copy(Cc(T.cols[t.ci])).multiplyScalar(t.k); can.setColorAt(i,col);
@@ -765,7 +770,7 @@ function buildTrees(){
     can.instanceColor.needsUpdate=true; can.receiveShadow=HIGH; trk.receiveShadow=false; scene.add(can); scene.add(trk);
     treeChunks.push({can,trk,hi:T.hi,lo:T.lo,cx:C.cx,cz:C.cz}); } }
 }
-function updateTreeLOD(){ const cp=camera.position; const gy=Math.max(0,cp.y-W.terrain(cp.x,cp.z)); for(const c of treeChunks){ const d=Math.hypot(cp.x-c.cx,cp.z-c.cz,gy*0.5); const near=d<LOD_D; if(c.can.geometry!==(near?c.hi:c.lo)) c.can.geometry=near?c.hi:c.lo; c.trk.visible=d<LOD_D*1.25; c.can.visible=d<TREE_FAR; } }
+function updateTreeLOD(){ const cp=camera.position; const gy=Math.max(0,cp.y-W.terrain(cp.x,cp.z)); for(const c of treeChunks){ const d=Math.hypot(cp.x-c.cx,cp.z-c.cz,gy*0.5); const near=d<LOD_D; if(c.can.geometry!==(near?c.hi:c.lo)) c.can.geometry=near?c.hi:c.lo; c.trk.visible=d<LOD_D*1.25; c.can.visible=d<TREE_FAR; if(RXON) c.trk.castShadow=d<460; } if(RXON) rxTreesTick(); }
 
 /* ================= ambient life: cranes, boats, clouds ================= */
 const boats=[], birds=[]; const BIRDGEO={g:null}; const CLOUDMATS=[];

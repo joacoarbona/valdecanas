@@ -2,7 +2,7 @@
 /* ================= real rounds of the live scorecard (tarjeta/), replayed in 3D hole by hole like a video ================= */
 const RR={r:null,pid:'',holes:[],k:0,seq:[],si:0,t:0,ph:'',paused:false,speed:1,line:null,lineN:0,ball:null,labs:[],ret:null,par:0};
 const RR_CLUB={Dr:'Driver',M3:'Madera 3',M5:'Madera 5',H:'Híbrido','4':'Hierro 4','5':'Hierro 5','6':'Hierro 6','7':'Hierro 7','8':'Hierro 8','9':'Hierro 9',PW:'Pitching',GW:'Gap wedge',SW:'Sand wedge',LW:'Lob wedge'};
-function cardURL(){ return (VGC.data&&/data\/$/.test(VGC.data)?VGC.data.replace(/data\/$/,''):'')+'tarjeta/'; }
+function cardURL(){ return VGC.card||(VGC.data&&/data\/$/.test(VGC.data)?VGC.data.replace(/data\/$/,''):'')+'tarjeta/'; }
 function rrAll(){ try{ return JSON.parse(store.get(WP.key+'_rondas')||'{}')||{}; }catch(e){ return {}; } }
 function rrRecv(ch,si){ si=si||18; const base=Math.floor(ch/18), rem=ch-base*18; return base+(si<=rem?1:0); }
 function rrCh(p,r){ if(p.ov!==''&&p.ov!==null&&p.ov!==undefined&&Number.isFinite(+p.ov)) return Math.round(+p.ov); const tv=(r.tv||{})[p.tee]||{}; let ch=+p.hi||0; const C=W.COURSES[r.c]; if(+tv.slope>0) ch=ch*(+tv.slope)/113+((+tv.cr||C.par)-C.par); return Math.round(ch*(r.alloc||100)/100); }

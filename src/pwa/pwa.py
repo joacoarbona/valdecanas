@@ -14,12 +14,16 @@ def head(scope,name):
 def cfg(scope):
     # what the page needs: where the service worker is; the version, the list of files and the size live in sw.js (the page asks it with the message «status»)
     return {'sw':scope+'sw.js','scope':scope,'pre':pre(scope)}
-def pre(scope): return 'vg-'+scope.strip('/').replace('/','-')+'-'   # one cache name per world: '/valdecanas/' → 'vg-valdecanas-' (same origin, separate copies)
+def pre(scope):   # one cache name per world: '/valdecanas/' → 'vg-valdecanas-' (same origin, separate copies)
+    n=scope.strip('/').replace('/','-')
+    # 'vg-valdecanas-hd-' would start with 'vg-valdecanas-', and the service worker of /valdecanas/ deletes every cache that starts like that
+    return 'vghd-'+n[:-3]+'-' if n.endswith('-hd') else 'vg-'+n+'-'
 def icons(out,style='island'):
     from PIL import Image, ImageDraw
     S=2048; im=Image.new('RGB',(S,S)); d=ImageDraw.Draw(im)
     if style=='valley': return icons_valley(out)
     if style=='madrid': return icons_madrid(out)
+    hd=style=='island-hd'
     for y in range(S):  # sky to lake
         t=y/S
         if t<0.55: c=tuple(int(a+(b-a)*(t/0.55)) for a,b in zip((84,170,214),(196,231,245)))
@@ -32,6 +36,12 @@ def icons(out,style='island'):
     d.rectangle([S*0.6,S*0.18,S*0.615,S*0.53],fill=(250,250,250))                  # pin
     d.polygon([(S*0.615,S*0.19),(S*0.8,S*0.245),(S*0.615,S*0.3)],fill=(226,74,58))  # flag
     d.ellipse([S*0.33,S*0.5,S*0.385,S*0.555],fill=(255,255,255))                   # ball
+    if hd:                                                                         # «HD» label, drawn with bars so that it needs no font
+        d.rounded_rectangle([S*0.2,S*0.68,S*0.62,S*0.88],radius=S*0.045,fill=(255,255,255)); k=(18,58,82); w=S*0.032
+        for x in (0.262,0.352): d.rectangle([S*x,S*0.72,S*x+w,S*0.84],fill=k)
+        d.rectangle([S*0.262,S*0.765,S*0.352+w,S*0.795],fill=k)
+        d.rounded_rectangle([S*0.44,S*0.72,S*0.56,S*0.84],radius=S*0.055,fill=k); d.rectangle([S*0.44,S*0.72,S*0.49,S*0.84],fill=k)
+        d.rounded_rectangle([S*0.44+w,S*0.72+w*0.85,S*0.56-w,S*0.84-w*0.85],radius=S*0.03,fill=(255,255,255)); d.rectangle([S*0.44+w,S*0.72+w*0.85,S*0.495,S*0.84-w*0.85],fill=(255,255,255))
     for n,sz in (('icon-180.png',180),('icon-192.png',192),('icon-512.png',512)): im.resize((sz,sz),Image.LANCZOS).save(os.path.join(out,n))
     m=Image.new('RGB',(S,S),(18,58,82)); m.paste(im.resize((int(S*0.8),int(S*0.8)),Image.LANCZOS),(int(S*0.1),int(S*0.1)))
     m.resize((512,512),Image.LANCZOS).save(os.path.join(out,'icon-maskable-512.png'))
@@ -77,14 +87,16 @@ def icons_madrid(out):
     for n,sz in (('icon-180.png',180),('icon-192.png',192),('icon-512.png',512)): im.resize((sz,sz),Image.LANCZOS).save(os.path.join(out,n))
     m=Image.new('RGB',(S,S),(18,58,82)); m.paste(im.resize((int(S*0.8),int(S*0.8)),Image.LANCZOS),(int(S*0.1),int(S*0.1)))
     m.resize((512,512),Image.LANCZOS).save(os.path.join(out,'icon-maskable-512.png'))
-def build(jo,scope,name,short,desc,lang='es',icon='island'):
-    """jo: build/joaco_<world>; scope: '/valdecanas/'"""
+def build(jo,scope,name,short,desc,lang='es',icon='island',card=None,data=None):
+    """jo: build/joaco_<world>; scope: '/valdecanas/'; card and data: the scorecard and the data of another address (the HD page uses those of /valdecanas/)"""
+    data=data or scope+'data/'
     ic=os.path.join(jo,'icons'); os.makedirs(ic,exist_ok=True); icons(ic,icon)
     man={'name':name,'short_name':short,'description':desc,'lang':lang,'id':scope,'start_url':scope+'?app=1','scope':scope,'display':'fullscreen','display_override':['fullscreen','standalone'],
          'orientation':'any','background_color':'#123a52','theme_color':'#123a52',
          'icons':[{'src':scope+'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':scope+'icons/icon-512.png','sizes':'512x512','type':'image/png'},
                   {'src':scope+'icons/icon-maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}],
-         'shortcuts':[{'name':'Live scorecard' if lang=='en' else 'Tarjeta en directo','url':scope+'tarjeta/'}]}
+         'shortcuts':[{'name':'Live scorecard' if lang=='en' else 'Tarjeta en directo','url':card or scope+'tarjeta/'}]}
+    if card: del man['shortcuts']   # a shortcut has to be inside the scope
     open(os.path.join(jo,'manifest.webmanifest'),'w').write(json.dumps(man,ensure_ascii=False,indent=1))
     core=[]; size=0
     def add(path,url):
@@ -93,12 +105,12 @@ def build(jo,scope,name,short,desc,lang='es',icon='island'):
     dd=os.path.join(jo,'data')
     for r,ds,fs in sorted(os.walk(dd)):
         ds.sort()
-        for f in sorted(fs): p=os.path.join(r,f); add(p,scope+'data/'+os.path.relpath(p,dd).replace(os.sep,'/'))
-    add(os.path.join(jo,'tarjeta','index.html'),scope+'tarjeta/')
+        for f in sorted(fs): p=os.path.join(r,f); add(p,data+os.path.relpath(p,dd).replace(os.sep,'/'))
+    if not card: add(os.path.join(jo,'tarjeta','index.html'),scope+'tarjeta/')
     core.append([THREE,'r128']); size+=603445
     opt=[QR,scope+'manifest.webmanifest']+[scope+'icons/'+n for n in ('icon-180.png','icon-192.png','icon-512.png')]
     v=h(json.dumps(core).encode())[:10]
-    sw=open(os.path.join(E,'sw.js')).read().replace('__V__',v).replace('__PRE__',pre(scope)).replace('__SCOPE__',scope).replace('__CORE__',json.dumps(core)).replace('__OPT__',json.dumps(opt)).replace('__FONTS__',json.dumps(FONTS)).replace('__MB__',str(round(size/1048576,1)))
+    sw=open(os.path.join(E,'sw.js')).read().replace('__V__',v).replace('__PRE__',pre(scope)).replace('__SCOPE__',scope).replace('__DATA__',data).replace('__CORE__',json.dumps(core)).replace('__OPT__',json.dumps(opt)).replace('__FONTS__',json.dumps(FONTS)).replace('__MB__',str(round(size/1048576,1)))
     open(os.path.join(jo,'sw.js'),'w').write(sw)
     return v,size
 

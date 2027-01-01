@@ -3,6 +3,7 @@
 Juego familiar de Joaquín con tres mundos y un solo motor:
 
 - **Isla de Valdecañas**: joaco.org/valdecanas.
+- **Isla de Valdecañas HD** (1-ene-2027): la misma isla, los mismos datos y las mismas salas con otra forma de pintarla, **en otra dirección**, joaco.org/valdecanas-hd. La pidió así Joaquín: la original no se toca. Ver «Estado a 1 de enero de 2027».
 - **Golf en Madrid**: joaco.org/golf-madrid, con Puerta de Hierro Arriba y Abajo y Club de Campo Negro y Amarillo.
 - **Casterton y los Lagos** (línea S, desde el 22-nov): el colegio de su hija (Casterton, Sedbergh Prep), el Casterton Golf Club y 3 km del valle del Lune. En joaco.org/sedberghprep desde el 22-nov (lo pidió Joaquín; PR #65, sin contraseña), y en su artefacto privado. Desde S7 (16-dic) tiene **zonas** que se cargan de una en una y se unen con un vuelo rápido en helicóptero: Casterton, **Sedbergh** (Sedbergh School, el pueblo, el Sedbergh Golf Club y los Howgill Fells, 12,5 km al norte) y, desde S8, **Windermere** (Bowness, el lago con sus barcos y su ferry, Belle Isle y el Windermere Golf Club, 28 km al noroeste).
 
@@ -14,6 +15,7 @@ También están publicados como artefactos de claude.ai:
 | --- | --- |
 | Isla de Valdecañas | https://claude.ai/artifact/VPJjk2oZbbgTSJfEzQ8uCo |
 | Isla de Valdecañas, versión guardada con la Noche de Magia (28-dic; privada, no se toca) | https://claude.ai/artifact/TsXKFgjZYPtpd53beQz88C (slug d99b79cb-a585-4c78-8c59-c6d1ca744695, con `downloads`) |
+| Isla de Valdecañas HD (1-ene-2027; privada) | https://claude.ai/artifact/2s1qR79UdB1hP87WoaskuZ (slug 0f14d772-b80c-4c01-a78c-626638adc5d4, con `downloads`) |
 | Golf en Madrid | https://claude.ai/artifact/Q74wFpBvL8aDKZnCvd9SWK |
 | Casterton y los Lagos (privado; también en joaco.org/sedberghprep) | https://claude.ai/artifact/KjX6js8npoXRG3NBjugyag (slug 97b4488a-07b8-4f5b-88ea-7db0a950ea19, con `downloads`) |
 | Casterton: diseño y plan (doc) | https://claude.ai/artifact/BSPXGjWYAVv6AYmycKrpVF |
@@ -112,6 +114,7 @@ Los artefactos antiguos se quedaron en versiones anteriores: AeJ4a1YaoW9iw2fML7U
     | qk | campo de pruebas (AQ3, `WP.bloques.pruebas` = centro de la isla): cálculo puro entre `/*QKCORE*/` y `/*QKCORE_END*/` (Node): `qkStatic` (peso: parrilla de vigas, Cholesky por bandas), `qkSim` y `qkQuake` (viento y terremoto: plantas rígidas con tres movimientos y Newmark a 0,01 s; torsión, resonancia, vuelco, aisladores y amortiguador), `qkHouse` (casas de `g3az.js` por tiras de 1 m con refuerzos), retos `QK_R` (estrellas `st` por coste), `qkCheck`. Estado `QK` (`vg_qk`); edificio en 3D `qkRaise` con el movimiento en el sombreador, `qkPlay`, caída `qkFallGo`, choques `qkSite` |
     | ql | campo de pruebas, segunda parte: textos y motivos `QK_TX`, `QK_WHY`, plano `#qkPlan` (`qkOpen`, `qkOpenHouse`), fichas `#qkCard`, marcador `#qkHud`, `qkGoTest`, teclado, mando, pestaña Pruebas de `aqSheet`, sala (`qkPack` en `aqd`), mapa, guía y glosario |
     | pd | construir con el mando (29-dic): tira de botones según lo que haces (`pdCtx`, `pdItems`, `pdBar`, escribe en `#gpBar`), ficha con todos los botones (`pdCard`, `#pdCard`, tablas `PD_T`; se abre con Options dentro de un plano) y dos lecciones (`PD_L.casa` y `PD_L.bloques`: cada paso con su texto y cuándo está hecho; `pdLesson`, `pdTick`, `pdNext`). Empiezan solas la primera vez que se usa el mando en una parcela vacía o en la isla de construir (`vg_pd`) |
+    | rx | **el aspecto HD** (no está en `ENGINE`: `build_pages.py` lo mete justo antes de `g3c.js`, y solo en `valdecanas-hd`). `RXON` (en `g3a.js`) es `FXQ && VG_CFG.hd && !?hd=0`; todos los ganchos de los demás módulos van con `if(RXON)`, así que en las otras páginas no cambia nada. Materiales hechos por código (`rxKit`, 8 capas de 512 px con su altura: césped, hierba seca, tierra, piedras, arena, revoco, corteza y asfalto), suelo (`rxGround`, `rxCode`), paredes (`rxWall`, `rxPlain`), árboles de hojas en tres anillos (`RX_SP`, `rxTree`, `rxTreeFar`, `rxFace`, `rxTreesTick`; más lejos, la copa de siempre, `rxBlob`, que se esconde dentro del anillo con `uCut`), sombra que no tiembla (`rxSnap`), lo que mide menos de un píxel y medio (tres en Medios) no se dibuja (`rxCullInit`, `rxPass`), contador de fotogramas (`rxFps`, menú «Fluidez», `vg_fps`) |
     | c | guía, menú, entrada y arranque |
 
   - **Mundos y páginas**: `template3.html` es el HTML y el CSS. `world_common.js`, `world_valdecanas.js`, `world_madrid.js` y `world_casterton.js` llevan los datos y textos de cada mundo; cada uno activa sus partes con claves como `nautica`, `horses`, `pier` o `ruins`. `card/` es la tarjeta en directo. `card/g2.js` (G2: distancias por palo, «juega como», palo y plan del hoyo) va en la tarjeta (marca `/*G2*/` de `card.js`) y también en el motor, entre `g3r.js` y `g3s.js`, porque «Ver hoyos» lo usa.
@@ -147,6 +150,7 @@ Los artefactos antiguos se quedaron en versiones anteriores: AeJ4a1YaoW9iw2fML7U
 
 ```sh
 python3 src/build_pages.py        # todo a build/ (PAGES_OUT=/otra/carpeta para cambiarla)
+python3 src/build_pages.py valdecanas-hd   # solo la versión HD
 (cd tools/test && npm install)    # three r128 y qrcode para las pruebas
 python3 tools/test/ms.py valdecanas tools/test/steps/regresion_golf_moto_caballo.txt
 python3 tools/test/ms.py madrid tools/test/steps/regresion_golf_moto_caballo.txt 390x844
@@ -155,7 +159,7 @@ python3 tools/test/ms.py madrid tools/test/steps/regresion_golf_moto_caballo.txt
 `src/build_pages.py` genera:
 
 - `build/publish_<mundo>/`: el artefacto, con los binarios como `.txt` en base64.
-- `build/joaco_<mundo>/`: la copia para joaco.org, con los binarios tal cual.
+- `build/joaco_<mundo>/`: la copia para joaco.org, con los binarios tal cual. La de `valdecanas-hd` lee los datos y la tarjeta en directo de `/valdecanas/` (`joaco_path`, `card`): a joaco.org no se le copia `data/`.
 - `game/index.html` y `madrid/game/index.html`: la copia del repo.
 - Las tarjetas en directo.
 
@@ -222,6 +226,7 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
 1. **Repo del juego** (`joacoarbona/valdecanas`): commit en `main` y push.
 2. **joaco.org** (`joacoarbona/master`):
    - Copia `build/joaco_valdecanas/index.html` en `joaco-org/public/valdecanas/index.html` (y, desde F1, también `sw.js`, `manifest.webmanifest` e `icons/`: el `sw.js` cambia en cada compilación porque lleva la huella de la página), y `build/joaco_madrid/index.html` en `joaco-org/public/golf-madrid/index.html`. Copia también `tarjeta/index.html` y `data/` si cambiaron.
+   - La versión HD: copia `index.html`, `sw.js`, `manifest.webmanifest` e `icons/` de `build/joaco_valdecanas-hd/` en `joaco-org/public/valdecanas-hd/`, **sin** `data/`. Su copia sin conexión se llama `vghd-valdecanas-…` a propósito: el service worker de `/valdecanas/` borra todo lo que empieza por `vg-valdecanas-`.
    - Crea una rama y el PR con la API REST (GraphQL no funciona desde aquí): `gh api repos/joacoarbona/Master/pulls --input pr.json` (JSON con title, head, base y body; con `-f` el servidor devolvió 502 el 4-nov).
    - Fusiónalo: `gh api -X PUT repos/joacoarbona/master/pulls/<n>/merge -f merge_method=squash`.
    - Espera a que Vercel diga `success`: `gh api repos/joacoarbona/master/commits/<sha>/status`.
@@ -230,6 +235,20 @@ Los errores `ERR_TUNNEL_CONNECTION_FAILED` vienen de las fuentes de Google bloqu
    - **Ojo con el coste** (antes del 23-nov): si la versión en vivo no la publicó la misma conversación, el servidor rechaza el publish hasta que se lea entera (unas 5.100 líneas y 650 KB por mundo, demasiado para Claude Pro). Publica los artefactos en la misma conversación que hizo el último publish. En una conversación nueva, Joaquín prefiere **artefactos nuevos** (publish sin `url`, con `files` de `build/publish_<mundo>/data/` y `root=build/publish_<mundo>`): no leas los antiguos; actualiza la tabla de enlaces de arriba.
    - **Artefacto nuevo sin subir los datos** (16-nov): `publish_files` solo con `index.html` envuelto y luego `copy_file` de cada `data/…` desde el artefacto anterior (`from_slug`), encadenando `base_version`; después `read_declaration` y `declare_capabilities` con `{"downloads": {}}`.
    - **Con `publish_files`** (12-nov): la página debe empezar por `<!DOCTYPE html>`, y `build/publish_<mundo>/index.html` no lo lleva. Envuélvela con `full()` de `build_pages.py` en `build/art_<mundo>/index.html` (no en `/tmp`: no se adjunta) y pasa en `files` ese `index.html` más cada fichero de `build/publish_<mundo>/data/` con su ruta (`as`: `data/…`). Después, `declare_capabilities` con `{"downloads": {}}`.
+
+## Estado a 1 de enero de 2027 (R1: versión HD, gráficos como los de «Ronda a tu aire»)
+
+- **Qué pidió Joaquín**: si se podía llegar en Valdecañas a la calidad de joaco.org/ronda-libre y, al decirle que sí, el primer bloque «en una dirección diferente de la original». El plan que aprobó: **R1** luz, suelo, árboles y paredes (hecho); **R2** casas con volumen, empezando por la suya (propuesto, **sin aprobar**).
+- **Qué se ha hecho** (módulo `rx`): el suelo sigue sacando el color de la foto aérea, pero de cerca cada sitio tiene su material con grano y relieve, los bordes de calles, greens y caminos son redondeados y con flequillo (`rxCode` mira las cuatro casillas de alrededor) y las sombras que trae pintadas la foto se aclaran; hierba en matas de tres briznas; encinas, pinos, cipreses y chopos de hojas, con sus ramas, que dan sombra de verdad; revoco con manchas, zócalo sucio y sombra del dintel; cielo más azul, más luz en las sombras, y noche y puesta de sol en las que se ve. Con nieve, los árboles llevan la nieve encima y los tees también se tapan.
+- **Coste** (esta máquina no tiene tarjeta gráfica: los ms solo sirven para comparar las dos páginas; Medios, 1280x720, `steps/hd_vistas.txt`): 743 / 737 / 620 / 673 ms por fotograma frente a 737 / 613 / 552 / 726 de la original, y de 300 a 470 objetos por fotograma en vez de 480 a 1.280. En Altos cuesta alrededor de un 30 % más (seis vistas: entre un 15 % y un 50 %). **Sin probar en un iPhone, iPad ni ordenador de verdad**: pedir a Joaquín lo que marca «Fluidez».
+- **Cosas que conviene saber**:
+  - En three r128 los materiales Lambert **no reciben `cameraPosition`** (vale 0,0,0): la distancia a la cámara sale de `uEye` (`RX.eye`, lo pone `rxPass`).
+  - El Lambert de r128 calcula la luz por vértice: el relieve es una proporción sobre `reflectedLight` (`rxRelief`, `RX_AO`), no una normal nueva.
+  - En los dos anillos lejanos los racimos miran siempre a la cámara (`aC` y `rxFace`): los vértices de cada tarjeta están en su centro. El tercero no da sombra (queda fuera de la caja de sombras).
+  - Un objeto muy pequeño que tenga que verse siempre lleva `geometry.userData.rxKeep` (lo usa la bola).
+  - Los anillos, para probar: `__vg.RX.ring=[36,95,170]; __vg.rxTreesTick(true)`.
+- **Pruebas**: la original sale idéntica (los mismos 41 programas de sombreado y las mismas imágenes, comparadas píxel a píxel). En la HD pasan sin fallos `hd_vistas` (nueva), `regresion_golf_moto_caballo`, `heroes`, `heroes2`, `casa`, `casas_fuera`, `hotel`, `halloween`, `navidad`, `volar`, `karts`, `karts_j2a`, `bicis`, `bloques_construir`, `peques`, `agua_y_caballos`, `misiones`, `poderes`, `pilla` y `chicas`; una sala con un jugador en cada versión (se ven y comparten sala); y las dos copias sin conexión en el mismo sitio sin pisarse.
+- **Publicado**: artefacto privado de la tabla. joaco.org/valdecanas-hd: preparado, **pendiente del sí de Joaquín**.
 
 ## Estado a 29 de diciembre de 2026 (sin magia, el plano no se para y lecciones con el mando)
 

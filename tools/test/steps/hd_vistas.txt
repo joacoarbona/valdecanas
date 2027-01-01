@@ -1,0 +1,23 @@
+# Versión HD (ms.py valdecanas-hd; con «valdecanas» salen las mismas vistas de la original, para comparar): sin nieve, las vistas de referencia a varias horas,
+# los anillos de árboles, un árbol arrancado, el menú y la guía, y el coste por fotograma (ms en esta máquina sin tarjeta gráfica: solo sirve para comparar las dos páginas).
+js: (()=>{ const v=__vg; v.setPaused(true); if(v.NV&&v.NV.on) v.nvSet(false); v.startDrop(); v.jumpFromPlane(); v.landNow(); v.P.vx=v.P.vz=0; v.tick(5,1/30); v.setTOD('manana'); document.querySelectorAll('body *').forEach(e=>{ if(e.tagName!=='CANVAS'&&!e.querySelector('canvas#c')) e.style.visibility='hidden'; }); window.__pon=(x,z,gr,n)=>{ const yaw=gr*Math.PI/180; v.P.x=x; v.P.z=z; v.P.y=v.groundAt(x,z,999); v.P.vx=v.P.vy=v.P.vz=0; v.P.swim=false; v.P.onGround=true; v.P.yaw=v.camS.yaw=yaw; v.camS.pitch=0.12; v.S.snap=true; v.tick(n||12,1/30); v.S.snap=true; v.tick(1,1/30); return v.RX?[v.RX.cnt.a,v.RX.cnt.b,v.RX.cnt.c]:'original'; }; window.__mide=n=>{ const g=document.getElementById('c').getContext('webgl2'), P=new Uint8Array(4), a=[]; for(let i=0;i<n+1;i++){ const t=performance.now(); v.ppRender(1/30); g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,P); if(i) a.push(performance.now()-t); } a.sort((x,y)=>x-y); const R=v.renderer; R.info.autoReset=false; R.info.reset(); v.ppRender(1/30); const o={ms:Math.round(a[0]),llamadas:R.info.render.calls,triangulos:R.info.render.triangles}; R.info.autoReset=true; return o; }; return {hd:!!v.RX,nieve:+v.SNOWU.value.toFixed(2),titulo:document.title}; })()
+js: __pon(464,-826,135)
+shot: hd_playa
+js: __mide(5)
+js: __pon(-104,-76,-90)
+shot: hd_casa
+js: __mide(5)
+js: __pon(-330,-345,-25)
+shot: hd_hoyo3
+js: __mide(5)
+js: __pon(-740,110,130)
+shot: hd_calle1
+js: __mide(5)
+js: (()=>{ const v=__vg; v.setTOD('tarde'); return __pon(-740,110,130); })()
+shot: hd_calle1_tarde
+js: (()=>{ const v=__vg; v.setTOD('puesta'); return __pon(-330,-345,-25); })()
+shot: hd_hoyo3_puesta
+js: (()=>{ const v=__vg; v.setTOD('noche'); return __pon(-104,-76,-90); })()
+shot: hd_casa_noche
+js: (()=>{ const v=__vg; if(!v.RX) return 'original'; v.setTOD('manana'); __pon(-104,-76,-90); const t=v.TREEL.filter(t=>!t.off).sort((a,b)=>Math.hypot(a.x+104,a.z+76)-Math.hypot(b.x+104,b.z+76))[0], n0=v.RX.cnt.a; t.off=true; v.RX.dirty=true; v.rxTreesTick(true); const n1=v.RX.cnt.a; t.off=false; v.rxTreesTick(true); return {arbolMasCerca:t.type,antes:n0,sinEl:n1,deVuelta:v.RX.cnt.a}; })()
+js: (()=>{ const v=__vg; if(!v.RX) return 'original'; document.querySelectorAll('body *').forEach(e=>{ e.style.visibility=''; }); v.openModal('guia'); const b=document.getElementById('mFps'), a=b.textContent; b.click(); const o={boton:a,tras:b.textContent,contador:!document.getElementById('rxFps').hidden,guia:/Versión HD/.test(document.getElementById('sheetBody').textContent)}; v.openModal('glosario'); o.glosario=/Fotogramas por segundo/.test(document.getElementById('sheetBody').textContent); v.rxFpsSet(false); return o; })()

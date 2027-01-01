@@ -5,7 +5,7 @@
    vignette and dithering. The sky is the environment map for glossy materials (glass, water-side metal). */
 const GLOBU={uTime:{value:0}};
 const PP={rt:null,dRT:null,ao:null,ao2:null,bl:[],w:0,h:0,scene:null,cam:null,quad:null,m:{},white:null,expo:1,aoNow:0};
-const PPK={bloom:FXQ===2?0.06:0.055,ao:FXQ===2?0.75:0,expo:0.92,sat:1.13,con:1.07,vig:0.24,thr:1.0,knee:0.55,aoRad:0.9};
+const PPK={bloom:FXQ===2?0.06:0.055,ao:FXQ===2?0.75:0,expo:0.92,sat:RXON?1.12:1.13,con:RXON?1.03:1.07,vig:0.24,thr:1.0,knee:0.55,aoRad:0.9};
 const PPVS='varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }';
 function ppMat(frag,uniforms,blend){ return new THREE.ShaderMaterial({uniforms,vertexShader:PPVS,fragmentShader:frag,depthTest:false,depthWrite:false,blending:blend||THREE.NoBlending,toneMapped:false,transparent:!!blend}); }
 function ppRT(w,h,type){ return new THREE.WebGLRenderTarget(Math.max(1,w),Math.max(1,h),{type:type||THREE.HalfFloatType,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false}); }
@@ -75,7 +75,7 @@ function ppWantExpo(){ return PPK.expo*(S.interior?1.55-0.12*TOD.night:1+1.25*TO
 function ppSnapExposure(){ PP.expo=ppWantExpo(); }
 function ppRender(dt){
   if(!FXQ){ const q=azvRect(); if(q){ renderer.setViewport(...q); renderer.setScissor(...q); renderer.setScissorTest(true); } renderer.render(scene,camera); if(q){ renderer.setScissorTest(false); renderer.setViewport(0,0,viewW(),viewH()); } return; }
-  ppInit(); ppSetup();
+  ppInit(); ppSetup(); if(RXON) rxPass(true);
   // con el plano al lado solo se pinta el hueco de la casa (azvCam ha recortado la cámara a ese hueco)
   const hole=azvRect(); { const v=PP.rt.viewport, c=PP.rt.scissor; if(hole){ const k=PP.w/viewW(); v.set(hole[0]*k,hole[1]*k,hole[2]*k,hole[3]*k); } else v.set(0,0,PP.w,PP.h); c.copy(v); PP.rt.scissorTest=!!hole; }
   renderer.setRenderTarget(PP.rt); renderer.render(scene,camera);
@@ -93,6 +93,7 @@ function ppRender(dt){
     b.tAO.value=PP.ao.texture; b.uDir.value.set(1/PP.dRT.width,0); ppPass(PP.m.blur,PP.ao2);
     b.tAO.value=PP.ao2.texture; b.uDir.value.set(0,1/PP.dRT.height); ppPass(PP.m.blur,PP.ao);
     aoTex=PP.ao.texture; }
+  if(RXON) rxPass(false);
   // bloom: bright parts, 5 halvings, then back up adding each level
   const pre=PP.m.pre.uniforms; pre.tSrc.value=PP.rt.texture; pre.uTexel.value.set(1/PP.w,1/PP.h); ppPass(PP.m.pre,PP.bl[0]);
   const dn=PP.m.down.uniforms; for(let i=1;i<PP.bl.length;i++){ dn.tSrc.value=PP.bl[i-1].texture; dn.uTexel.value.set(1/PP.bl[i-1].width,1/PP.bl[i-1].height); ppPass(PP.m.down,PP.bl[i]); }
@@ -115,7 +116,7 @@ function envMat(m,k){ if(!FXQ) return m; m.envMapIntensity=k||1; ENV.mats.push(m
 /* ---- foliage: leafy, ragged canopies that sway in the wind ---- */
 const FOLIAGE_FILL={value:new THREE.Color(0,0,0)};
 const NOISE3_GLSL='float h31(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }\nfloat vn3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }\n';
-function leafyCanopy(mat){
+function leafyCanopy(mat){ if(RXON) return rxBlob(mat);
   mat.onBeforeCompile=sh=>{ sh.uniforms.uTime=GLOBU.uTime; sh.uniforms.uFill=FOLIAGE_FILL; sh.uniforms.uSnow=SNOWU;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime; varying vec3 vLoc; varying vec3 vNv; varying vec3 vVp;')
       .replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n vec3 ip=vec3(instanceMatrix[3][0],instanceMatrix[3][1],instanceMatrix[3][2]);\n#else\n vec3 ip=vec3(0.0);\n#endif\n float sd=fract(sin(dot(ip.xz,vec2(12.9898,78.233)))*43758.5453); float sw=(position.y+1.0)*0.5;\n transformed.x+=sin(uTime*1.25+sd*6.28)*0.035*sw; transformed.z+=cos(uTime*1.05+sd*5.1)*0.028*sw; vLoc=position+sd*7.0;')
@@ -132,11 +133,12 @@ function leafyCanopy(mat){
 const GRASS={mesh:null,u:null};
 function buildGrass(orthoTex){
   if(!FXQ) return;
-  const R=FXQ===2?34:21, cell=FXQ===2?0.3:0.42, Gn=Math.ceil(2*R/cell), N=Gn*Gn;
+  const R=RXON?(FXQ===2?34:20):FXQ===2?34:21, cell=RXON?(FXQ===2?0.32:0.38):FXQ===2?0.3:0.42, Gn=Math.ceil(2*R/cell), N=Gn*Gn;
   const geo=new THREE.InstancedBufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,0,0, 1,0,0, -0.78,0.42,0, 0.78,0.42,0, -0.47,0.76,0, 0.47,0.76,0, 0,1,0],3));
   geo.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0, 0,1,0, 0,1,0, 0,1,0, 0,1,0, 0,1,0, 0,1,0],3));
   geo.setIndex([0,1,3, 0,3,2, 2,3,5, 2,5,4, 4,5,6]);
+  if(RXON){ const p=[], q=[]; for(let b=0;b<3;b++){ p.push(-1,0,b, 1,0,b, -0.62,0.55,b, 0.62,0.55,b, 0,1,b); const o=b*5; q.push(o,o+1,o+3, o,o+3,o+2, o+2,o+3,o+4); } geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); geo.setAttribute('normal',new THREE.Float32BufferAttribute(new Array(15).fill([0,1,0]).flat(),3)); geo.setIndex(q); }   // HD: tufts of three thin blades (position.z: which one)
   const off=new Float32Array(N*2); let k=0; for(let j=0;j<Gn;j++) for(let i=0;i<Gn;i++){ off[k++]=i; off[k++]=j; }
   geo.setAttribute('aI',new THREE.InstancedBufferAttribute(off,2)); geo.instanceCount=N;
   // no grass inside buildings or pools: a copy of the surface map with those cells cleared
@@ -163,9 +165,9 @@ vec2 wp=(cellC+vec2(gh(cellC),gh(cellC+19.19)))*uCell; float dist=length(wp-uCam
 float code=floor(texture2D(tSg,(wp-uSB.xy)/uSB.z).r*255.0+0.5);
 float hgt=0.0, wid=0.03;
 if(code>0.5&&code<1.5){ hgt=0.44; wid=0.038; } else if(code>1.5&&code<2.5){ hgt=0.17; } else if(code>2.5&&code<3.5){ hgt=0.07; wid=0.02; } else if(code>3.5&&code<4.5){ hgt=0.045; wid=0.018; } else if(code>5.5&&code<6.5){ hgt=0.05; wid=0.018; } else if(code>9.5&&code<10.5){ hgt=0.12; wid=0.026; }
-hgt*=(0.5+gh(cellC+3.7))*smoothstep(uR,uR*0.7,dist)*uOn;
+hgt*=(0.5+gh(cellC+3.7))*smoothstep(uR,uR*0.7,dist)*uOn;${RXON?' if(code>2.5&&code<6.5) hgt=0.0;':''}
 vec3 transformed=vec3(0.0,-9000.0,0.0); vGC=vec3(0.0);
-if(hgt>0.008){ float yaw=gh(cellC+7.3)*6.2831853; float cs=cos(yaw), sn=sin(yaw); float lx=position.x*wid;
+if(hgt>0.008){ float yaw=gh(cellC+7.3)*6.2831853;${RXON?' yaw+=position.z*2.2; wid*=0.62; hgt*=0.72+0.5*gh(cellC+position.z*3.1); wp+=vec2(cos(yaw*1.7),sin(yaw*1.7))*0.07*position.z;':''} float cs=cos(yaw), sn=sin(yaw); float lx=position.x*wid;
   float bend=position.y*position.y; vec2 wdir=vec2(0.94,0.33);
   float w=(sin(uTime*1.7+dot(wp,vec2(0.37,0.21)))*0.5+0.5)*0.65+(sin(uTime*0.55+wp.x*0.045+wp.y*0.03)*0.5+0.5)*0.35;
   vec2 lean=vec2(gh(cellC+1.1)-0.5,gh(cellC+2.2)-0.5)*0.6; vec2 dp=wp-uPlayer; float pd=length(dp); vec2 push=pd<0.9?dp/max(pd,1e-3)*(0.9-pd)*1.1:vec2(0.0);
@@ -174,7 +176,7 @@ if(hgt>0.008){ float yaw=gh(cellC+7.3)*6.2831853; float cs=cos(yaw), sn=sin(yaw)
   vec3 pc=texture2D(tCg,vec2((wp.x-uOB.x)/uOB.z,1.0-(wp.y-uOB.y)/uOB.z)).rgb; pc=pow(pc,vec3(2.2));
   float pl=dot(pc,vec3(0.3,0.59,0.11)); pc=mix(vec3(pl),pc,${(WP.grassSat||1.3).toFixed(2)});
   float vr=gh(cellC+5.5); vec3 grn=mix(vec3(0.085,0.15,0.045),vec3(0.2,0.22,0.075),vr); pc=mix(pc,grn,code<1.5?0.5:0.28)*(0.82+0.32*gh(cellC+8.8));
-  vGC=max(pc,0.0)*mix(0.4,1.04,position.y)*vec3(0.95,1.03,0.84); }`);
+  vGC=max(pc,0.0)*${RXON?'mix(0.55,1.30,position.y)*vec3(1.0,1.08,0.78); vGC.r=max(vGC.r,vGC.g*0.58); vGC.b=min(vGC.b,vGC.g*0.45)':'mix(0.4,1.04,position.y)*vec3(0.95,1.03,0.84)'}; }`);
     // both faces of a blade take the light of its front (up-facing) side
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vGC;').replace('#include <color_fragment>','diffuseColor.rgb*=vGC;').replace(/:\s*vLightBack/g,': vLightFront').replace(/:\s*vIndirectBack/g,': vIndirectFront');
   };

@@ -40,6 +40,11 @@ WORLDS={
      INTRO_EXTRA='<div class="lbl">Recorrido</div><div class="crs" id="courseRow"></div><div id="teeRow" hidden></div>', PLAY='Explorar los campos', PLAY_P='Salta de la avioneta sobre Madrid y recorre los campos y la ciudad a pie o en coche', STATUS='Golf en Madrid', MAPTITLE='Mapa de los campos',
      ATTR='Relieve y foto aérea © IGN · Edificios: Catastro · Campos, caminos y ciudad © colaboradores de OpenStreetMap')),
 }
+# The «HD» version of the island, in its own address (joaco.org/valdecanas-hd): the same world, data and rooms plus src/g3rx.js, switched on by VG_CFG.hd.
+# /valdecanas/ is a separate page and does not change. The data and the live scorecard are those of /valdecanas/: the HD address has neither (and the browser already has them if you have played the original).
+WORLDS['valdecanas-hd']=dict(WORLDS['valdecanas'],hd=True,site='https://joaco.org/valdecanas-hd/',art_site='https://joaco.org/valdecanas/',joaco_path='/valdecanas/data/',card='/valdecanas/tarjeta/',repo=None,
+  pwa=dict(WORLDS['valdecanas']['pwa'],scope='/valdecanas-hd/',name='Isla de Valdecañas HD',short='Valdecañas HD',icon='island-hd',desc='La isla de Valdecañas en 3D con gráficos nuevos: suelo y paredes con relieve, árboles de hojas que dan sombra y mejor luz. El mismo juego, las mismas salas. Funciona sin conexión.'),
+  texts=dict(WORLDS['valdecanas']['texts'],TITLE='Isla de Valdecañas HD',INTRO_H1='Isla de <span>Valdecañas</span> HD',LOAD_H1='Levantando la isla en HD'))
 # English (worlds with lang): src/i18n/en*.json maps each Spanish text to English. The engine and the world file are
 # rewritten by src/i18n/i18n.mjs (each text literal becomes VG_EN?English:Spanish); the static page is written in English
 # and VG_DOMES puts the Spanish back at load when the player chose Spanish (vg_lang).
@@ -91,6 +96,8 @@ def page(w,cfg):
     for k,v in W['texts'].items(): t=t.replace('{{'+k+'}}',v)
     world=''.join(open(os.path.join(E,f)).read() for f in W['world'])
     eng=ENGINE; pre='var VG_EN=false,VG_LANGS=false,VG_DOMES=null;\n'
+    if W.get('hd'):   # the module of the HD look goes just before g3c.js, which starts the game
+        c=open(os.path.join(E,'g3c.js')).read(); assert eng.endswith(c); eng=eng[:-len(c)]+open(os.path.join(E,'g3rx.js')).read()+c; world+='\nWP.pwa.url=VG_CFG.site;\n'
     if W.get('lang'):
         t,rev=i18n_html(t); world=i18n_js(world); eng=i18n_js(ENGINE,engine_ranges())
         pre=("var VG_LANGS=true,VG_EN=(function(){var l;try{l=localStorage.getItem('vg_lang')}catch(e){}return (l||'"+W['lang']+"')==='en'})(),VG_DOMES="
@@ -103,11 +110,13 @@ def full(out,vp=VP_GAME,head=''):
 def build(w):
     W=WORLDS[w]; pub=os.path.join(OUT,'publish_'+w); jo=os.path.join(OUT,'joaco_'+w)
     Z=[z for z,_ in W.get('zones',())]; zc={'zones':[w]+Z} if Z else {}
-    art=page(w,dict({'b64':True,'site':W['site']},**zc))
+    if W.get('hd'): zc['hd']=True
+    art=page(w,dict({'b64':True,'site':W.get('art_site',W['site'])},**zc))
     os.makedirs(pub,exist_ok=True); open(os.path.join(pub,'index.html'),'w').write(art)
-    os.makedirs(os.path.dirname(W['repo']),exist_ok=True); open(W['repo'],'w').write(full(page(w,dict({'b64':False,'site':W['site']},**zc))))
+    if W['repo']: os.makedirs(os.path.dirname(W['repo']),exist_ok=True); open(W['repo'],'w').write(full(page(w,dict({'b64':False,'site':W['site']},**zc))))
     jc=dict({'b64':False,'data':W['joaco_path'],'site':W['site']},**zc); P=W.get('pwa')
     if P: jc['pwa']=pwa.cfg(P['scope'])
+    if W.get('card'): jc['card']=W['card']
     os.makedirs(jo,exist_ok=True); open(os.path.join(jo,'index.html'),'w').write(full(page(w,jc),head=pwa.head(P['scope'],P['short']) if P else ''))
     for sub in (pub,jo): os.makedirs(os.path.join(sub,'data'),exist_ok=True)
     copy_data(W,W['data'],pub,jo,'data')
@@ -158,7 +167,7 @@ def build_card(w):
 def build_pwa(w):
     W=WORLDS[w]; P=W.get('pwa')
     if not P: return
-    v,size=pwa.build(os.path.join(OUT,'joaco_'+w),P['scope'],P['name'],P['short'],P['desc'],P.get('lang','es'),P.get('icon','island')); print(w,'sin conexión',v,round(size/1048576,1),'MB')
+    v,size=pwa.build(os.path.join(OUT,'joaco_'+w),P['scope'],P['name'],P['short'],P['desc'],P.get('lang','es'),P.get('icon','island'),W.get('card'),W['joaco_path']); print(w,'sin conexión',v,round(size/1048576,1),'MB')
     if w in CARDW:
         jo=os.path.join(OUT,'joaco_'+w); mp=json.load(open(os.path.join(jo,'data','card.json'))).get('map',{}).get('img')
         v,size=pwa.build_card(jo,P['scope'],CARDAPP[w][0],CARDAPP[w][1],'Los resultados de tu partida real en directo: marcar golpes, putts, GPS, historial y la nube del grupo. Funciona sin conexión.','es',extra=tuple(x for x in (mp,'surface_core.rle') if x))
